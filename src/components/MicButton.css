@@ -1,0 +1,101 @@
+.mic {
+  --lvl: 0;
+  --size: 112px;
+  position: relative;
+  width: var(--size);
+  height: var(--size);
+  flex: none;
+  border-radius: 50%;
+  background: none;
+  padding: 0;
+}
+
+.mic__core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffc2d0, #ff8fa3 60%, #e0607e);
+  box-shadow: 0 7px 0 #c24d6b, 0 10px 20px rgba(74, 59, 92, 0.25);
+  animation: mic-idle 2s ease-out infinite;
+  transition: transform 0.1s;
+}
+
+.mic:active .mic__core {
+  transform: translateY(4px);
+  box-shadow: 0 3px 0 #c24d6b;
+}
+
+.mic__icon {
+  font-size: calc(var(--size) * 0.46);
+  line-height: 1;
+  transform: scale(calc(1 + var(--lvl) * 0.25));
+  transition: transform 80ms;
+}
+
+.mic__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 6px solid;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    transform 80ms linear,
+    opacity 120ms;
+}
+
+.mic__ring--1 {
+  border-color: #ffd54a;
+}
+.mic__ring--2 {
+  border-color: #7ed7c1;
+}
+.mic__ring--3 {
+  border-color: #a79bff;
+}
+
+.mic--on .mic__core {
+  animation: none;
+  background: radial-gradient(circle at 35% 30%, #fff1b8, #ffd54a 60%, #f0a830);
+  box-shadow: 0 7px 0 #c98a1e, 0 0 30px #ffd54a;
+}
+
+.mic--on .mic__ring {
+  opacity: calc(0.35 + var(--lvl));
+}
+.mic--on .mic__ring--1 {
+  transform: scale(calc(1.08 + var(--lvl) * 0.5));
+}
+.mic--on .mic__ring--2 {
+  transform: scale(calc(1.16 + var(--lvl) * 1));
+}
+.mic--on .mic__ring--3 {
+  transform: scale(calc(1.24 + var(--lvl) * 1.5));
+}
+
+.mic__burst {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 8px solid #7ed7c1;
+  pointer-events: none;
+  animation: mic-burst 0.6s ease-out forwards;
+}
+
+@keyframes mic-idle {
+  0% {
+    box-shadow: 0 7px 0 #c24d6b, 0 0 0 0 #ff8fa388;
+  }
+  100% {
+    box-shadow: 0 7px 0 #c24d6b, 0 0 0 22px #ff8fa300;
+  }
+}
+
+@keyframes mic-burst {
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}

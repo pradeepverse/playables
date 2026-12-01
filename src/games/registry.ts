@@ -1,6 +1,7 @@
 import type { ComponentType, LazyExoticComponent } from 'react'
+import { lazy } from 'react'
 import type { Phrase } from '../lib/speech'
-// Adding the first game? Also: import { lazy } from 'react'
+import helpPetsPhrases from './help-the-pets/phrases.json'
 
 export type GameInfo = {
   /** URL slug: the game is played at /play/<id>. Never change it once shipped. */
@@ -37,7 +38,19 @@ export type GameInfo = {
  *     component: lazy(() => import('./my-game/MyGame')),
  *   },
  */
-export const games: GameInfo[] = []
+export const games: GameInfo[] = [
+  {
+    id: 'help-the-pets',
+    title: 'Help the Pets!',
+    names: helpPetsPhrases.title,
+    emoji: '🐾',
+    minAge: 4,
+    maxAge: 7,
+    skills: ['English words', 'Listening', 'Speaking', 'Kind words'],
+    color: '#ffb3c6',
+    component: lazy(() => import('./help-the-pets/HelpPets')),
+  },
+]
 
 export function findGame(id: string | undefined): GameInfo | undefined {
   return games.find((g) => g.id === id)

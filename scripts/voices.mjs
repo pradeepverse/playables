@@ -73,7 +73,8 @@ for (const f of files) {
       continue
     }
     for (const l of LANGS) if (typeof phrase[l] === 'string' && phrase[l].trim()) wanted[l].add(phrase[l].trim())
-    if (!phrase.ta) problems.push(`${relative(ROOT, f)} → "${key}": no Tamil yet (Tamil mode will use English)`)
+    // "ta": "" means "English on purpose" (e.g. the English word a game teaches).
+    if (phrase.ta === undefined) problems.push(`${relative(ROOT, f)} → "${key}": no Tamil yet (Tamil mode will use English)`)
   }
 }
 

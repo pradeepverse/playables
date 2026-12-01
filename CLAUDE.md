@@ -27,6 +27,10 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
 - `lib/storage.ts`: `load/save` for per-game progress (keys are namespaced; never throws).
 - `components/Confetti.tsx`: celebration burst.
 - `components/HoldButton.tsx`: press-and-hold parent lock (home button, grown-up settings).
+- `components/Critter.tsx`: original round cartoon animal in inline SVG (kitten, bunny, puppy, duck, bear, frog, pig),
+  moods `happy / sad / surprised / celebrating`, optional `colors` to make new friends. Breathes and blinks by itself.
+- `components/MicButton.tsx`: big "talk to me" mic whose rings pulse with the child's voice; bump `startKey` to
+  start listening right after a question. Always pair it with a tap alternative.
 - If a helper would help two or more games, add it to `lib/` or `components/`. Don't copy it.
 
 ## Design principles for every game
@@ -50,6 +54,7 @@ Every game speaks through one narrator per language, so the whole app sounds lik
   `{ "title": { "en": "Balloon Pop", "ta": "பலூன் உடைப்போம்" }, "findRed": { "en": "…", "ta": "…" } }`.
   Import it and call `say(p.findRed)`. Join pieces with arrays: `say([p.youFound, numberPhrase(3), p.apples])`.
   Reuse `phrases` from `lib/speech.ts` (praise, numbers, colours) instead of re-writing them.
+  An English word the game *teaches* gets `"ta": ""`: it stays English in Tamil mode, and `npm run voices` won't flag it.
   Set the registry entry's `names: p.title` so the home card speaks and shows the title in the chosen language.
 - **Clips:** `npm run voices` (`-- --dry` first to see the credit cost) sends any new lines to ElevenLabs
   and saves mp3s in `public/voice/` plus `src/voice/manifest.json`. Commit both. Lines without a clip
