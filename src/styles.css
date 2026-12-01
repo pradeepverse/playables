@@ -166,7 +166,9 @@ button {
   animation: bob 1.2s ease-in-out infinite;
 }
 
-.home-hold {
+/* .hold.home-hold: beats `.hold { position: relative }` below, or the button's box
+   would stretch across the whole top of the screen and swallow taps meant for the game. */
+.hold.home-hold {
   position: absolute;
   z-index: 100;
   top: max(10px, env(safe-area-inset-top));

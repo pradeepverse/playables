@@ -197,6 +197,51 @@
   animation: friend-leap 1s ease-in-out;
 }
 
+.friend {
+  cursor: pointer;
+}
+
+/* a little bob while the animal is talking */
+.friend--talking > .critter {
+  animation: friend-talk 0.36s ease-in-out infinite;
+}
+@keyframes friend-talk {
+  50% {
+    transform: scale(1.04, 0.96) translateY(2%);
+  }
+}
+
+/* big "say it again" button */
+.again {
+  position: absolute;
+  z-index: 6;
+  top: max(14px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 38px;
+  background: radial-gradient(circle at 35% 30%, #d9f6ff, #8fd3ff 65%, #5bb8e8);
+  box-shadow: 0 6px 0 #3f93c2;
+}
+.again:active {
+  translate: 0 4px;
+  box-shadow: 0 2px 0 #3f93c2;
+}
+.again--on {
+  animation: again-wave 0.8s ease-out infinite;
+}
+@keyframes again-wave {
+  from {
+    box-shadow: 0 6px 0 #3f93c2, 0 0 0 0 #8fd3ffaa;
+  }
+  to {
+    box-shadow: 0 6px 0 #3f93c2, 0 0 0 18px #8fd3ff00;
+  }
+}
+
 @keyframes friend-leap {
   50% {
     transform: translateY(-30%);

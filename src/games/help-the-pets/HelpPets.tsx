@@ -3,7 +3,7 @@ import Critter, { type CritterMood } from '../../components/Critter'
 import Confetti from '../../components/Confetti'
 import MicButton from '../../components/MicButton'
 import { saidAny, stopListening, type ListenResult } from '../../lib/listen'
-import { phrases, say, textOf } from '../../lib/speech'
+import { phrases, say, textOf, type Sayable } from '../../lib/speech'
 import { sfx } from '../../lib/sound'
 import { load, save } from '../../lib/storage'
 import { shuffle } from '../../lib/random'
@@ -40,6 +40,18 @@ export default function HelpPets() {
   const quietTries = useRef(0)
   const phaseRef = useRef(phase)
   phaseRef.current = phase
+
+  // The animal's last line, so she can hear it again (tap the animal or 🔊).
+  const lastLine = useRef<Sayable | null>(null)
+  const talkId = useRef(0)
+  const [talking, setTalking] = useState(false)
+  const talk = useCallback(async (line: Sayable) => {
+    lastLine.current = line
+    const id = ++talkId.current
+    setTalking(true)
+    await say(line)
+    if (id === talkId.current) setTalking(false)
+  }, [])
 
   const nextScene = useMemo(() => {
     const fresh = scenes.find((s) => !progress.rescued.includes(s.id))
@@ -89,9 +101,9 @@ export default function HelpPets() {
       setNewFriend(null)
       quietTries.current = 0
       setPhase('choose')
-      if (t === token.current) void say([s.ask, s.need])
+      if (t === token.current) void talk([s.ask, s.need])
     },
-    [progress.plays],
+    [progress.plays, talk],
   )
 
   const pickItem = async (item: Item, i: number) => {
@@ -101,7 +113,7 @@ export default function HelpPets() {
       setWobble({ i, n: Date.now() })
       setMisses((m) => m + 1)
       // Name what she picked (free vocabulary), then ask again.
-      void say([p.thatIs, item.name, scene.need])
+      void talk([p.thatIs, item.name, scene.need])
       return
     }
     const t = ++token.current
@@ -115,10 +127,10 @@ export default function HelpPets() {
       setGot(true)
       sfx.pop()
     }, 650)
-    await say(scene.yes)
+    await talk(scene.yes)
     if (t !== token.current) return
     setPhase('voice')
-    await say([scene.lead, scene.magic])
+    await talk([scene.lead, scene.magic])
     if (t !== token.current) return
     setListenKey((k) => k + 1)
   }
@@ -140,15 +152,15 @@ export default function HelpPets() {
 
     const magicText = textOf(scene.magic, 'en')
     if (how === 'voice' && saidAny(text, [magicText, ...magicText.split(/[ ,!]+/).filter((w) => w.length > 2)])) {
-      await say([p.youSaid, scene.magic, phrases.wellDone])
+      await talk([p.youSaid, scene.magic, phrases.wellDone])
     } else if (how === 'voice') {
       // Celebrate the attempt, then model the words (a recast).
-      await say([p.iHeardYou, scene.magic])
+      await talk([p.iHeardYou, scene.magic])
     } else {
-      await say(scene.magic)
+      await talk(scene.magic)
     }
     if (t !== token.current) return
-    await say(scene.thanks)
+    await talk(scene.thanks)
     if (t !== token.current) return
     later(() => {
       if (t !== token.current) return
@@ -163,16 +175,25 @@ export default function HelpPets() {
     const t = token.current
     if (r.reason === 'no-mic') {
       setNoMic(true)
-      return void say(p.tapWord)
+      return void talk(p.tapWord)
     }
     // Quiet: say it with her once and listen again, then just leave the tap option.
     quietTries.current += 1
     if (quietTries.current === 1) {
-      await say([p.together, scene.magic])
+      await talk([p.together, scene.magic])
       if (t === token.current && phaseRef.current === 'voice') setListenKey((k) => k + 1)
     } else {
-      void say(p.tapWord)
+      void talk(p.tapWord)
     }
+  }
+
+  const repeat = async () => {
+    const line = lastLine.current ?? (phase === 'voice' ? [scene.lead, scene.magic] : [scene.ask, scene.need])
+    const listening = phaseRef.current === 'voice'
+    if (listening) stopListening() // so the mic doesn't hear the narrator
+    const t = token.current
+    await talk(line)
+    if (listening && t === token.current && phaseRef.current === 'voice') setListenKey((k) => k + 1)
   }
 
   // ---------- render ----------
@@ -205,7 +226,13 @@ export default function HelpPets() {
           <DecorEmoji key={`${d.e}-${d.x}-${k}`} d={d} />
         ))}
 
-        <div ref={friendRef} className={`friend friend--${rescued ? to : from} ${rescued && from !== to ? 'friend--moving' : ''}`}>
+        <div
+          ref={friendRef}
+          role="button"
+          aria-label="Say it again"
+          onClick={() => void repeat()}
+          className={`friend friend--${rescued ? to : from} ${rescued && from !== to ? 'friend--moving' : ''} ${talking ? 'friend--talking' : ''}`}
+        >
           <Critter kind={scene.kind} colors={scene.colors} mood={mood} dirty={scene.dirty && !rescued} />
           {got && (
             <span className="friend__got">
@@ -215,9 +242,13 @@ export default function HelpPets() {
           {rescued && <Burst key={burst} emoji={scene.effect} />}
         </div>
 
+        <button type="button" className={`again ${talking ? 'again--on' : ''}`} aria-label="Say it again" onClick={() => void repeat()}>
+          🔊
+        </button>
+
         {scene.bg === 'night' && <div className={`scene__dark ${rescued ? 'scene__dark--lit' : ''}`} />}
 
-        <button className="bubble" type="button" onClick={() => void say(phase === 'voice' ? [scene.lead, scene.magic] : [scene.ask, scene.need])}>
+        <button className="bubble" type="button" onClick={() => void repeat()}>
           {phase === 'voice' ? (
             <span className="bubble__say">🗣️</span>
           ) : rescued ? (
@@ -227,7 +258,6 @@ export default function HelpPets() {
           ) : (
             <span className="bubble__q">❓</span>
           )}
-          <span className="bubble__replay">🔊</span>
         </button>
       </div>
 
