@@ -1,0 +1,240 @@
+.ed {
+  --ink: #4a3b5c;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+/* Every scene fills the stage and sizes its art from the stage (cq units). */
+.ed-scene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  touch-action: none;
+  --ellie: min(80cqw, 56cqh);
+  animation: ed-scene-in 0.6s ease-out;
+}
+
+@keyframes ed-scene-in {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+/* ---------- particles (fx.ts) ---------- */
+
+.ed-fx {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx {
+  position: absolute;
+  line-height: 1;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.fx--bubble {
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 26%, #fff 0 7%, rgba(255, 255, 255, 0) 13%),
+    radial-gradient(circle at 68% 74%, rgba(255, 255, 255, 0.55) 0 5%, rgba(255, 255, 255, 0) 10%),
+    radial-gradient(circle, rgba(190, 230, 255, 0.12) 52%, rgba(255, 170, 235, 0.35) 70%, rgba(150, 220, 255, 0.55) 84%, rgba(255, 255, 255, 0.85) 93%, rgba(255, 255, 255, 0) 100%);
+}
+
+.fx-throw {
+  position: absolute;
+  z-index: 45;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.fx-throw__item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0 !important;
+  transform: translate(-50%, -50%);
+  animation: none !important;
+}
+
+/* ---------- next part of the day ---------- */
+
+.ed-next {
+  position: absolute;
+  z-index: 60;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 35% 30%, #fffbe6, #ffe08a 55%, #ffc23d);
+  box-shadow:
+    0 8px 0 #d99a1c,
+    0 14px 30px rgba(74, 59, 92, 0.3);
+  animation:
+    ed-next-in 0.6s cubic-bezier(0.3, 1.6, 0.5, 1),
+    ed-next-call 1.6s ease-in-out 0.6s infinite;
+}
+
+.ed-next:active {
+  translate: 0 5px;
+  box-shadow: 0 3px 0 #d99a1c;
+}
+
+.ed-next__icon {
+  font-size: 68px;
+  line-height: 1;
+  filter: drop-shadow(0 4px 0 rgba(0, 0, 0, 0.12));
+}
+
+@keyframes ed-next-in {
+  from {
+    scale: 0;
+    rotate: -40deg;
+  }
+}
+
+@keyframes ed-next-call {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  40% {
+    transform: translateY(-14px) scale(1.06, 0.96);
+  }
+  60% {
+    transform: translateY(0) scale(0.96, 1.04);
+  }
+}
+
+/* circle wipe between scenes */
+.ed-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  background: radial-gradient(circle at 80% 80%, #fff4c9, #ffd36b 60%, #ffb648);
+  clip-path: circle(0% at 86% 86%);
+  transition: clip-path 0.5s ease-in;
+}
+
+.ed-wipe--on {
+  clip-path: circle(150% at 86% 86%);
+}
+
+/* ---------- "I'm listening" badge ---------- */
+
+.ed-listen {
+  --lvl: 0;
+  position: absolute;
+  z-index: 30;
+  width: 74px;
+  height: 74px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff, #ffe7f0 70%, #ffc9dc);
+  box-shadow: 0 6px 0 rgba(196, 92, 130, 0.35);
+  opacity: 0;
+  scale: 0.4;
+  pointer-events: none;
+  transition:
+    opacity 0.25s,
+    scale 0.35s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.ed-listen--on {
+  opacity: 1;
+  scale: 1;
+}
+
+.ed-listen span {
+  font-size: 38px;
+  line-height: 1;
+  transform: scale(calc(1 + var(--lvl) * 0.35));
+  transition: transform 80ms;
+}
+
+.ed-listen i {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 5px solid #ff9ec2;
+  opacity: calc(0.25 + var(--lvl));
+  transform: scale(calc(1.1 + var(--lvl) * 1.2));
+  transition: transform 80ms linear;
+}
+
+.ed-listen i + i {
+  border-color: #ffd36b;
+  transform: scale(calc(1.25 + var(--lvl) * 2));
+}
+
+.ed-listen--on i {
+  animation: ed-listen-idle 1.6s ease-out infinite;
+}
+
+@keyframes ed-listen-idle {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 158, 194, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 16px rgba(255, 158, 194, 0);
+  }
+}
+
+/* ---------- things to tap ---------- */
+
+/* glowing "tap me" halo plus a pointing finger after a while */
+.ed-glow {
+  animation: ed-glow 1.4s ease-in-out infinite;
+}
+
+@keyframes ed-glow {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(255, 214, 92, 0));
+  }
+  50% {
+    filter: drop-shadow(0 0 14px rgba(255, 214, 92, 0.95)) drop-shadow(0 0 4px #fff);
+  }
+}
+
+.ed-hand {
+  position: absolute;
+  z-index: 50;
+  font-size: 56px;
+  line-height: 1;
+  pointer-events: none;
+  animation: ed-hand 1.1s ease-in-out infinite;
+  filter: drop-shadow(0 4px 2px rgba(0, 0, 0, 0.2));
+}
+
+@keyframes ed-hand {
+  0%,
+  100% {
+    transform: translate(10px, 18px) rotate(-12deg);
+  }
+  50% {
+    transform: translate(0, 0) rotate(-12deg) scale(0.92);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ed *,
+  .ed *::before,
+  .ed *::after {
+    animation-iteration-count: 1 !important;
+  }
+}

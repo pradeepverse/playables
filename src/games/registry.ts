@@ -2,6 +2,7 @@ import type { ComponentType, LazyExoticComponent } from 'react'
 import { lazy } from 'react'
 import type { Phrase } from '../lib/speech'
 import helpPetsPhrases from './help-the-pets/phrases.json'
+import elliePhrases from './ellies-day/phrases.json'
 
 export type GameInfo = {
   /** URL slug: the game is played at /play/<id>. Never change it once shipped. */
@@ -49,6 +50,17 @@ export const games: GameInfo[] = [
     skills: ['English words', 'Listening', 'Speaking', 'Kind words'],
     color: '#ffb3c6',
     component: lazy(() => import('./help-the-pets/HelpPets')),
+  },
+  {
+    id: 'ellies-day',
+    title: "Ellie's Day",
+    names: elliePhrases.title,
+    emoji: '🐘',
+    minAge: 2,
+    maxAge: 3,
+    skills: ['First words', 'Food', 'Body parts', 'Daily routine'],
+    color: '#c9cff8',
+    component: lazy(() => import('./ellies-day/EllieDay')),
   },
 ]
 

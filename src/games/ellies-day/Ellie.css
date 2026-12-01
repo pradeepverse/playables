@@ -1,0 +1,414 @@
+/* ==========================================================================
+   Baby elephant rig, pairs with character.svg (every class/id prefixed bb-).
+
+   Root:  <svg class="bb-char" data-mouth="smile|laugh|o|chew|sad"
+                data-eyes="open|happy|closed" data-brows="neutral|up|sad|happy"
+                data-trunk="down|up" data-mood="sad|surprised|sleepy"
+                data-spray data-tear style="--bb-gaze-x:0px; --bb-gaze-y:0px">
+   Action classes on the root: bb-hop (one hop) | bb-hopping (loop) |
+                               bb-giggle | bb-talking | bb-chewing
+
+   Lengths are user units of the 400x400 viewBox. Groups that animate never
+   carry a transform attribute (CSS would replace it); static posing lives on
+   inner groups. Pivots below use view-box px unless noted as fill-box.
+   ========================================================================== */
+
+.bb-char {
+  display: block;
+  overflow: visible;
+}
+
+/* ---------- pivots ---------- */
+.bb-whole,
+.bb-shadow { transform-origin: 200px 372px; }
+.bb-body { transform-origin: 200px 370px; }
+.bb-head { transform-origin: 200px 262px; }
+.bb-ear-left { transform-origin: 130px 172px; }
+.bb-ear-right { transform-origin: 270px 172px; }
+.bb-arm-left { transform-origin: 133px 244px; }
+.bb-arm-right { transform-origin: 267px 244px; }
+.bb-leg-left { transform-origin: 150px 336px; }
+.bb-leg-right { transform-origin: 250px 336px; }
+.bb-tail { transform-origin: 281px 346px; }
+.bb-trunk-down { transform-origin: 200px 190px; }
+.bb-trunk-up { transform-origin: 200px 238px; }
+
+.bb-eye,
+.bb-brow,
+.bb-eyelid,
+.bb-mouth,
+.bb-cheek,
+.bb-tear,
+.bb-drop { transform-box: fill-box; }
+.bb-eye,
+.bb-brow,
+.bb-cheek,
+.bb-drop,
+.bb-mouth-o,
+.bb-mouth-chew { transform-origin: 50% 50%; }
+.bb-eyelid,
+.bb-mouth,
+.bb-tear { transform-origin: 50% 0%; }
+
+/* ---------- variants (the raw SVG hides them with display="none") ---------- */
+
+/* eyelids always exist, rolled up to the brow; blinking scales them down */
+.bb-char .bb-eyelid {
+  display: inline;
+  transform: scaleY(0);
+  animation: bb-blink 5.6s infinite;
+}
+.bb-char[data-eyes='closed'] .bb-eyelid {
+  transform: scaleY(1);
+  animation: none;
+}
+.bb-char[data-eyes='happy'] .bb-eyes-open { display: none; }
+.bb-char[data-eyes='happy'] .bb-eyes-happy { display: inline; }
+
+.bb-char[data-mouth] .bb-mouth { display: none; }
+.bb-char[data-mouth='smile'] .bb-mouth-smile,
+.bb-char[data-mouth='laugh'] .bb-mouth-laugh,
+.bb-char[data-mouth='o'] .bb-mouth-o,
+.bb-char[data-mouth='chew'] .bb-mouth-chew,
+.bb-char[data-mouth='sad'] .bb-mouth-sad { display: inline; }
+
+.bb-brow { transition: transform 0.25s ease; }
+.bb-char[data-brows='up'] .bb-brow { transform: translateY(-9px); }
+.bb-char[data-brows='happy'] .bb-brow { transform: translateY(-4px); }
+.bb-char[data-brows='sad'] .bb-brow-left { transform: translateY(-3px) rotate(-18deg); }
+.bb-char[data-brows='sad'] .bb-brow-right { transform: translateY(-3px) rotate(18deg); }
+
+.bb-char[data-trunk='up'] .bb-trunk-down { display: none; }
+.bb-char[data-trunk='up'] .bb-trunk-up { display: inline; }
+.bb-char[data-spray] .bb-spray { display: inline; }
+.bb-char[data-tear] .bb-tear {
+  display: inline;
+  animation: bb-tear 2.2s ease-in infinite;
+}
+
+/* gaze: set --bb-gaze-x / --bb-gaze-y on the root (about -6px..6px / -5px..5px) */
+.bb-pupil {
+  transform: translate(var(--bb-gaze-x, 0px), var(--bb-gaze-y, 0px));
+  transition: transform 0.22s cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+
+/* ---------- idle: breathing, blinking, ear flaps, tail, trunk ---------- */
+.bb-body { animation: bb-breathe 3.6s ease-in-out infinite; }
+.bb-head { animation: bb-head-idle 3.6s ease-in-out infinite; }
+.bb-arm-left,
+.bb-arm-right { animation: bb-arm-idle 3.6s ease-in-out infinite; }
+.bb-ear-left { animation: bb-ear-flap-l 7s ease-in-out infinite; }
+.bb-ear-right { animation: bb-ear-flap-r 7s ease-in-out 0.06s infinite; }
+.bb-tail { animation: bb-tail-wag 2.8s ease-in-out infinite; }
+.bb-trunk-down { animation: bb-trunk-sway 4.8s ease-in-out infinite; }
+
+@keyframes bb-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.015, 1.035); }
+}
+@keyframes bb-head-idle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(0.6deg); }
+}
+@keyframes bb-arm-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+/* a single blink, then a double blink later in the cycle */
+@keyframes bb-blink {
+  0%, 46%, 50%, 88%, 91.6%, 93%, 96.6%, 100% { transform: scaleY(0); }
+  48%, 89.8%, 94.8% { transform: scaleY(1); }
+}
+/* left ear: positive rotation lifts it; scaleX narrows it as it swings forward */
+@keyframes bb-ear-flap-l {
+  0%, 62%, 100% { transform: rotate(0deg) scaleX(1); }
+  67% { transform: rotate(8deg) scaleX(0.9); }
+  72% { transform: rotate(-3deg) scaleX(1.02); }
+  77% { transform: rotate(6deg) scaleX(0.93); }
+  83% { transform: rotate(0deg) scaleX(1); }
+}
+@keyframes bb-ear-flap-r {
+  0%, 62%, 100% { transform: rotate(0deg) scaleX(1); }
+  67% { transform: rotate(-8deg) scaleX(0.9); }
+  72% { transform: rotate(3deg) scaleX(1.02); }
+  77% { transform: rotate(-6deg) scaleX(0.93); }
+  83% { transform: rotate(0deg) scaleX(1); }
+}
+@keyframes bb-tail-wag {
+  0%, 100% { transform: rotate(-6deg); }
+  50% { transform: rotate(10deg); }
+}
+@keyframes bb-trunk-sway {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(3deg); }
+  65% { transform: rotate(-2deg); }
+}
+
+/* ---------- happy hop: anticipation, stretch, apex, squash, settle ---------- */
+.bb-char.bb-hop .bb-whole { animation: bb-hop 0.95s both; }
+.bb-char.bb-hop .bb-shadow { animation: bb-hop-shadow 0.95s both; }
+.bb-char.bb-hop .bb-head { animation: bb-hop-head 0.95s both; }
+.bb-char.bb-hop .bb-arm-left { animation: bb-hop-arm-l 0.95s both; }
+.bb-char.bb-hop .bb-arm-right { animation: bb-hop-arm-r 0.95s both; }
+.bb-char.bb-hop .bb-ear-left { animation: bb-hop-ear-l 0.95s both; }
+.bb-char.bb-hop .bb-ear-right { animation: bb-hop-ear-r 0.95s both; }
+.bb-char.bb-hopping .bb-whole { animation: bb-hop 0.95s infinite; }
+.bb-char.bb-hopping .bb-shadow { animation: bb-hop-shadow 0.95s infinite; }
+.bb-char.bb-hopping .bb-head { animation: bb-hop-head 0.95s infinite; }
+.bb-char.bb-hopping .bb-arm-left { animation: bb-hop-arm-l 0.95s infinite; }
+.bb-char.bb-hopping .bb-arm-right { animation: bb-hop-arm-r 0.95s infinite; }
+.bb-char.bb-hopping .bb-ear-left { animation: bb-hop-ear-l 0.95s infinite; }
+.bb-char.bb-hopping .bb-ear-right { animation: bb-hop-ear-r 0.95s infinite; }
+
+@keyframes bb-hop {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+  16% { transform: translateY(0) scale(1.1, 0.87); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); } /* anticipation squash */
+  30% { transform: translateY(-46px) scale(0.92, 1.1); animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1); } /* launch stretch */
+  48% { transform: translateY(-74px) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.5); } /* apex, then fall */
+  66% { transform: translateY(0) scale(0.95, 1.07); animation-timing-function: ease-out; } /* touch down */
+  76% { transform: translateY(0) scale(1.13, 0.85); animation-timing-function: ease-in-out; } /* landing squash */
+  88% { transform: translateY(0) scale(0.97, 1.03); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes bb-hop-shadow {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  16% { transform: scale(1.06); opacity: 1; }
+  48% { transform: scale(0.62); opacity: 0.45; }
+  66% { transform: scale(1); opacity: 1; }
+  76% { transform: scale(1.08); opacity: 1; }
+}
+@keyframes bb-hop-head {
+  0%, 100% { transform: translateY(0); }
+  16% { transform: translateY(5px); }
+  30% { transform: translateY(-3px); }
+  66% { transform: translateY(-2px); }
+  78% { transform: translateY(6px); }
+  90% { transform: translateY(-1px); }
+}
+@keyframes bb-hop-arm-l {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(-6deg); }
+  36% { transform: rotate(62deg); }
+  56% { transform: rotate(70deg); }
+  74% { transform: rotate(18deg); }
+  86% { transform: rotate(-4deg); }
+}
+@keyframes bb-hop-arm-r {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(6deg); }
+  36% { transform: rotate(-62deg); }
+  56% { transform: rotate(-70deg); }
+  74% { transform: rotate(-18deg); }
+  86% { transform: rotate(4deg); }
+}
+/* ears follow through: dragged down on the way up, float at the apex, flop on landing */
+@keyframes bb-hop-ear-l {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(6deg); }
+  34% { transform: rotate(-14deg); }
+  52% { transform: rotate(10deg); }
+  68% { transform: rotate(4deg); }
+  78% { transform: rotate(-10deg); }
+  90% { transform: rotate(3deg); }
+}
+@keyframes bb-hop-ear-r {
+  0%, 100% { transform: rotate(0deg); }
+  16% { transform: rotate(-6deg); }
+  34% { transform: rotate(14deg); }
+  52% { transform: rotate(-10deg); }
+  68% { transform: rotate(-4deg); }
+  78% { transform: rotate(10deg); }
+  90% { transform: rotate(-3deg); }
+}
+
+/* ---------- giggle: body wiggle, quick head jiggle, paws to the tummy ---------- */
+.bb-char.bb-giggle .bb-whole { animation: bb-giggle 1s ease-in-out both; }
+.bb-char.bb-giggle .bb-head { animation: bb-giggle-head 0.25s ease-in-out 4; }
+.bb-char.bb-giggle .bb-arm-left { animation: bb-giggle-arm-l 0.25s ease-in-out 4; }
+.bb-char.bb-giggle .bb-arm-right { animation: bb-giggle-arm-r 0.25s ease-in-out 4; }
+
+@keyframes bb-giggle {
+  0%, 100% { transform: rotate(0deg) translateY(0) scale(1, 1); }
+  10% { transform: rotate(-4deg) translateY(-4px) scale(1.02, 0.98); }
+  22% { transform: rotate(4deg) translateY(0) scale(1, 1); }
+  34% { transform: rotate(-3.5deg) translateY(-4px) scale(1.02, 0.98); }
+  46% { transform: rotate(3.5deg) translateY(0) scale(1, 1); }
+  58% { transform: rotate(-2.5deg) translateY(-3px) scale(1.01, 0.99); }
+  70% { transform: rotate(2deg) translateY(0) scale(1, 1); }
+  84% { transform: rotate(-1deg) translateY(-1px) scale(1, 1); }
+}
+@keyframes bb-giggle-head {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  50% { transform: rotate(-3deg) translateY(-3px); }
+}
+@keyframes bb-giggle-arm-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-14deg) translateY(-3px); }
+}
+@keyframes bb-giggle-arm-r {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(14deg) translateY(-3px); }
+}
+
+/* ---------- talking: open mouth flaps from the top lip, head nods, trunk lifts ---------- */
+.bb-char.bb-talking .bb-mouth { display: none; }
+.bb-char.bb-talking .bb-mouth-laugh {
+  display: inline;
+  animation: bb-talk 0.7s ease-in-out infinite;
+}
+.bb-char.bb-talking .bb-head { animation: bb-talk-head 0.7s ease-in-out infinite; }
+.bb-char.bb-talking .bb-trunk-down { animation: bb-talk-trunk 0.7s ease-in-out infinite; }
+
+@keyframes bb-talk {
+  0%, 100% { transform: scale(0.9, 0.28); }
+  15% { transform: scale(1, 0.95); }
+  30% { transform: scale(0.95, 0.5); }
+  48% { transform: scale(1.02, 0.8); }
+  64% { transform: scale(0.92, 0.3); }
+  80% { transform: scale(1, 0.7); }
+}
+@keyframes bb-talk-head {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-2px) rotate(-1deg); }
+  60% { transform: translateY(-1px) rotate(1deg); }
+}
+@keyframes bb-talk-trunk {
+  0%, 100% { transform: rotate(0deg); }
+  30% { transform: rotate(-4deg); }
+  70% { transform: rotate(2deg); }
+}
+
+/* ---------- chewing: closed happy mouth munches, cheeks puff ---------- */
+.bb-char.bb-chewing .bb-mouth { display: none; }
+.bb-char.bb-chewing .bb-mouth-chew {
+  display: inline;
+  animation: bb-chew 0.55s ease-in-out infinite;
+}
+.bb-char.bb-chewing .bb-cheek { animation: bb-cheek-puff 0.55s ease-in-out infinite; }
+.bb-char.bb-chewing .bb-head { animation: bb-chew-head 0.55s ease-in-out infinite; }
+
+@keyframes bb-chew {
+  0%, 100% { transform: scale(1, 1) translateY(0); }
+  50% { transform: scale(0.82, 1.3) translateY(2px); }
+}
+@keyframes bb-cheek-puff {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.14, 1.1); }
+}
+@keyframes bb-chew-head {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1.5px); }
+}
+
+/* ---------- water spray from the raised trunk, tear ---------- */
+.bb-char[data-spray] .bb-drop { animation: bb-spray 0.8s linear infinite; }
+.bb-char[data-spray] .bb-drop-2 { animation-delay: -0.16s; }
+.bb-char[data-spray] .bb-drop-3 { animation-delay: -0.32s; }
+.bb-char[data-spray] .bb-drop-4 { animation-delay: -0.48s; }
+.bb-char[data-spray] .bb-drop-5 { animation-delay: -0.64s; }
+
+@keyframes bb-spray {
+  0% { transform: translate(-14px, 10px) scale(0.4); opacity: 0; }
+  20% { opacity: 1; }
+  100% { transform: translate(28px, -20px) scale(1.1); opacity: 0; }
+}
+@keyframes bb-tear {
+  0% { transform: translateY(-6px) scale(0.4); opacity: 0; }
+  20% { transform: translateY(0) scale(1); opacity: 1; }
+  80% { transform: translateY(16px) scale(1); opacity: 1; }
+  100% { transform: translateY(22px) scale(0.9); opacity: 0; }
+}
+
+/* ---------- mood body language (pair with mouth/eyes/brows) ---------- */
+.bb-char[data-mood='sad'] .bb-ear-left { animation: none; transform: rotate(-12deg); }
+.bb-char[data-mood='sad'] .bb-ear-right { animation: none; transform: rotate(12deg); }
+.bb-char[data-mood='sad'] .bb-trunk-down { animation: none; transform: rotate(5deg); }
+.bb-char[data-mood='sad'] .bb-head { animation: bb-sad-head 4s ease-in-out infinite; }
+@keyframes bb-sad-head {
+  0%, 100% { transform: translateY(5px) rotate(-3deg); }
+  50% { transform: translateY(6.5px) rotate(-3.5deg); }
+}
+
+.bb-char[data-mood='surprised'] .bb-ear-left { animation: none; transform: rotate(10deg) scaleX(0.95); }
+.bb-char[data-mood='surprised'] .bb-ear-right { animation: none; transform: rotate(-10deg) scaleX(0.95); }
+.bb-char[data-mood='surprised'] .bb-eye { transform: scale(1.07); }
+.bb-char[data-mood='surprised'] .bb-whole { animation: bb-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+@keyframes bb-pop {
+  0% { transform: scale(1, 1); }
+  40% { transform: scale(0.94, 1.08); }
+  100% { transform: scale(1, 1); }
+}
+
+.bb-char[data-mood='sleepy'] .bb-body { animation-duration: 5s; }
+.bb-char[data-mood='sleepy'] .bb-head { animation: bb-sleepy-head 5s ease-in-out infinite; }
+.bb-char[data-mood='sleepy'] .bb-ear-left { animation: none; transform: rotate(-8deg); }
+.bb-char[data-mood='sleepy'] .bb-ear-right { animation: none; transform: rotate(8deg); }
+@keyframes bb-sleepy-head {
+  0%, 100% { transform: translateY(4px) rotate(-5deg); }
+  50% { transform: translateY(1px) rotate(-4deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bb-char,
+  .bb-char * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
+
+/* ---------- game additions: wrapper, mud, scrub zones ---------- */
+
+.ellie {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  cursor: pointer;
+}
+
+.ellie__react {
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 92%;
+}
+
+.ellie .bb-char {
+  width: 100%;
+  height: 100%;
+}
+
+.ed-mud {
+  display: none;
+  transition: opacity 0.15s;
+}
+.ed-dirty-nose [data-mud='nose'],
+.ed-dirty-ears [data-mud='ears'],
+.ed-dirty-tummy [data-mud='tummy'],
+.ed-dirty-head [data-mud='head'],
+.ed-dirty-hands [data-mud='hands'] {
+  display: inline;
+}
+.ed-mud path {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.ed-target-nose [data-mud='nose'] path,
+.ed-target-ears [data-mud='ears'] path,
+.ed-target-tummy [data-mud='tummy'] path,
+.ed-target-head [data-mud='head'] path,
+.ed-target-hands [data-mud='hands'] path {
+  animation: ed-mud-pulse 0.9s ease-in-out infinite;
+}
+@keyframes ed-mud-pulse {
+  50% {
+    transform: scale(1.18) rotate(4deg);
+  }
+}
+
+.ed-zones,
+.ed-points {
+  pointer-events: none;
+}
+.ed-has-zones .ed-zones * {
+  pointer-events: all;
+}

@@ -21,7 +21,9 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
   `speak(text)` still works for one-offs but gets no Tamil and no recorded clip unless the text is in a phrases file.
 - `lib/listen.ts`: `listenForSound()` / `listenForWords()` for "say it!" games, `saidAny(text, answers)`.
 - `lib/settings.ts`: `getLang()` / `useLang()` (`'en' | 'ta'`), set by a parent in the ⚙️ settings.
-- `lib/sound.ts`: `sfx.pop / chime / boing / fanfare / whoosh / note(step)`, synthesized, no files.
+- `lib/sound.ts`: `sfx.pop / chime / boing / fanfare / whoosh / note(step)`, plus toddler-friendly
+  `squeak / duck / giggle / chomp / munch / splash / bubble(size) / slideUp / slideDown / sparkle / yawn / snore /
+  burp / trumpet / rumble / brush / click / musicBox(freq) / tada`. All synthesized, no files; paused while the app is hidden.
 - `lib/useLater.ts`: timeouts auto-cleared on unmount. Use instead of raw `setTimeout`.
 - `lib/random.ts`: `randInt`, `pick`, `shuffle`.
 - `lib/storage.ts`: `load/save` for per-game progress (keys are namespaced; never throws).
