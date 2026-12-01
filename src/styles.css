@@ -175,9 +175,7 @@ button {
 
 /* Press-and-hold parent lock (components/HoldButton.tsx). */
 .hold {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  position: relative;
 }
 
 .hold__btn {
@@ -215,6 +213,13 @@ button {
 }
 
 .hold__hint {
+  /* Floats beside the button so it never shifts the layout. */
+  position: absolute;
+  top: 50%;
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
+  white-space: nowrap;
+  pointer-events: none;
   background: rgb(255 255 255 / 0.85);
   border-radius: 999px;
   padding: 4px 12px;
@@ -225,6 +230,19 @@ button {
 
 .home__grownups {
   margin-left: auto;
+}
+
+.home__grownups .hold__hint {
+  left: auto;
+  right: calc(100% + 8px);
+}
+
+/* Phones: title and ⚙️ share the top row, age filters wrap underneath. */
+@media (max-width: 600px) {
+  .home__filters {
+    order: 2;
+    width: 100%;
+  }
 }
 
 .settings {
