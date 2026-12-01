@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Voice Lab</title>
+<!--
+  Dev-only page for auditioning narrator voices (English + Tamil):
+  ElevenLabs (what Playables uses), Gemini, and the device's built-in voice.
+  Run `npm run dev`, then open http://localhost:5173/tools/voice-lab.html
+  Not part of the production build. API keys stay in this browser only.
+-->
+<style>
+  :root {
+    --bg: #fff8e7; --card: #ffffff; --ink: #2b2118; --muted: #7a6a58;
+    --line: #eadfc9; --accent: #ff8a3d; --accent-ink: #fff; --ok: #2f9e6b; --err: #c8443a;
+    --chip: #fff1d6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #1b1712; --card: #26201a; --ink: #f4ead9; --muted: #b3a38c;
+      --line: #3b3127; --accent: #ff9a52; --accent-ink: #1b1712; --chip: #352b20;
+    }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 system-ui, "Segoe UI", "Noto Sans Tamil", sans-serif; }
+  main { max-width: 960px; margin: 0 auto; padding: 20px 16px 60px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  h2 { font-size: 15px; margin: 0 0 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+  p.sub { margin: 0 0 18px; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; margin-bottom: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .grow { flex: 1 1 220px; min-width: 0; }
+  label { font-size: 13px; color: var(--muted); display: block; margin-bottom: 4px; }
+  input[type=text], input[type=password], select, textarea {
+    width: 100%; padding: 9px 10px; border-radius: 9px; border: 1px solid var(--line);
+    background: var(--bg); color: var(--ink); font: inherit; }
+  textarea { min-height: 80px; resize: vertical; }
+  textarea.code { font: 12.5px/1.4 ui-monospace, Consolas, monospace; min-height: 220px; }
+  input[type=range] { width: 100%; }
+  button { font: inherit; border: 0; border-radius: 9px; padding: 9px 14px; cursor: pointer;
+    background: var(--accent); color: var(--accent-ink); font-weight: 600; }
+  button.ghost { background: var(--chip); color: var(--ink); font-weight: 500; }
+  button.small { padding: 5px 10px; font-size: 13px; }
+  button:disabled { opacity: .5; cursor: default; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+  .chip { background: var(--chip); color: var(--ink); border-radius: 999px; padding: 6px 11px;
+    font-size: 13.5px; font-weight: 500; text-align: left; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tabs button[aria-pressed=true] { background: var(--accent); color: var(--accent-ink); }
+  .tabs button[aria-pressed=false] { background: var(--chip); color: var(--ink); }
+  .voices { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px; max-height: 320px; overflow: auto; }
+  .voices label { display: flex; gap: 6px; align-items: center; margin: 0; color: var(--ink);
+    background: var(--bg); border: 1px solid var(--line); border-radius: 9px; padding: 6px 8px; font-size: 13.5px; }
+  .voices small { color: var(--muted); }
+  .sliders { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px 16px; margin-top: 12px; }
+  .status { font-size: 13.5px; color: var(--muted); min-height: 1.4em; }
+  .status.err { color: var(--err); } .status.ok { color: var(--ok); }
+  .result { border-top: 1px solid var(--line); padding: 10px 0; display: grid; gap: 6px; }
+  .result:first-child { border-top: 0; }
+  .result .meta { font-size: 12.5px; color: var(--muted); }
+  .result .text { font-size: 14.5px; }
+  .result .row audio { flex: 1 1 260px; min-width: 0; height: 36px; }
+  .result a { font-size: 13px; color: var(--accent); }
+  .empty { color: var(--muted); font-size: 14px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>🎙️ Voice Lab</h1>
+  <p class="sub">Audition narrator voices in English and Tamil, pick one per language, and copy the result into <code>src/voice/voice.config.json</code>. Each clip is cached on this page, so replaying it costs nothing.</p>
+
+  <section class="card">
+    <h2>1 · Provider &amp; key</h2>
+    <div class="tabs" role="group" aria-label="Provider">
+      <button data-provider="eleven" aria-pressed="true">ElevenLabs (Playables)</button>
+      <button data-provider="gemini" aria-pressed="false">Gemini (compare)</button>
+    </div>
+
+    <div data-for="eleven">
+      <div class="row">
+        <div class="grow">
+          <label for="elKey">ElevenLabs API key (elevenlabs.io → Developers → API keys)</label>
+          <input id="elKey" type="password" autocomplete="off" placeholder="sk_…" />
+        </div>
+        <div class="grow">
+          <label for="elModel">Model</label>
+          <select id="elModel"><option value="eleven_multilingual_v2">eleven_multilingual_v2</option></select>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" id="elLoad">Load my voices &amp; models</button>
+        <span class="status" id="elCredits"></span>
+      </div>
+    </div>
+
+    <div data-for="gemini" hidden>
+      <div class="row">
+        <div class="grow">
+          <label for="gmKey">Gemini API key (aistudio.google.com)</label>
+          <input id="gmKey" type="password" autocomplete="off" placeholder="AQ.… or AIza…" />
+        </div>
+        <div class="grow">
+          <label for="gmModel">TTS model</label>
+          <input id="gmModel" type="text" list="gmModels" value="gemini-2.5-flash-preview-tts" />
+          <datalist id="gmModels"></datalist>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px">
+        <button class="ghost" id="gmLoad">Find TTS models for this key</button>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:10px">
+      <label style="display:flex;gap:6px;align-items:center;margin:0"><input id="remember" type="checkbox" /> Remember keys in this browser</label>
+    </div>
+    <div class="status" id="keyStatus"></div>
+  </section>
+
+  <section class="card">
+    <h2>2 · What to say</h2>
+    <div class="tabs" role="group" aria-label="Language samples">
+      <button data-lang="en" aria-pressed="true">English</button>
+      <button data-lang="ta" aria-pressed="false">தமிழ் Tamil</button>
+      <button data-lang="mix" aria-pressed="false">Tanglish</button>
+    </div>
+    <div class="chips" id="samples"></div>
+    <div style="margin-top:12px">
+      <label for="text">Text <span id="cost"></span></label>
+      <textarea id="text"></textarea>
+    </div>
+    <div style="margin-top:10px" data-for="gemini" hidden>
+      <label for="style">Style direction (goes before the text; Gemini reads it as instructions)</label>
+      <input id="style" type="text" list="styles" value="Say warmly and slowly, like talking to a 3-year-old:" />
+      <datalist id="styles">
+        <option value="Say warmly and slowly, like talking to a 3-year-old:"></option>
+        <option value="Say excitedly, like celebrating a big win:"></option>
+        <option value="Say in a gentle, encouraging voice:"></option>
+        <option value=""></option>
+      </datalist>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3 · Voices</h2>
+
+    <div data-for="eleven">
+      <p class="status" style="margin:0 0 8px">Your account's voices show here. To try voices from the ElevenLabs Voice Library (it has Indian and Tamil voices), add them to “My Voices” on elevenlabs.io, then reload.</p>
+      <div class="row" style="margin-bottom:8px">
+        <input id="elFilter" class="grow" type="text" placeholder="Filter: name, accent, gender, use case…" />
+        <button class="ghost" id="elNone">Clear</button>
+      </div>
+      <div class="voices" id="elVoices"><p class="empty">Load your voices in step 1.</p></div>
+      <div class="sliders">
+        <div><label>Stability <b id="v_stability"></b></label><input type="range" id="stability" min="0" max="1" step="0.05" value="0.5" /></div>
+        <div><label>Similarity <b id="v_similarity_boost"></b></label><input type="range" id="similarity_boost" min="0" max="1" step="0.05" value="0.75" /></div>
+        <div><label>Style (expressiveness) <b id="v_style"></b></label><input type="range" id="style_ex" min="0" max="1" step="0.05" value="0.3" /></div>
+        <div><label>Speed <b id="v_speed"></b></label><input type="range" id="speed" min="0.7" max="1.2" step="0.05" value="0.9" /></div>
+      </div>
+    </div>
+
+    <div data-for="gemini" hidden>
+      <div class="voices" id="gmVoices"></div>
+    </div>
+
+    <div class="row" style="margin-top:12px">
+      <button id="go">🔊 Generate with selected voices</button>
+      <button class="ghost" id="browser">Compare: device voice</button>
+      <select id="browserVoice" class="grow" style="max-width:340px"></select>
+    </div>
+    <div class="status" id="genStatus"></div>
+  </section>
+
+  <section class="card">
+    <h2>Results</h2>
+    <div id="results"><p class="empty">Nothing yet. Pick a sample, choose some voices, and generate.</p></div>
+  </section>
+
+  <section class="card">
+    <h2>4 · Narrators → voice.config.json</h2>
+    <p class="status" style="margin:0 0 8px">Click “Use for English” / “Use for Tamil” on an ElevenLabs result, then copy this over <code>src/voice/voice.config.json</code> and run <code>npm run voices</code>.</p>
+    <textarea id="config" class="code" spellcheck="false"></textarea>
+    <div class="row" style="margin-top:8px"><button class="ghost" id="copyConfig">Copy</button><span class="status" id="copyStatus"></span></div>
+  </section>
+</main>
+
+<script>
+const $ = (id) => document.getElementById(id)
+const store = {
+  get(k) { try { return localStorage.getItem('voiceLab.' + k) } catch { return null } },
+  set(k, v) { try { v == null ? localStorage.removeItem('voiceLab.' + k) : localStorage.setItem('voiceLab.' + k, v) } catch {} },
+}
+function setStatus(el, msg, kind = '') { el.textContent = msg; el.className = 'status ' + kind }
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+
+// ---------- provider switch ----------
+let provider = store.get('provider') || 'eleven'
+function showProvider() {
+  document.querySelectorAll('[data-provider]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.provider === provider))
+  document.querySelectorAll('[data-for]').forEach((el) => el.hidden = el.dataset.for !== provider)
+  store.set('provider', provider)
+  updateCost()
+}
+document.querySelectorAll('[data-provider]').forEach((b) => b.onclick = () => { provider = b.dataset.provider; showProvider() })
+
+// ---------- keys ----------
+const remember = $('remember')
+for (const id of ['elKey', 'gmKey']) {
+  const v = store.get(id); if (v) { $(id).value = v; remember.checked = true }
+  $(id).addEventListener('change', persistKeys)
+}
+remember.addEventListener('change', persistKeys)
+function persistKeys() {
+  for (const id of ['elKey', 'gmKey']) store.set(id, remember.checked && $(id).value.trim() ? $(id).value.trim() : null)
+}
+
+// ---------- samples ----------
+const SAMPLES = {
+  en: ['Can you find the red balloon?', 'Yay! You did it! Great job!', 'One, two, three, four, five!',
+       'Oops! Let’s try that together.', 'What sound does the cow make?', 'Tap the biggest star!'],
+  ta: ['சிவப்பு பலூனைக் கண்டுபிடிக்க முடியுமா?', 'ஹையா! நீ செஞ்சுட்ட! அருமை!', 'ஒன்று, இரண்டு, மூன்று, நான்கு, ஐந்து!',
+       'அச்சச்சோ! சேர்ந்து மறுபடியும் செய்யலாம்.', 'பசு எப்படிக் கத்தும்?', 'பெரிய நட்சத்திரத்தைத் தொடு!'],
+  mix: ['Super! நீ ரொம்ப smart!', 'Red balloon எங்கே இருக்கு?', 'Wow, அஞ்சு apples! Count பண்ணலாமா?'],
+}
+let lang = 'en'
+const narratorLang = () => (lang === 'en' ? 'en' : 'ta')
+function renderSamples() {
+  $('samples').innerHTML = ''
+  for (const s of SAMPLES[lang]) {
+    const b = document.createElement('button'); b.className = 'chip'; b.textContent = s
+    b.onclick = () => { $('text').value = s; updateCost() }
+    $('samples').appendChild(b)
+  }
+  $('text').value = SAMPLES[lang][0]
+  updateCost()
+  fillDeviceVoices()
+}
+document.querySelectorAll('[data-lang]').forEach((b) => b.onclick = () => {
+  lang = b.dataset.lang
+  document.querySelectorAll('[data-lang]').forEach((x) => x.setAttribute('aria-pressed', x === b))
+  renderSamples()
+})
+$('text').addEventListener('input', updateCost)
+function updateCost() {
+  const n = $('text').value.trim().length
+  $('cost').textContent = provider === 'eleven' ? `· ${n} characters ≈ ${n} credits per voice` : ''
+}
+
+// ---------- shared results ----------
+const cache = new Map()
+function addResult({ title, meta, text, url, filename, onPlay, narrator }) {
+  const box = $('results')
+  box.querySelector('.empty')?.remove()
+  const el = document.createElement('div'); el.className = 'result'
+  el.innerHTML = `<div><strong></strong> <span class="meta"></span></div><div class="text"></div><div class="row"></div>`
+  el.querySelector('strong').textContent = title
+  el.querySelector('.meta').textContent = meta
+  el.querySelector('.text').textContent = text
+  const row = el.querySelector('.row')
+  let audio = null
+  if (url) {
+    audio = document.createElement('audio'); audio.controls = true; audio.src = url; row.appendChild(audio)
+    const dl = document.createElement('a'); dl.href = url; dl.download = filename; dl.textContent = 'Download'; row.appendChild(dl)
+  } else {
+    const b = document.createElement('button'); b.className = 'ghost small'; b.textContent = '▶ Play again'; b.onclick = onPlay; row.appendChild(b)
+  }
+  if (narrator) {
+    for (const [l, label] of [['en', 'Use for English'], ['ta', 'Use for Tamil']]) {
+      const b = document.createElement('button'); b.className = 'ghost small'; b.textContent = label
+      b.onclick = () => { setNarrator(l, narrator); b.textContent = '✓ ' + label }
+      row.appendChild(b)
+    }
+  }
+  box.prepend(el)
+  return audio
+}
+
+// ---------- ElevenLabs ----------
+const EL = 'https://api.elevenlabs.io/v1'
+let elVoices = []
+const elSelected = new Set(JSON.parse(store.get('elSelected') || '[]'))
+
+async function el(path, key, init = {}) {
+  const res = await fetch(EL + path, { ...init, headers: { 'xi-api-key': key, ...(init.headers || {}) } })
+  if (!res.ok) {
+    const j = await res.json().catch(() => ({}))
+    const d = j.detail
+    throw new Error((typeof d === 'string' ? d : d?.message) || `HTTP ${res.status}`)
+  }
+  return res
+}
+
+async function refreshCredits(key) {
+  try {
+    const s = await (await el('/user/subscription', key)).json()
+    setStatus($('elCredits'), `Credits: ${s.character_limit - s.character_count} left of ${s.character_limit} (${s.tier})`)
+  } catch { /* key may lack the user scope; not important */ }
+}
+
+$('elLoad').onclick = async () => {
+  const key = $('elKey').value.trim()
+  if (!key) return setStatus($('keyStatus'), 'Paste your ElevenLabs key first.', 'err')
+  persistKeys()
+  setStatus($('keyStatus'), 'Loading voices and models…')
+  try {
+    const [v, m] = await Promise.all([el('/voices', key).then((r) => r.json()), el('/models', key).then((r) => r.json())])
+    elVoices = v.voices || []
+    const tts = (m || []).filter((x) => x.can_do_text_to_speech)
+    const saved = store.get('elModel')
+    $('elModel').innerHTML = tts.map((x) => {
+      const ta = (x.languages || []).some((l) => /^ta/i.test(l.language_id) || /tamil/i.test(l.name))
+      return `<option value="${esc(x.model_id)}">${esc(x.name || x.model_id)}${ta ? ' · Tamil ✓' : ''}</option>`
+    }).join('')
+    if (saved && tts.some((x) => x.model_id === saved)) $('elModel').value = saved
+    else if (tts.some((x) => x.model_id === 'eleven_multilingual_v2')) $('elModel').value = 'eleven_multilingual_v2'
+    renderElVoices()
+    refreshCredits(key)
+    setStatus($('keyStatus'), `Key works ✓ ${elVoices.length} voices, ${tts.length} TTS models. Models marked “Tamil ✓” can speak Tamil.`, 'ok')
+  } catch (e) {
+    setStatus($('keyStatus'), 'ElevenLabs: ' + e.message + (e instanceof TypeError ? ' (network/CORS: is the browser allowed to call the API?)' : ''), 'err')
+  }
+}
+$('elModel').addEventListener('change', () => store.set('elModel', $('elModel').value))
+
+function renderElVoices() {
+  const q = $('elFilter').value.trim().toLowerCase()
+  const shown = elVoices.filter((v) => !q || JSON.stringify([v.name, v.labels, v.category, v.description]).toLowerCase().includes(q))
+  $('elVoices').innerHTML = shown.length ? shown.map((v) => {
+    const l = v.labels || {}
+    const tags = [l.gender, l.age, l.accent, l.use_case || l.description].filter(Boolean).join(' · ')
+    return `<label title="${esc(v.description || tags)}"><input type="checkbox" value="${esc(v.voice_id)}" ${elSelected.has(v.voice_id) ? 'checked' : ''}/>
+      <span>${esc(v.name)}<br><small>${esc(tags || v.category || '')}</small></span></label>`
+  }).join('') : '<p class="empty">No voices match.</p>'
+  $('elVoices').querySelectorAll('input').forEach((i) => i.onchange = () => {
+    i.checked ? elSelected.add(i.value) : elSelected.delete(i.value)
+    store.set('elSelected', JSON.stringify([...elSelected]))
+  })
+}
+$('elFilter').addEventListener('input', renderElVoices)
+$('elNone').onclick = () => { elSelected.clear(); store.set('elSelected', '[]'); renderElVoices() }
+
+const SLIDERS = [['stability', 'stability'], ['similarity_boost', 'similarity_boost'], ['style', 'style_ex'], ['speed', 'speed']]
+for (const [name, id] of SLIDERS) {
+  const saved = store.get('s_' + name); if (saved) $(id).value = saved
+  const show = () => { $('v_' + name).textContent = $(id).value; store.set('s_' + name, $(id).value) }
+  $(id).addEventListener('input', show); show()
+}
+const elSettings = () => Object.fromEntries(SLIDERS.map(([name, id]) => [name, Number($(id).value)]))
+
+async function elTts({ key, voiceId, model, text, settings }) {
+  const id = JSON.stringify(['el', voiceId, model, settings, text])
+  if (cache.has(id)) return { ...cache.get(id), cached: true }
+  const t0 = performance.now()
+  const res = await el(`/text-to-speech/${encodeURIComponent(voiceId)}?output_format=mp3_44100_64`, key, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json', accept: 'audio/mpeg' },
+    body: JSON.stringify({ text, model_id: model, voice_settings: settings }),
+  })
+  const entry = { url: URL.createObjectURL(await res.blob()), ms: Math.round(performance.now() - t0) }
+  cache.set(id, entry)
+  return entry
+}
+
+// ---------- Gemini ----------
+const GM = 'https://generativelanguage.googleapis.com/v1beta'
+const GM_VOICES = [
+  ['Zephyr','Bright'],['Puck','Upbeat'],['Charon','Informative'],['Kore','Firm'],['Fenrir','Excitable'],
+  ['Leda','Youthful'],['Orus','Firm'],['Aoede','Breezy'],['Callirrhoe','Easy-going'],['Autonoe','Bright'],
+  ['Enceladus','Breathy'],['Iapetus','Clear'],['Umbriel','Easy-going'],['Algieba','Smooth'],['Despina','Smooth'],
+  ['Erinome','Clear'],['Algenib','Gravelly'],['Rasalgethi','Informative'],['Laomedeia','Upbeat'],['Achernar','Soft'],
+  ['Alnilam','Firm'],['Schedar','Even'],['Gacrux','Mature'],['Pulcherrima','Forward'],['Achird','Friendly'],
+  ['Zubenelgenubi','Casual'],['Vindemiatrix','Gentle'],['Sadachbia','Lively'],['Sadaltager','Knowledgeable'],['Sulafat','Warm'],
+]
+$('gmVoices').innerHTML = GM_VOICES.map(([n, d]) =>
+  `<label><input type="checkbox" value="${n}" ${['Leda','Achird','Sulafat','Puck'].includes(n) ? 'checked' : ''}/> ${n} <small>${d}</small></label>`).join('')
+{ const m = store.get('gmModel'); if (m) $('gmModel').value = m }
+$('gmModel').addEventListener('change', () => store.set('gmModel', $('gmModel').value.trim()))
+
+// "AQ." keys are rejected via the x-goog-api-key header, so auth goes in ?key=.
+$('gmLoad').onclick = async () => {
+  const key = $('gmKey').value.trim()
+  if (!key) return setStatus($('keyStatus'), 'Paste your Gemini key first.', 'err')
+  persistKeys()
+  setStatus($('keyStatus'), 'Asking Google which models this key can use…')
+  try {
+    const res = await fetch(`${GM}/models?pageSize=1000&key=${encodeURIComponent(key)}`)
+    const json = await res.json()
+    if (!res.ok) throw new Error(json.error?.message || res.statusText)
+    const tts = (json.models || []).map((m) => m.name.replace(/^models\//, '')).filter((n) => /tts/i.test(n))
+    $('gmModels').innerHTML = tts.map((n) => `<option value="${esc(n)}"></option>`).join('')
+    if (tts.length && !tts.includes($('gmModel').value)) $('gmModel').value = tts[0]
+    store.set('gmModel', $('gmModel').value)
+    setStatus($('keyStatus'), tts.length ? `Key works ✓ TTS models: ${tts.join(', ')}` : 'Key works, but no TTS models are listed for it.', tts.length ? 'ok' : 'err')
+  } catch (e) { setStatus($('keyStatus'), 'Gemini: ' + e.message, 'err') }
+}
+
+function pcmToWav(b64, rate) {
+  const pcm = Uint8Array.from(atob(b64), (c) => c.charCodeAt(0))
+  const buf = new ArrayBuffer(44 + pcm.length), v = new DataView(buf)
+  const str = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)))
+  str(0, 'RIFF'); v.setUint32(4, 36 + pcm.length, true); str(8, 'WAVE'); str(12, 'fmt ')
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true)
+  v.setUint32(24, rate, true); v.setUint32(28, rate * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true)
+  str(36, 'data'); v.setUint32(40, pcm.length, true)
+  new Uint8Array(buf, 44).set(pcm)
+  return new Blob([buf], { type: 'audio/wav' })
+}
+
+async function gmTts({ key, model, voice, prompt }) {
+  const id = JSON.stringify(['gm', model, voice, prompt])
+  if (cache.has(id)) return { ...cache.get(id), cached: true }
+  const t0 = performance.now()
+  const res = await fetch(`${GM}/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({
+      contents: [{ parts: [{ text: prompt }] }],
+      generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } },
+    }),
+  })
+  const json = await res.json().catch(() => ({}))
+  if (!res.ok) {
+    const msg = json.error?.message || res.statusText
+    throw new Error(res.status === 429 ? `Rate limit hit (429). Wait a minute, or the daily cap may be used up. ${msg}` : msg)
+  }
+  const part = json.candidates?.[0]?.content?.parts?.find((p) => p.inlineData)
+  if (!part) throw new Error('No audio came back. ' + (json.candidates?.[0]?.finishReason || JSON.stringify(json).slice(0, 200)))
+  const rate = Number(/rate=(\d+)/.exec(part.inlineData.mimeType || '')?.[1] || 24000)
+  const entry = { url: URL.createObjectURL(pcmToWav(part.inlineData.data, rate)), ms: Math.round(performance.now() - t0) }
+  cache.set(id, entry)
+  return entry
+}
+
+// ---------- generate ----------
+const fileSafe = (s) => s.slice(0, 24).replace(/[^\p{L}\p{N}]+/gu, '_')
+
+$('go').onclick = async () => {
+  const st = $('genStatus'), text = $('text').value.trim()
+  if (!text) return setStatus(st, 'Type something to say.', 'err')
+  persistKeys()
+  let jobs
+  if (provider === 'eleven') {
+    const key = $('elKey').value.trim(), model = $('elModel').value, settings = elSettings()
+    if (!key) return setStatus(st, 'Paste your ElevenLabs key in step 1.', 'err')
+    const voices = elVoices.filter((v) => elSelected.has(v.voice_id))
+    if (!voices.length) return setStatus(st, 'Load and tick at least one voice.', 'err')
+    jobs = voices.map((v) => async () => {
+      const r = await elTts({ key, voiceId: v.voice_id, model, text, settings })
+      return {
+        r, title: v.name,
+        meta: `${model} · stab ${settings.stability} · sim ${settings.similarity_boost} · style ${settings.style} · speed ${settings.speed}`,
+        filename: `${v.name}-${fileSafe(text)}.mp3`,
+        narrator: { voiceId: v.voice_id, voiceName: v.name, modelId: model, settings },
+      }
+    })
+    jobs.after = () => refreshCredits(key)
+  } else {
+    const key = $('gmKey').value.trim(), model = $('gmModel').value.trim(), style = $('style').value.trim()
+    if (!key) return setStatus(st, 'Paste your Gemini key in step 1.', 'err')
+    const voices = [...document.querySelectorAll('#gmVoices input:checked')].map((i) => i.value)
+    if (!voices.length) return setStatus(st, 'Tick at least one voice.', 'err')
+    const prompt = style ? `${style} ${text}` : text
+    jobs = voices.map((voice) => async () => ({
+      r: await gmTts({ key, model, voice, prompt }), title: `${voice} (Gemini)`,
+      meta: `${model}${style ? ' · ' + style : ''}`, filename: `${voice}-${fileSafe(text)}.wav`,
+    }))
+  }
+  $('go').disabled = true
+  let i = 0
+  for (const job of jobs) {
+    setStatus(st, `Generating ${++i}/${jobs.length}…`)
+    try {
+      const { r, title, meta, filename, narrator } = await job()
+      const audio = addResult({ title, meta: meta + (r.cached ? ' · cached' : ` · ${r.ms} ms`), text, url: r.url, filename, narrator })
+      if (i === 1) audio.play().catch(() => {})
+    } catch (e) {
+      setStatus(st, e.message + (e instanceof TypeError ? ' (network/CORS)' : ''), 'err')
+      $('go').disabled = false; jobs.after?.(); return
+    }
+  }
+  jobs.after?.()
+  setStatus(st, `Done: ${jobs.length} clip${jobs.length > 1 ? 's' : ''}. Newest at the top.`, 'ok')
+  $('go').disabled = false
+}
+
+// ---------- device voice ----------
+let deviceVoices = []
+function loadDeviceVoices() {
+  if (!('speechSynthesis' in window)) return
+  deviceVoices = speechSynthesis.getVoices().filter((v) => /^(en|ta)/i.test(v.lang))
+  fillDeviceVoices()
+}
+function fillDeviceVoices() {
+  const prefix = narratorLang()
+  const list = deviceVoices.filter((v) => v.lang.toLowerCase().startsWith(prefix))
+  $('browserVoice').innerHTML = list.length
+    ? list.map((v) => `<option value="${esc(v.name)}">${esc(v.name)} (${esc(v.lang)})</option>`).join('')
+    : `<option value="">No ${prefix === 'ta' ? 'Tamil' : 'English'} voice on this device</option>`
+}
+if ('speechSynthesis' in window) { loadDeviceVoices(); speechSynthesis.addEventListener('voiceschanged', loadDeviceVoices) }
+function speakDevice(text, name) {
+  speechSynthesis.cancel()
+  const u = new SpeechSynthesisUtterance(text)
+  const v = deviceVoices.find((x) => x.name === name)
+  if (v) { u.voice = v; u.lang = v.lang } else u.lang = narratorLang() === 'en' ? 'en-US' : 'ta-IN'
+  u.rate = 0.9; u.pitch = 1.15 // same defaults as src/lib/speech.ts
+  speechSynthesis.speak(u)
+}
+$('browser').onclick = () => {
+  const text = $('text').value.trim(); if (!text) return
+  if (!('speechSynthesis' in window)) return setStatus($('genStatus'), 'This browser has no speech synthesis.', 'err')
+  const name = $('browserVoice').value
+  speakDevice(text, name)
+  addResult({ title: 'Device voice', meta: name || 'default', text, onPlay: () => speakDevice(text, name) })
+}
+
+// ---------- narrator config ----------
+const blank = { voiceId: '', voiceName: '', modelId: 'eleven_multilingual_v2', settings: { stability: 0.5, similarity_boost: 0.75, style: 0.3, speed: 0.9 } }
+let narrators = JSON.parse(store.get('narrators') || 'null') || { en: blank, ta: blank }
+function renderConfig() {
+  $('config').value = JSON.stringify({
+    $comment: "The narrator for each language. Pick voices in tools/voice-lab.html, then paste its 'Copy config' output here. Changing anything here regenerates that language's clips on the next `npm run voices`.",
+    outputFormat: 'mp3_44100_64',
+    en: narrators.en, ta: narrators.ta,
+  }, null, 2)
+}
+function setNarrator(l, n) { narrators = { ...narrators, [l]: n }; store.set('narrators', JSON.stringify(narrators)); renderConfig() }
+$('copyConfig').onclick = async () => {
+  try { await navigator.clipboard.writeText($('config').value); setStatus($('copyStatus'), 'Copied ✓', 'ok') }
+  catch { $('config').select(); setStatus($('copyStatus'), 'Press Ctrl+C to copy.') }
+}
+
+showProvider()
+renderSamples()
+renderConfig()
+</script>
+</body>
+</html>

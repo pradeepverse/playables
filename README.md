@@ -21,7 +21,7 @@ npm run preview  # serve the built app
    - Root directory: *(leave blank)*
 4. Save and deploy. Every push to `main` redeploys; other branches get preview URLs.
 
-Site: `https://playables.pages.dev` (or whatever name Pages assigns).
+Live site: https://playbylearn.pages.dev (Cloudflare Pages project `playbylearn`).
 
 On a tablet, open the site and use **Add to Home Screen** to get a full-screen,
 offline app with no browser bars for the kids to tap.

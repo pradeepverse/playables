@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
-    "preview": "vite preview --host"
+    "preview": "vite preview --host",
+    "voices": "node scripts/voices.mjs"
   },
   "dependencies": {
     "@fontsource-variable/fredoka": "^5.3.0",

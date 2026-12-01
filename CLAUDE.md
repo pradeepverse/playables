@@ -16,12 +16,17 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
 
 ## Shared helpers (use these, don't re-invent per game)
 
-- `lib/speech.ts`: `speak(text)` for spoken prompts/feedback; `NUMBER_WORDS`.
+- `lib/speech.ts`: `say(phrase)` speaks in the parent's chosen language (see **Voice** below);
+  `phrases` (shared praise, numbers 0–20, colours), `numberPhrase(n)`, `textOf(phrase)`, `stopSpeaking()`.
+  `speak(text)` still works for one-offs but gets no Tamil and no recorded clip unless the text is in a phrases file.
+- `lib/listen.ts`: `listenForSound()` / `listenForWords()` for "say it!" games, `saidAny(text, answers)`.
+- `lib/settings.ts`: `getLang()` / `useLang()` (`'en' | 'ta'`), set by a parent in the ⚙️ settings.
 - `lib/sound.ts`: `sfx.pop / chime / boing / fanfare / whoosh / note(step)`, synthesized, no files.
 - `lib/useLater.ts`: timeouts auto-cleared on unmount. Use instead of raw `setTimeout`.
 - `lib/random.ts`: `randInt`, `pick`, `shuffle`.
 - `lib/storage.ts`: `load/save` for per-game progress (keys are namespaced; never throws).
 - `components/Confetti.tsx`: celebration burst.
+- `components/HoldButton.tsx`: press-and-hold parent lock (home button, grown-up settings).
 - If a helper would help two or more games, add it to `lib/` or `components/`. Don't copy it.
 
 ## Design principles for every game
@@ -36,6 +41,26 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
 - Emoji / CSS / inline SVG for art and synthesized sound by default. Original art and
   characters only: never recreate existing branded games, characters or shows.
 - Both orientations, phone through tablet; respect `env(safe-area-inset-*)`.
+
+## Voice (English + Tamil)
+
+Every game speaks through one narrator per language, so the whole app sounds like the same friendly guide.
+
+- **Write every spoken line in the game's `phrases.json`**, English and Tamil side by side:
+  `{ "title": { "en": "Balloon Pop", "ta": "பலூன் உடைப்போம்" }, "findRed": { "en": "…", "ta": "…" } }`.
+  Import it and call `say(p.findRed)`. Join pieces with arrays: `say([p.youFound, numberPhrase(3), p.apples])`.
+  Reuse `phrases` from `lib/speech.ts` (praise, numbers, colours) instead of re-writing them.
+  Set the registry entry's `names: p.title` so the home card speaks and shows the title in the chosen language.
+- **Clips:** `npm run voices` (`-- --dry` first to see the credit cost) sends any new lines to ElevenLabs
+  and saves mp3s in `public/voice/` plus `src/voice/manifest.json`. Commit both. Lines without a clip
+  fall back to the device voice, so a game works before its clips exist. The key is `ELEVENLABS_API_KEY`
+  in `.env.local` (git-ignored); never put any key in source or a `VITE_` variable.
+- **Narrators** live in `src/voice/voice.config.json` (picked with `tools/voice-lab.html`). Don't change
+  them per game: it re-records every clip and costs credits. Free tier ≈ 10k characters/month, so keep lines short.
+- **Listening:** default to `listenForSound()`: any sound is success, offline, nothing sent anywhere.
+  `listenForWords()` also returns `text` when a parent has added an ElevenLabs key in ⚙️ settings. Use
+  `saidAny()` on it only for a bonus reaction, never to decide right or wrong. Every listen step must also
+  have a tap alternative, and `heard: false` (quiet / no mic) just shows the tap option, never a failure.
 
 ## Deploy
 

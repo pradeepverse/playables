@@ -171,12 +171,16 @@ button {
   z-index: 100;
   top: max(10px, env(safe-area-inset-top));
   left: max(10px, env(safe-area-inset-left));
+}
+
+/* Press-and-hold parent lock (components/HoldButton.tsx). */
+.hold {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.home-hold__btn {
+.hold__btn {
   position: relative;
   width: 56px;
   height: 56px;
@@ -186,34 +190,126 @@ button {
   place-items: center;
   font-size: 1.6rem;
   box-shadow: 0 3px 0 rgb(0 0 0 / 0.12);
+  -webkit-touch-callout: none;
 }
 
-.home-hold__btn svg {
+.hold__btn svg {
   position: absolute;
   inset: 0;
   transform: rotate(-90deg);
 }
 
-.home-hold__track,
-.home-hold__ring {
+.hold__track,
+.hold__ring {
   fill: none;
   stroke-width: 5;
 }
 
-.home-hold__track {
+.hold__track {
   stroke: transparent;
 }
 
-.home-hold__ring {
+.hold__ring {
   stroke: var(--coral);
   stroke-linecap: round;
 }
 
-.home-hold__hint {
+.hold__hint {
   background: rgb(255 255 255 / 0.85);
   border-radius: 999px;
   padding: 4px 12px;
   font-weight: 600;
+}
+
+/* ---------- Grown-ups settings ---------- */
+
+.home__grownups {
+  margin-left: auto;
+}
+
+.settings {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgb(59 47 47 / 0.45);
+  display: grid;
+  place-items: center;
+  padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right))
+    max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.settings__panel {
+  width: min(520px, 100%);
+  max-height: 100%;
+  overflow: auto;
+  background: var(--cream);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 10px 40px rgb(0 0 0 / 0.25);
+}
+
+.settings__panel h2 {
+  margin: 0 0 16px;
+  font-size: 1.5rem;
+}
+
+.settings__panel h3 {
+  margin: 20px 0 8px;
+  font-size: 1.1rem;
+}
+
+.settings__panel p {
+  margin: 6px 0;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}
+
+.settings__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.settings__panel input {
+  flex: 1 1 220px;
+  min-width: 0;
+  font: inherit;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid rgb(0 0 0 / 0.12);
+  background: #fff;
+  color: var(--ink);
+}
+
+.settings__btn {
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: #fff;
+  font-weight: 600;
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.12);
+}
+
+.settings__btn--primary {
+  background: var(--sun);
+}
+
+.settings__status {
+  min-height: 1.4em;
+}
+
+.settings__done {
+  margin-top: 22px;
+  width: 100%;
+}
+
+.home__credit {
+  text-align: center;
+  font-size: 0.8rem;
+  opacity: 0.55;
+  padding: 0 16px max(12px, env(safe-area-inset-bottom));
 }
 
 /* ---------- Shared effects ---------- */

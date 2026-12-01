@@ -1,0 +1,26 @@
+{
+  "$comment": "The narrator for each language. Pick voices in tools/voice-lab.html, then paste its 'Copy config' output here. Changing anything here regenerates that language's clips on the next `npm run voices`.",
+  "outputFormat": "mp3_44100_64",
+  "en": {
+    "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+    "voiceName": "Lily - Velvety Actress",
+    "modelId": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.3,
+      "speed": 0.9
+    }
+  },
+  "ta": {
+    "voiceId": "pFZP5JQG7iQjIQuC4Bku",
+    "voiceName": "Lily - Velvety Actress",
+    "modelId": "eleven_multilingual_v2",
+    "settings": {
+      "stability": 0.5,
+      "similarity_boost": 0.75,
+      "style": 0.3,
+      "speed": 0.9
+    }
+  }
+}
