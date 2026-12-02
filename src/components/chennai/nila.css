@@ -1,0 +1,220 @@
+/* ==========================================================================
+   Nila rig, pairs with nila.svg (every class/id prefixed ni-).
+
+   Root:  <svg class="ni-char" data-mouth="smile|laugh|o|sad"
+                data-eyes="open|happy|closed" data-brows="neutral|up|sad"
+                data-arms="down|wave|up|hold" data-mood="sad"
+                style="--ni-gaze-x:0px; --ni-gaze-y:0px">
+   Action classes on the root: ni-hop (one hop) | ni-hopping (loop)
+
+   "l" / "r" mean the viewer's left / right. Lengths are user units of the
+   300x480 viewBox. Groups that animate never carry a transform attribute
+   (CSS would replace it); static posing lives on inner groups.
+   ========================================================================== */
+
+.ni-char {
+  display: block;
+  overflow: visible;
+}
+
+/* ---------- pivots ---------- */
+.ni-whole,
+.ni-shadow { transform-origin: 150px 462px; }
+.ni-body { transform-origin: 150px 378px; }
+.ni-headrig { transform-origin: 150px 206px; }
+.ni-plait-l { transform-origin: 64px 172px; }
+.ni-plait-r { transform-origin: 236px 172px; }
+.ni-arm-l { transform-origin: 118px 230px; }
+.ni-arm-r { transform-origin: 182px 230px; }
+.ni-arm-l .ni-forearm { transform-origin: 80px 256px; }
+.ni-arm-r .ni-forearm { transform-origin: 220px 256px; }
+
+.ni-eye,
+.ni-brow,
+.ni-lid,
+.ni-mouth { transform-box: fill-box; }
+.ni-eye,
+.ni-brow,
+.ni-mouth-o { transform-origin: 50% 50%; }
+.ni-lid,
+.ni-mouth { transform-origin: 50% 0%; }
+
+/* ---------- variants (the raw SVG hides them with display="none") ---------- */
+
+/* eyelids always exist, rolled up under the brow; blinking scales them down */
+.ni-char .ni-lid {
+  display: inline;
+  transform: scaleY(0);
+  animation: ni-blink 5.2s infinite;
+}
+.ni-char[data-eyes='closed'] .ni-lid {
+  transform: scaleY(1);
+  animation: none;
+}
+.ni-char[data-eyes='happy'] .ni-eyes-open { display: none; }
+.ni-char[data-eyes='happy'] .ni-eyes-happy { display: inline; }
+
+.ni-char[data-mouth] .ni-mouth { display: none; }
+.ni-char[data-mouth='smile'] .ni-mouth-smile,
+.ni-char[data-mouth='laugh'] .ni-mouth-laugh,
+.ni-char[data-mouth='o'] .ni-mouth-o,
+.ni-char[data-mouth='sad'] .ni-mouth-sad { display: inline; }
+
+.ni-brow { transition: transform 0.25s ease; }
+.ni-char[data-brows='up'] .ni-brow { transform: translateY(-6px); }
+.ni-char[data-brows='sad'] .ni-brow-l,
+.ni-char[data-mood='sad'] .ni-brow-l { transform: translateY(-2px) rotate(-16deg); }
+.ni-char[data-brows='sad'] .ni-brow-r,
+.ni-char[data-mood='sad'] .ni-brow-r { transform: translateY(-2px) rotate(16deg); }
+
+/* arm poses: down (default) | wave (right arm up) | up (both, cheering) | hold (both forward) */
+.ni-char .ni-pose { display: none; }
+.ni-char .ni-pose-down,
+.ni-char[data-arms='wave'] .ni-arm-l .ni-pose-down { display: inline; }
+.ni-char[data-arms='wave'] .ni-arm-r .ni-pose-down,
+.ni-char[data-arms='up'] .ni-pose-down,
+.ni-char[data-arms='hold'] .ni-pose-down { display: none; }
+.ni-char[data-arms='wave'] .ni-arm-r .ni-pose-raise,
+.ni-char[data-arms='up'] .ni-pose-raise,
+.ni-char[data-arms='hold'] .ni-pose-hold { display: inline; }
+
+/* gaze: set --ni-gaze-x / --ni-gaze-y on the root (about -5px..5px / -4px..4px) */
+.ni-pupil {
+  transform: translate(var(--ni-gaze-x, 0px), var(--ni-gaze-y, 0px));
+  transition: transform 0.22s cubic-bezier(0.3, 0.8, 0.4, 1);
+}
+
+/* ---------- idle: breathing, blinking, head bob, plait swing ---------- */
+.ni-body { animation: ni-breathe 3.4s ease-in-out infinite; }
+.ni-headrig { animation: ni-head-idle 3.4s ease-in-out infinite; }
+.ni-arm { animation: ni-arm-idle 3.4s ease-in-out infinite; }
+.ni-plait-l { animation: ni-plait-l 3.4s ease-in-out infinite; }
+.ni-plait-r { animation: ni-plait-r 3.4s ease-in-out 0.15s infinite; }
+
+@keyframes ni-breathe {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.025); }
+}
+@keyframes ni-head-idle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-2.5px) rotate(1deg); }
+}
+@keyframes ni-arm-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.6px); }
+}
+@keyframes ni-plait-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+@keyframes ni-plait-r {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-3deg); }
+}
+/* a single blink, then a double blink later in the cycle */
+@keyframes ni-blink {
+  0%, 44%, 48%, 86%, 89.6%, 91%, 94.6%, 100% { transform: scaleY(0); }
+  46%, 87.8%, 92.8% { transform: scaleY(1); }
+}
+
+/* ---------- wave: right forearm swings from the elbow ---------- */
+.ni-char[data-arms='wave'] .ni-arm-r { animation: ni-wave-arm 1.2s ease-in-out infinite; }
+.ni-char[data-arms='wave'] .ni-arm-r .ni-forearm { animation: ni-wave 0.6s ease-in-out infinite alternate; }
+.ni-char[data-arms='wave'] .ni-headrig { animation: ni-wave-head 2.4s ease-in-out infinite; }
+@keyframes ni-wave {
+  0% { transform: rotate(2deg); }
+  100% { transform: rotate(26deg); }
+}
+@keyframes ni-wave-arm {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-4deg); }
+}
+@keyframes ni-wave-head {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* ---------- up: cheering pumps ---------- */
+.ni-char[data-arms='up'] .ni-arm-l { animation: ni-cheer-l 0.8s ease-in-out infinite; }
+.ni-char[data-arms='up'] .ni-arm-r { animation: ni-cheer-r 0.8s ease-in-out infinite; }
+@keyframes ni-cheer-l {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(9deg) translateY(-3px); }
+}
+@keyframes ni-cheer-r {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(-9deg) translateY(-3px); }
+}
+
+/* ---------- happy hop: anticipation, stretch, apex, squash, settle ---------- */
+.ni-char.ni-hop .ni-whole { animation: ni-hop 0.9s both; }
+.ni-char.ni-hop .ni-shadow { animation: ni-hop-shadow 0.9s both; }
+.ni-char.ni-hop .ni-plait-l { animation: ni-hop-plait-l 0.9s both; }
+.ni-char.ni-hop .ni-plait-r { animation: ni-hop-plait-r 0.9s both; }
+.ni-char.ni-hopping .ni-whole { animation: ni-hop 0.9s infinite; }
+.ni-char.ni-hopping .ni-shadow { animation: ni-hop-shadow 0.9s infinite; }
+.ni-char.ni-hopping .ni-plait-l { animation: ni-hop-plait-l 0.9s infinite; }
+.ni-char.ni-hopping .ni-plait-r { animation: ni-hop-plait-r 0.9s infinite; }
+
+@keyframes ni-hop {
+  0% { transform: translateY(0) scale(1, 1); animation-timing-function: ease-out; }
+  16% { transform: translateY(0) scale(1.07, 0.92); animation-timing-function: cubic-bezier(0.2, 0.8, 0.3, 1); }
+  32% { transform: translateY(-44px) scale(0.95, 1.06); animation-timing-function: cubic-bezier(0.3, 0.6, 0.5, 1); }
+  50% { transform: translateY(-62px) scale(1, 1); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.4); }
+  70% { transform: translateY(0) scale(0.97, 1.03); animation-timing-function: ease-out; }
+  80% { transform: translateY(0) scale(1.06, 0.93); animation-timing-function: ease-in-out; }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+@keyframes ni-hop-shadow {
+  0%, 16%, 70%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(0.62); opacity: 0.5; }
+}
+/* plaits lag behind the body: they lift on the way down, flop on landing */
+@keyframes ni-hop-plait-l {
+  0%, 100% { transform: rotate(0deg); }
+  32% { transform: rotate(-8deg); }
+  55% { transform: rotate(14deg); }
+  78% { transform: rotate(-6deg); }
+  90% { transform: rotate(3deg); }
+}
+@keyframes ni-hop-plait-r {
+  0%, 100% { transform: rotate(0deg); }
+  32% { transform: rotate(8deg); }
+  55% { transform: rotate(-14deg); }
+  78% { transform: rotate(6deg); }
+  90% { transform: rotate(-3deg); }
+}
+
+/* ---------- sad: a little droop, then a slow heavy sway (pair with data-mouth="sad") ---------- */
+.ni-char[data-mood='sad'] .ni-headrig {
+  animation: ni-sad-droop 0.6s ease-out both, ni-sad-head 4.2s ease-in-out 0.6s infinite;
+}
+.ni-char[data-mood='sad'] .ni-body { animation: ni-sad-body 4.2s ease-in-out infinite; }
+.ni-char[data-mood='sad'] .ni-arm { animation: ni-sad-arm 0.6s ease-out both; }
+.ni-char[data-mood='sad'] .ni-plait-l { animation: none; transform: rotate(-2deg); }
+.ni-char[data-mood='sad'] .ni-plait-r { animation: none; transform: rotate(2deg); }
+@keyframes ni-sad-droop {
+  0% { transform: translateY(0) rotate(0deg); }
+  100% { transform: translateY(6px) rotate(-4deg); }
+}
+@keyframes ni-sad-head {
+  0%, 100% { transform: translateY(6px) rotate(-4deg); }
+  50% { transform: translateY(7.5px) rotate(-5deg); }
+}
+@keyframes ni-sad-body {
+  0%, 100% { transform: scale(1.01, 0.975); }
+  50% { transform: scale(1.015, 0.968); }
+}
+@keyframes ni-sad-arm {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ni-char,
+  .ni-char * {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
