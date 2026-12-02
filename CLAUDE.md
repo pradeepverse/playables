@@ -10,7 +10,9 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
 2. Register it in `src/games/registry.ts` (the only place games are listed),
    lazy-loaded: `component: lazy(() => import('./my-game/MyGame'))`.
 3. The game renders inside `GameShell`: a full-screen stage, with a hold-to-exit
-   home button top-left. Leave that corner (~80px) clear.
+   home button top-left and a hold-to-start-over 🔄 button just under it. Leave that
+   top-left strip clear (~80px wide, ~140px tall). Start over remounts the game and
+   clears its saved progress, so save progress under the game id (`save(id, …)` or `save(\`${id}:…\`, …)`).
 4. `npm run build` must pass (it type-checks) before committing.
 5. The `id` is the URL (`/play/<id>`). Never rename it once shipped.
 
@@ -26,7 +28,7 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
   burp / trumpet / rumble / brush / click / musicBox(freq) / tada`. All synthesized, no files; paused while the app is hidden.
 - `lib/useLater.ts`: timeouts auto-cleared on unmount. Use instead of raw `setTimeout`.
 - `lib/random.ts`: `randInt`, `pick`, `shuffle`.
-- `lib/storage.ts`: `load/save` for per-game progress (keys are namespaced; never throws).
+- `lib/storage.ts`: `load/save` for per-game progress (keys are namespaced; never throws); `clearGame(id)` (used by start over).
 - `components/Confetti.tsx`: celebration burst.
 - `components/HoldButton.tsx`: press-and-hold parent lock (home button, grown-up settings).
 - `components/Critter.tsx`: original round cartoon animal in inline SVG (kitten, bunny, puppy, duck, bear, frog, pig),

@@ -1,0 +1,299 @@
+{
+ "$comment": "Letters (L_x) and words (W_x) are English on purpose (\"ta\": \"\"): this game teaches English spelling. Instructions are in both languages.",
+ "title": {
+  "en": "Wake-Up Words",
+  "ta": "சொல் எழுப்புவோம்"
+ },
+ "intro": {
+  "en": "Shh! Everyone is asleep. Fix the word to wake them up!",
+  "ta": "ஷ்ஷ்! எல்லாரும் தூங்குறாங்க. சொல்லைச் சரி பண்ணி எழுப்பு!"
+ },
+ "whichLetter": {
+  "en": "Which letter is missing?",
+  "ta": "எந்த எழுத்து காணோம்?"
+ },
+ "listen": {
+  "en": "Listen:",
+  "ta": "கவனி:"
+ },
+ "tryThis": {
+  "en": "Try this one!",
+  "ta": "இதைத் தொட்டுப் பாரு!"
+ },
+ "oopsSays": {
+  "en": "Oops! That says",
+  "ta": "அச்சச்சோ! இது"
+ },
+ "sayIt": {
+  "en": "Wake it up! Say the word!",
+  "ta": "எழுப்பு! சொல்லைச் சத்தமா சொல்லு!"
+ },
+ "heardYou": {
+  "en": "I heard you!",
+  "ta": "நீ சொன்னது கேட்டுச்சு!"
+ },
+ "youRead": {
+  "en": "You read it!",
+  "ta": "நீ படிச்சிட்ட!"
+ },
+ "gift": {
+  "en": "Five friends are awake! A present for you!",
+  "ta": "அஞ்சு நண்பர்கள் எழுந்துட்டாங்க! உனக்கு ஒரு பரிசு!"
+ },
+ "levelUp": {
+  "en": "Wow! You're ready for harder words!",
+  "ta": "சூப்பர்! இப்போ கொஞ்சம் கஷ்டமான சொற்கள்!"
+ },
+ "L_a": {
+  "en": "Ay",
+  "ta": ""
+ },
+ "L_b": {
+  "en": "Bee",
+  "ta": ""
+ },
+ "L_c": {
+  "en": "See",
+  "ta": ""
+ },
+ "L_d": {
+  "en": "Dee",
+  "ta": ""
+ },
+ "L_e": {
+  "en": "Ee",
+  "ta": ""
+ },
+ "L_f": {
+  "en": "Eff",
+  "ta": ""
+ },
+ "L_g": {
+  "en": "Jee",
+  "ta": ""
+ },
+ "L_h": {
+  "en": "Aitch",
+  "ta": ""
+ },
+ "L_i": {
+  "en": "Eye",
+  "ta": ""
+ },
+ "L_j": {
+  "en": "Jay",
+  "ta": ""
+ },
+ "L_k": {
+  "en": "Kay",
+  "ta": ""
+ },
+ "L_l": {
+  "en": "Ell",
+  "ta": ""
+ },
+ "L_m": {
+  "en": "Em",
+  "ta": ""
+ },
+ "L_n": {
+  "en": "En",
+  "ta": ""
+ },
+ "L_o": {
+  "en": "Oh",
+  "ta": ""
+ },
+ "L_p": {
+  "en": "Pee",
+  "ta": ""
+ },
+ "L_q": {
+  "en": "Cue",
+  "ta": ""
+ },
+ "L_r": {
+  "en": "Ar",
+  "ta": ""
+ },
+ "L_s": {
+  "en": "Ess",
+  "ta": ""
+ },
+ "L_t": {
+  "en": "Tee",
+  "ta": ""
+ },
+ "L_u": {
+  "en": "You",
+  "ta": ""
+ },
+ "L_v": {
+  "en": "Vee",
+  "ta": ""
+ },
+ "L_w": {
+  "en": "Double you",
+  "ta": ""
+ },
+ "L_x": {
+  "en": "Ex",
+  "ta": ""
+ },
+ "L_y": {
+  "en": "Why",
+  "ta": ""
+ },
+ "L_z": {
+  "en": "Zed",
+  "ta": ""
+ },
+ "W_sun": {
+  "en": "Sun!",
+  "ta": ""
+ },
+ "W_cat": {
+  "en": "Cat!",
+  "ta": ""
+ },
+ "W_dog": {
+  "en": "Dog!",
+  "ta": ""
+ },
+ "W_pig": {
+  "en": "Pig!",
+  "ta": ""
+ },
+ "W_hat": {
+  "en": "Hat!",
+  "ta": ""
+ },
+ "W_map": {
+  "en": "Map!",
+  "ta": ""
+ },
+ "W_bus": {
+  "en": "Bus!",
+  "ta": ""
+ },
+ "W_ten": {
+  "en": "Ten!",
+  "ta": ""
+ },
+ "W_nut": {
+  "en": "Nut!",
+  "ta": ""
+ },
+ "W_bed": {
+  "en": "Bed!",
+  "ta": ""
+ },
+ "W_pen": {
+  "en": "Pen!",
+  "ta": ""
+ },
+ "W_box": {
+  "en": "Box!",
+  "ta": ""
+ },
+ "W_fox": {
+  "en": "Fox!",
+  "ta": ""
+ },
+ "W_bat": {
+  "en": "Bat!",
+  "ta": ""
+ },
+ "W_rat": {
+  "en": "Rat!",
+  "ta": ""
+ },
+ "W_log": {
+  "en": "Log!",
+  "ta": ""
+ },
+ "W_hut": {
+  "en": "Hut!",
+  "ta": ""
+ },
+ "W_cup": {
+  "en": "Cup!",
+  "ta": ""
+ },
+ "W_web": {
+  "en": "Web!",
+  "ta": ""
+ },
+ "W_bug": {
+  "en": "Bug!",
+  "ta": ""
+ },
+ "W_leg": {
+  "en": "Leg!",
+  "ta": ""
+ },
+ "W_lip": {
+  "en": "Lip!",
+  "ta": ""
+ },
+ "W_pin": {
+  "en": "Pin!",
+  "ta": ""
+ },
+ "W_frog": {
+  "en": "Frog!",
+  "ta": ""
+ },
+ "W_drum": {
+  "en": "Drum!",
+  "ta": ""
+ },
+ "W_crab": {
+  "en": "Crab!",
+  "ta": ""
+ },
+ "W_flag": {
+  "en": "Flag!",
+  "ta": ""
+ },
+ "W_milk": {
+  "en": "Milk!",
+  "ta": ""
+ },
+ "W_hand": {
+  "en": "Hand!",
+  "ta": ""
+ },
+ "W_tent": {
+  "en": "Tent!",
+  "ta": ""
+ },
+ "W_duck": {
+  "en": "Duck!",
+  "ta": ""
+ },
+ "W_sock": {
+  "en": "Sock!",
+  "ta": ""
+ },
+ "W_gift": {
+  "en": "Gift!",
+  "ta": ""
+ },
+ "W_bell": {
+  "en": "Bell!",
+  "ta": ""
+ },
+ "W_star": {
+  "en": "Star!",
+  "ta": ""
+ },
+ "W_fish": {
+  "en": "Fish!",
+  "ta": ""
+ },
+ "W_plug": {
+  "en": "Plug!",
+  "ta": ""
+ }
+}

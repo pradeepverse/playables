@@ -175,6 +175,21 @@ button {
   left: max(10px, env(safe-area-inset-left));
 }
 
+/* Start over: just under the home button. */
+.hold.reset-hold {
+  position: absolute;
+  z-index: 100;
+  top: calc(max(10px, env(safe-area-inset-top)) + 66px);
+  left: max(10px, env(safe-area-inset-left));
+}
+
+.reset-hold .hold__btn {
+  width: 48px;
+  height: 48px;
+  margin-left: 4px;
+  font-size: 1.3rem;
+}
+
 /* Press-and-hold parent lock (components/HoldButton.tsx). */
 .hold {
   position: relative;

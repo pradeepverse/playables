@@ -3,6 +3,7 @@ import { lazy } from 'react'
 import type { Phrase } from '../lib/speech'
 import helpPetsPhrases from './help-the-pets/phrases.json'
 import elliePhrases from './ellies-day/phrases.json'
+import wakePhrases from './wake-up-words/phrases.json'
 
 export type GameInfo = {
   /** URL slug: the game is played at /play/<id>. Never change it once shipped. */
@@ -61,6 +62,17 @@ export const games: GameInfo[] = [
     skills: ['First words', 'Food', 'Body parts', 'Daily routine'],
     color: '#c9cff8',
     component: lazy(() => import('./ellies-day/EllieDay')),
+  },
+  {
+    id: 'wake-up-words',
+    title: 'Wake-Up Words',
+    names: wakePhrases.title,
+    emoji: '🔤',
+    minAge: 4,
+    maxAge: 7,
+    skills: ['Letters', 'Spelling', 'Reading', 'English words'],
+    color: '#bfe6ff',
+    component: lazy(() => import('./wake-up-words/WakeUpWords')),
   },
 ]
 
