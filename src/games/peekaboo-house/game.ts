@@ -90,7 +90,12 @@ export class PeekabooGame {
   private time = 0
   private running = false
 
-  constructor(private host: HTMLElement, private onParty: () => void) {
+  constructor(
+    private host: HTMLElement,
+    private onParty: () => void,
+    /** Told the room index whenever the room changes (and once at start). */
+    private onRoom: (room: number) => void = () => {},
+  ) {
     this.renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
     this.renderer.outputColorSpace = SRGBColorSpace
@@ -104,6 +109,7 @@ export class PeekabooGame {
     this.roomIdx = (saved.room ?? 0) % ROOMS.length
     this.buildRoom()
     this.restore(saved)
+    this.onRoom(this.roomIdx)
 
     canvas.addEventListener('pointerdown', this.onPointer)
     document.addEventListener('visibilitychange', this.onVisibility)
@@ -573,7 +579,15 @@ export class PeekabooGame {
     })
   }
 
-  /** After a party: the furniture flies away and the other room drops in. */
+  /** The room button: go to the other room, unless something is mid-animation. */
+  goToOtherRoom(): boolean {
+    this.quietFor = 0
+    if (this.state !== 'idle') return false
+    this.changeRoom()
+    return true
+  }
+
+  /** After a party (or the room button): the furniture flies away and the other room drops in. */
   private changeRoom() {
     this.state = 'intro'
     sfx.slideUp()
@@ -596,6 +610,7 @@ export class PeekabooGame {
       this.rug.material = toon(look.rug)
       this.wall.material = toon(look.wall)
       this.persist()
+      this.onRoom(this.roomIdx)
       this.setFurniture()
       this.resize()
       this.intro(look.name)
