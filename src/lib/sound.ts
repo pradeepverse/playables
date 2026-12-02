@@ -212,6 +212,11 @@ export const sfx = {
   },
   /** Toothbrush swish-swish. */
   brush: () => [0, 0.2, 0.4, 0.6].forEach((d) => noise(0.14, 3500, 5200, 1.2, 0.07, d, 'bandpass', 0.03)),
+  /** Toy drum: one soft boom. */
+  drum: () => {
+    tone(vary(140), 0.3, 'sine', 0.35, 0, 60)
+    noise(0.09, 1400, 300, 1, 0.12)
+  },
   /** Light switch. */
   click: () => {
     tone(1800, 0.03, 'square', 0.05)

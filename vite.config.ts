@@ -22,6 +22,8 @@ export default defineConfig({
       workbox: {
         // Games are lazy chunks; precache them all so every game works offline.
         globPatterns: ['**/*.{js,css,html,svg,png,woff2,mp3,ogg,webp}'],
+        // The 3D games' three.js chunk is ~600KB; keep the limit well above it so it's never silently skipped.
+        maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
       },
     }),
   ],

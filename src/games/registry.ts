@@ -5,6 +5,7 @@ import helpPetsPhrases from './help-the-pets/phrases.json'
 import elliePhrases from './ellies-day/phrases.json'
 import wakePhrases from './wake-up-words/phrases.json'
 import storyPhrases from './story-time/phrases.json'
+import peekabooPhrases from './peekaboo-house/phrases.json'
 
 export type GameInfo = {
   /** URL slug: the game is played at /play/<id>. Never change it once shipped. */
@@ -63,6 +64,17 @@ export const games: GameInfo[] = [
     skills: ['First words', 'Food', 'Body parts', 'Daily routine'],
     color: '#c9cff8',
     component: lazy(() => import('./ellies-day/EllieDay')),
+  },
+  {
+    id: 'peekaboo-house',
+    title: 'Peekaboo House',
+    names: peekabooPhrases.title,
+    emoji: '🏠',
+    minAge: 2,
+    maxAge: 3,
+    skills: ['Everyday objects', 'What things are for', 'First words', 'Counting to 6'],
+    color: '#ffd0a0',
+    component: lazy(() => import('./peekaboo-house/PeekabooHouse')),
   },
   {
     id: 'wake-up-words',
