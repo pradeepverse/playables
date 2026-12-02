@@ -3,6 +3,7 @@
  * inside them, each with a little "what it does" animation. All primitives.
  */
 import {
+  AdditiveBlending,
   CapsuleGeometry,
   CatmullRomCurve3,
   CircleGeometry,
@@ -10,6 +11,7 @@ import {
   CylinderGeometry,
   Group,
   LatheGeometry,
+  MeshBasicMaterial,
   Mesh,
   Object3D,
   PlaneGeometry,
@@ -21,6 +23,7 @@ import {
 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { sfx } from '../../lib/sound'
+import { pick } from '../../lib/random'
 import type { Phrase } from '../../lib/speech'
 import { ease, Jelly, paint, part, Particles, toon, Tweens, worldOf } from './kit'
 import p from './phrases.json'
@@ -35,9 +38,10 @@ const at = <T extends { position: Vector3 }>(o: T, x: number, y: number, z: numb
 // Furniture
 // ====================================================================
 
-export type BoxId = 'fridge' | 'cupboard' | 'toybox' | 'wardrobe'
+export type BoxId = 'fridge' | 'cupboard' | 'toybox' | 'wardrobe' | 'cabinet' | 'washer' | 'nightstand' | 'bed'
 
-export type Door = { pivot: Group; axis: 'x' | 'y'; open: number }
+/** A door swings on x/y (radians), or slides out along z (a drawer, in units). */
+export type Door = { pivot: Group; axis: 'x' | 'y' | 'z'; open: number }
 
 export type Furniture = {
   id: BoxId
@@ -139,16 +143,114 @@ export function makeWardrobe() {
 export function openFurniture(f: Furniture, tw: Tweens, open: boolean) {
   f.isOpen = open
   for (const d of f.doors) {
-    const rot = d.pivot.rotation
-    const from = d.axis === 'x' ? rot.x : rot.y
-    const to = open ? d.open : 0
+    const { rotation: rot, position: pos } = d.pivot
+    const base = (d.pivot.userData.base as number | undefined) ?? 0
+    const from = d.axis === 'x' ? rot.x : d.axis === 'y' ? rot.y : pos.z
+    const to = d.axis === 'z' ? base + (open ? d.open : 0) : open ? d.open : 0
     tw.add(open ? 0.55 : 0.4, (k) => {
       const v = from + (to - from) * (open ? ease.outBack(k) : ease.inOut(k))
       if (d.axis === 'x') rot.x = v
-      else rot.y = v
+      else if (d.axis === 'y') rot.y = v
+      else pos.z = v
     })
   }
 }
+
+// ---------- bathroom & bedroom ----------
+
+export function makeCabinet() {
+  return furniture('cabinet', p.cabinet, (g) => {
+    // Sink below…
+    g.add(at(part(box(2.0, 1.15, 1.1, 0.14), '#9fd8ff'), 0, 0.58, 0))
+    g.add(at(part(box(1.9, 0.75, 0.1, 0.06), '#c4e9ff'), 0, 0.55, 0.56))
+    g.add(at(part(lathe([[0, 0], [0.45, 0], [0.62, 0.28], [0.55, 0.28], [0.4, 0.08], [0, 0.08]]), '#ffffff'), 0, 1.15, 0.05))
+    const tap = at(part(new CapsuleGeometry(0.07, 0.35, 4, 8), '#cfd6e6'), 0, 1.5, -0.42)
+    tap.rotation.x = 0.9
+    g.add(tap)
+    // …and the mirror cabinet that opens.
+    g.add(at(part(box(1.8, 1.35, 0.6, 0.12), '#ffffff'), 0, 2.65, -0.55))
+    g.add(at(flat(1.55, 1.15, '#e8f4ff'), 0, 2.65, -0.24))
+    g.add(at(part(box(1.55, 0.05, 0.25, 0.02), '#cfe3f5', { line: false }), 0, 2.6, -0.3))
+    const pivot = at(new Group(), -0.87, 2.65, -0.22)
+    pivot.add(at(part(box(1.74, 1.3, 0.12, 0.06), '#ffffff'), 0.87, 0, 0.06))
+    pivot.add(at(flat(1.45, 1.05, '#bfe6ff', 0.45), 0.87, 0, 0.125))
+    const shine = at(flat(0.12, 0.9, '#ffffff', 0.6), 0.6, 0.05, 0.13)
+    shine.rotation.z = -0.5
+    pivot.add(shine, at(part(sphere(0.08, 10), '#ff9ad5'), 1.6, 0, 0.16))
+    g.add(pivot)
+    return { doors: [{ pivot, axis: 'y', open: -1.9 }], mouth: new Vector3(0, 2.6, 0.1), hit: [2.5, 3.6, 1.9] }
+  })
+}
+
+export function makeWasher() {
+  return furniture('washer', p.washer, (g) => {
+    g.add(at(part(box(2.0, 2.3, 1.5, 0.2), '#f4f7fb'), 0, 1.15, 0))
+    g.add(at(part(box(1.9, 0.35, 0.1, 0.05), '#dfe6f0', { line: false }), 0, 2.02, 0.75))
+    g.add(at(flat(0.45, 0.2, '#8df0b0', 0.5), 0.55, 2.02, 0.81))
+    for (const x of [-0.65, -0.3]) g.add(at(part(sphere(0.1, 10), '#ff9a3c'), x, 2.02, 0.84))
+    const inside = at(new Mesh(new CircleGeometry(0.62, 28), toon('#55607e')), 0, 0.95, 0.76)
+    g.add(inside)
+    const pivot = at(new Group(), -0.72, 0.95, 0.78)
+    pivot.add(at(part(new TorusGeometry(0.62, 0.12, 10, 32), '#cfd6e6'), 0.72, 0, 0.06))
+    pivot.add(at(new Mesh(new CircleGeometry(0.55, 28), toon('#a7dcff', 0.3)), 0.72, 0, 0.05))
+    pivot.add(at(part(box(0.14, 0.4, 0.14, 0.05), '#cfd6e6'), 1.36, 0, 0.1))
+    g.add(pivot)
+    return { doors: [{ pivot, axis: 'y', open: -1.9 }], mouth: new Vector3(0, 0.95, 0.9), hit: [2.6, 2.9, 2.1] }
+  })
+}
+
+export function makeNightstand() {
+  return furniture('nightstand', p.nightstand, (g) => {
+    g.add(at(part(box(1.8, 1.55, 1.3, 0.14), '#e9a86a'), 0, 0.78, 0))
+    g.add(at(part(box(1.55, 0.6, 0.1, 0.05), '#ffc78f'), 0, 0.45, 0.65))
+    g.add(at(part(sphere(0.09, 10), '#ffffff'), 0, 0.45, 0.74))
+    g.add(at(flat(1.5, 0.48, '#7a4a2a'), 0, 1.18, 0.651))
+    // Lamp on top.
+    g.add(at(part(new CylinderGeometry(0.3, 0.36, 0.12, 20), '#ffffff'), 0.35, 1.62, 0))
+    g.add(at(part(new CapsuleGeometry(0.05, 0.5, 4, 8), '#ffffff'), 0.35, 1.92, 0))
+    g.add(at(part(new CylinderGeometry(0.3, 0.55, 0.55, 24), '#ffe27a', { glow: 0.35 }), 0.35, 2.3, 0))
+    // The drawer slides out.
+    const pivot = at(new Group(), 0, 1.18, 0.6)
+    pivot.userData.base = 0.6
+    pivot.add(at(part(box(1.55, 0.52, 0.14, 0.06), '#ffc78f'), 0, 0, 0.07))
+    pivot.add(at(part(sphere(0.1, 10), '#ff6b8a'), 0, 0, 0.2))
+    pivot.add(at(part(box(1.45, 0.08, 1.0, 0.03), '#c98a55', { line: false }), 0, -0.2, -0.5))
+    g.add(pivot)
+    return { doors: [{ pivot, axis: 'z', open: 0.95 }], mouth: new Vector3(0, 1.3, 1.1), hit: [2.3, 3.1, 2.1] }
+  })
+}
+
+export function makeBed() {
+  return furniture('bed', p.bed, (g) => {
+    for (const [x, z] of [[-1.1, 0.65], [1.1, 0.65], [-1.1, -0.65], [1.1, -0.65]]) {
+      g.add(at(part(new CylinderGeometry(0.09, 0.07, 0.3, 10), '#a8693d'), x, 0.15, z))
+    }
+    g.add(at(part(box(2.5, 0.4, 1.6, 0.12), '#c98a55'), 0, 0.48, 0))
+    g.add(at(part(box(0.22, 1.6, 1.65, 0.1), '#a98bff'), -1.25, 1.0, 0))
+    g.add(at(part(sphere(0.16, 12), '#ffd84d'), -1.25, 1.85, 0))
+    g.add(at(part(box(0.22, 1.0, 1.65, 0.1), '#a98bff'), 1.25, 0.7, 0))
+    g.add(at(part(box(2.25, 0.3, 1.45, 0.12), '#ffffff'), 0, 0.82, 0))
+    g.add(at(part(box(0.5, 0.22, 1.05, 0.1), '#fff3c4'), -0.82, 1.06, 0))
+    // Blanket lifts from the back edge.
+    const pivot = at(new Group(), 0.22, 1.0, -0.74)
+    const blanket = at(part(box(1.75, 0.14, 1.55, 0.07), '#7cc8ff'), 0, 0.03, 0.78)
+    pivot.add(blanket)
+    for (const [x, z] of [[-0.5, 0.4], [0.3, 0.35], [-0.1, 1.0], [0.6, 1.1], [-0.6, 1.25]]) {
+      const dot = at(part(sphere(0.12, 10), '#ffffff', { line: false }), x, 0.1, z)
+      dot.scale.y = 0.3
+      pivot.add(dot)
+    }
+    g.add(pivot)
+    return { doors: [{ pivot, axis: 'x', open: -1.7 }], mouth: new Vector3(0.22, 1.15, 0.1), hit: [2.9, 2.2, 2.1] }
+  })
+}
+
+export type RoomDef = { name: Phrase; wall: string; rug: string; floor: string; make: (() => Furniture)[] }
+
+export const ROOMS: RoomDef[] = [
+  { name: p.kitchenRoom, wall: '#fff1dc', rug: '#ffb3c6', floor: '#f5c98f', make: [makeFridge, makeCupboard, makeToybox, makeWardrobe] },
+  { name: p.bedRoom, wall: '#e2f1ff', rug: '#bdeccf', floor: '#ecc9a2', make: [makeCabinet, makeWasher, makeNightstand, makeBed] },
+]
 
 // ====================================================================
 // Hidden objects
@@ -159,6 +261,10 @@ export type ItemId =
   | 'cup' | 'spoon' | 'pot'
   | 'ball' | 'car' | 'duck' | 'drum'
   | 'shoe' | 'hat' | 'umbrella' | 'sock'
+  | 'toothbrush' | 'soap' | 'comb'
+  | 'towel' | 'shirt'
+  | 'book' | 'torch' | 'phone'
+  | 'teddy' | 'pillow'
 
 /** What an action can move: the item's root (position), the model inside it, and its spring. */
 export type ActCtx = { root: Group; model: Group; jelly: Jelly; tw: Tweens; fx: Particles }
@@ -178,6 +284,10 @@ const group = (...kids: Object3D[]) => {
   g.add(...kids)
   return g
 }
+
+let beam: MeshBasicMaterial | null = null
+/** Soft additive light cone for the torch (shared, never per-item). */
+const beamMat = () => (beam ??= new MeshBasicMaterial({ color: '#fff6b0', transparent: true, opacity: 0.35, blending: AdditiveBlending, depthWrite: false }))
 
 /** Every descendant with this name (wheels, drumsticks). */
 function named(root: Object3D, name: string) {
@@ -553,6 +663,256 @@ export const ITEMS: ItemDef[] = [
       }, () => m.rotation.set(0, 0, 0))
       times(c.tw, 4, 0.45, () => c.jelly.kick(0.25))
       return 2
+    },
+  },
+
+  // ---------- mirror cabinet ----------
+  {
+    id: 'toothbrush', home: 'cabinet', name: p.toothbrush, does: p.toothbrushDo,
+    build: () => {
+      const handle = part(new CapsuleGeometry(0.11, 1.7, 4, 12), '#4aa8ff')
+      handle.rotation.z = Math.PI / 2
+      return group(
+        at(handle, -0.2, 0, 0),
+        at(part(box(0.55, 0.16, 0.26, 0.06), '#4aa8ff'), 0.85, 0, 0),
+        at(part(box(0.5, 0.22, 0.24, 0.05), '#ffffff'), 0.85, 0.18, 0),
+        at(part(sphere(0.13, 12), '#9ef0e0'), 0.8, 0.36, 0),
+      )
+    },
+    act: (c) => {
+      const m = c.model
+      sfx.brush()
+      c.tw.wait(0.85, () => sfx.brush())
+      c.tw.add(1.8, (k) => (m.position.x = Math.sin(k * Math.PI * 10) * 0.35), () => (m.position.x = 0))
+      times(c.tw, 6, 0.3, () => c.fx.emit(worldOf(m, 0.85, 0.4, 0), '#ffffff', { n: 3, speed: 0.8, up: 1, g: 0.5, life: 0.9, size: 0.12 }))
+      return 2
+    },
+  },
+  {
+    id: 'soap', home: 'cabinet', name: p.soap, does: p.soapDo,
+    build: () => group(part(box(1.3, 0.6, 0.85, 0.28), '#ff9ad5'), at(part(box(0.7, 0.08, 0.5, 0.04), '#ffc6e6', { line: false }), 0, 0.31, 0)),
+    act: (c) => {
+      const m = c.model
+      c.tw.add(1.6, (k) => (m.rotation.z = Math.sin(k * Math.PI * 6) * 0.2), () => (m.rotation.z = 0))
+      times(c.tw, 10, 0.2, (i) => {
+        c.fx.emit(worldOf(m, 0, 0.4, 0), pick(['#eaf6ff', '#ffe0f4', '#e0fff4']), { n: 2, speed: 1, up: 0.8, g: 1.2, life: 1.3, size: 0.22 })
+        sfx.bubble(0.6 + (i % 4) * 0.4)
+      })
+      return 2.2
+    },
+  },
+  {
+    id: 'comb', home: 'cabinet', name: p.comb, does: p.combDo,
+    build: () => {
+      const g = group(at(part(box(1.7, 0.32, 0.14, 0.07), '#ff9a3c'), 0, 0.3, 0))
+      for (let i = 0; i < 11; i++) g.add(at(part(box(0.07, 0.5, 0.1, 0.03), '#ff9a3c', { line: false }), -0.75 + i * 0.15, -0.08, 0))
+      return g
+    },
+    act: (c) => {
+      const m = c.model
+      times(c.tw, 3, 0.6, () => {
+        sfx.brush()
+        c.tw.add(0.55, (k) => {
+          m.position.y = 0.5 - ease.inOut(k) * 1
+          m.rotation.z = -0.2 + k * 0.2
+        })
+      })
+      c.tw.wait(1.8, () => c.tw.add(0.3, (k) => (m.position.y = -0.5 + 0.5 * k)))
+      c.tw.wait(1.9, () => { c.fx.sparkle(worldOf(m), 10); sfx.sparkle() })
+      return 2.2
+    },
+  },
+
+  // ---------- washing machine ----------
+  {
+    id: 'towel', home: 'washer', name: p.towel, does: p.towelDo,
+    build: () => group(
+      part(box(1.6, 0.95, 0.5, 0.2), '#5fd1c4'),
+      at(part(box(1.62, 0.12, 0.52, 0.05), '#ffffff', { line: false }), 0, 0.25, 0),
+      at(part(box(1.62, 0.12, 0.52, 0.05), '#ffffff', { line: false }), 0, -0.25, 0),
+    ),
+    act: (c) => {
+      const m = c.model
+      times(c.tw, 3, 0.55, () => sfx.brush())
+      c.tw.add(1.7, (k) => {
+        m.position.x = Math.sin(k * Math.PI * 8) * 0.4
+        m.rotation.z = Math.sin(k * Math.PI * 8) * 0.15
+      }, () => { m.position.x = 0; m.rotation.z = 0 })
+      c.tw.wait(1.8, () => { c.fx.sparkle(worldOf(m), 14); sfx.sparkle() })
+      return 2.2
+    },
+  },
+  {
+    id: 'shirt', home: 'washer', name: p.shirt, does: p.shirtDo,
+    build: () => {
+      const g = group(part(box(1.25, 1.35, 0.35, 0.14), '#ff6b6b'))
+      for (const s of [-1, 1]) {
+        const sleeve = new Group()
+        sleeve.name = 'sleeve'
+        sleeve.position.set(s * 0.55, 0.5, 0)
+        sleeve.userData.side = s
+        sleeve.add(at(part(box(0.65, 0.42, 0.32, 0.12), '#ff6b6b'), s * 0.3, 0, 0))
+        sleeve.rotation.z = s * -0.6
+        g.add(sleeve)
+      }
+      const collar = at(part(new TorusGeometry(0.22, 0.06, 8, 18), '#ffffff', { line: false }), 0, 0.65, 0.1)
+      collar.rotation.x = Math.PI / 2
+      g.add(collar, at(part(sphere(0.07, 8), '#ffffff', { line: false }), 0, 0.2, 0.18), at(part(sphere(0.07, 8), '#ffffff', { line: false }), 0, -0.2, 0.18))
+      return g
+    },
+    act: (c) => {
+      const sleeves = named(c.model, 'sleeve')
+      sfx.slideUp()
+      c.tw.add(1.6, (k) => {
+        for (const sl of sleeves) sl.rotation.z = sl.userData.side * (-0.6 + Math.abs(Math.sin(k * Math.PI * 3)) * 1.6)
+        c.model.position.y = Math.abs(Math.sin(k * Math.PI * 3)) * 0.3
+      }, () => { for (const sl of sleeves) sl.rotation.z = sl.userData.side * -0.6; c.model.position.y = 0 })
+      times(c.tw, 3, 0.53, () => c.jelly.kick(0.3))
+      c.tw.wait(1.5, () => { sfx.tada(); c.fx.sparkle(worldOf(c.model), 12) })
+      return 2.2
+    },
+  },
+
+  // ---------- drawer ----------
+  {
+    id: 'book', home: 'nightstand', name: p.book, does: p.bookDo,
+    build: () => {
+      const g = group(
+        at(part(box(1.4, 1.8, 0.08, 0.04), '#4aa8ff'), 0, 0, -0.14),
+        part(box(1.3, 1.7, 0.2, 0.03), '#ffffff', { line: false }),
+      )
+      // Pictures inside: a sun and an apple.
+      g.add(at(part(sphere(0.25, 14), '#ffd84d', { line: false }), -0.2, 0.4, 0.1), at(part(sphere(0.22, 14), '#ff5a5f', { line: false }), 0.25, -0.35, 0.1))
+      const page = new Group()
+      page.name = 'page'
+      page.position.set(-0.67, 0, 0.11)
+      page.add(at(part(box(1.28, 1.66, 0.015, 0.005), '#fffaf0', { line: false }), 0.64, 0, 0))
+      const cover = new Group()
+      cover.name = 'cover'
+      cover.position.set(-0.7, 0, 0.16)
+      cover.add(at(part(box(1.4, 1.8, 0.08, 0.04), '#4aa8ff'), 0.7, 0, 0))
+      cover.add(at(part(sphere(0.25, 12), '#ffd84d'), 0.7, 0.2, 0.05))
+      g.add(page, cover)
+      return g
+    },
+    act: (c) => {
+      const cover = c.model.getObjectByName('cover')!
+      const page = c.model.getObjectByName('page')!
+      sfx.whoosh()
+      c.tw.add(0.5, (k) => (cover.rotation.y = -2.6 * ease.out(k)))
+      c.tw.wait(0.5, () => c.fx.sparkle(worldOf(c.model, 0, 0, 0.3), 10))
+      c.tw.wait(0.9, () => { sfx.click(); c.tw.add(0.45, (k) => (page.rotation.y = -2.5 * ease.inOut(k))) })
+      c.tw.wait(1.5, () => { sfx.click(); c.tw.add(0.45, (k) => (page.rotation.y = -2.5 * (1 - ease.inOut(k)))) })
+      c.tw.wait(2.2, () => c.tw.add(0.4, (k) => (cover.rotation.y = -2.6 * (1 - ease.inOut(k))), () => { sfx.pop(); c.jelly.kick(-0.3) }))
+      return 2.7
+    },
+  },
+  {
+    id: 'torch', home: 'nightstand', name: p.torch, does: p.torchDo,
+    build: () => {
+      const body = part(new CylinderGeometry(0.25, 0.25, 1.4, 20), '#ffd84d')
+      body.rotation.z = Math.PI / 2
+      const head = part(new CylinderGeometry(0.42, 0.27, 0.4, 20), '#ff9a3c')
+      head.rotation.z = Math.PI / 2
+      const lens = at(part(sphere(0.36, 16), '#fffbe0', { line: false }), 1.06, 0, 0)
+      lens.scale.x = 0.15
+      lens.name = 'lens'
+      const beam = new Mesh(new ConeGeometry(1.1, 3, 24, 1, true), beamMat())
+      beam.rotation.z = Math.PI / 2
+      beam.position.x = 1.06 + 1.5
+      beam.name = 'beam'
+      beam.visible = false
+      return group(at(body, -0.25, 0, 0), at(head, 0.85, 0, 0), lens, at(part(box(0.2, 0.12, 0.2, 0.04), '#ff6b8a'), -0.2, 0.27, 0), beam)
+    },
+    act: (c) => {
+      const beam = c.model.getObjectByName('beam') as Mesh
+      const lens = c.model.getObjectByName('lens') as Mesh
+      const off = lens.material
+      sfx.click()
+      beam.visible = true
+      lens.material = toon('#fff27a', 0.9)
+      beam.scale.set(0.01, 1, 0.01)
+      c.tw.add(0.3, (k) => beam.scale.set(k, 1, k))
+      c.tw.add(2, (k) => (c.model.rotation.y = Math.sin(k * Math.PI * 2) * 0.5))
+      c.tw.wait(0.4, () => sfx.sparkle())
+      c.tw.wait(2, () => { sfx.click(); beam.visible = false; lens.material = off })
+      return 2.3
+    },
+  },
+  {
+    id: 'phone', home: 'nightstand', name: p.phone, does: p.phoneDo,
+    build: () => group(
+      part(box(0.95, 1.7, 0.16, 0.14), '#3a3050'),
+      at(flat(0.78, 1.3, '#7fe3ff', 0.6), 0, 0.05, 0.085),
+      at(part(sphere(0.08, 10), '#ff6b8a', { line: false }), 0, 0.2, 0.1),
+      at(part(new CylinderGeometry(0.08, 0.08, 0.03, 14), '#9a8fb5', { line: false }), 0, -0.73, 0.085).rotateX(Math.PI / 2) as Mesh,
+    ),
+    act: (c) => {
+      const m = c.model
+      times(c.tw, 6, 0.24, (i) => sfx.musicBox(i % 2 ? 1568 : 1320))
+      c.tw.add(1.4, (k) => (m.rotation.z = Math.sin(k * 90) * 0.12 * (1 - k * 0.5)), () => (m.rotation.z = 0))
+      c.tw.wait(1.5, () => {
+        sfx.squeak()
+        c.jelly.kick(0.4)
+        c.tw.add(0.4, (k) => (m.rotation.z = 0.5 * Math.sin(k * Math.PI)))
+      })
+      return 2.2
+    },
+  },
+
+  // ---------- bed ----------
+  {
+    id: 'teddy', home: 'bed', name: p.teddy, does: p.teddyDo,
+    build: () => {
+      const brown = '#c98a55'
+      const body = part(sphere(0.62), brown)
+      body.scale.set(1, 1.1, 0.9)
+      const muzzle = at(part(sphere(0.2, 12), '#ffe2c2'), 0, 0.72, 0.4)
+      muzzle.scale.set(1.2, 0.85, 0.8)
+      const g = group(
+        at(body, 0, -0.35, 0),
+        at(part(sphere(0.25, 12), '#ffe2c2', { line: false }), 0, -0.3, 0.45),
+        at(part(sphere(0.5), brown), 0, 0.75, 0),
+        at(part(sphere(0.17, 12), brown), -0.38, 1.15, 0),
+        at(part(sphere(0.17, 12), brown), 0.38, 1.15, 0),
+        muzzle,
+        at(part(sphere(0.07, 8), '#2a2030', { line: false }), 0, 0.8, 0.55),
+        at(part(sphere(0.06, 8), '#2a2030', { line: false }), -0.18, 0.92, 0.42),
+        at(part(sphere(0.06, 8), '#2a2030', { line: false }), 0.18, 0.92, 0.42),
+        at(part(sphere(0.2, 12), brown), -0.35, -0.9, 0.25),
+        at(part(sphere(0.2, 12), brown), 0.35, -0.9, 0.25),
+      )
+      for (const s of [-1, 1]) {
+        const arm = at(part(new CapsuleGeometry(0.15, 0.4, 4, 10), brown), s * 0.6, -0.15, 0.1)
+        arm.rotation.z = s * 0.7
+        g.add(arm)
+      }
+      return g
+    },
+    act: (c) => {
+      sfx.giggle()
+      c.tw.wait(1.1, () => sfx.giggle())
+      times(c.tw, 3, 0.6, () => {
+        c.jelly.kick(-0.5)
+        c.fx.emit(worldOf(c.model, 0, 0.6, 0.5), '#ff7aa8', { n: 4, speed: 1, up: 1.5, g: 1, life: 1.1, size: 0.14 })
+      })
+      c.tw.add(1.8, (k) => (c.model.rotation.z = Math.sin(k * Math.PI * 3) * 0.25), () => (c.model.rotation.z = 0))
+      return 2.2
+    },
+  },
+  {
+    id: 'pillow', home: 'bed', name: p.pillow, does: p.pillowDo,
+    build: () => group(part(box(1.8, 0.6, 1.2, 0.28), '#f3e8ff'), at(part(box(0.5, 0.04, 0.5, 0.02), '#d9c4ff', { line: false }), 0, 0.31, 0)),
+    act: (c) => {
+      const m = c.model
+      times(c.tw, 2, 0.4, () => { c.jelly.kick(-0.6); sfx.pop() })
+      c.tw.wait(0.9, () => {
+        sfx.yawn()
+        c.tw.add(0.6, (k) => (m.rotation.z = 0.3 * ease.inOut(k)))
+      })
+      c.tw.wait(1.6, () => times(c.tw, 3, 0.3, () => c.fx.emit(worldOf(m, 0.4, 0.6, 0), '#9ec8ff', { n: 1, speed: 0.3, up: 1, g: 0.6, life: 1.2, size: 0.15 })))
+      c.tw.wait(2.3, () => c.tw.add(0.4, (k) => (m.rotation.z = 0.3 * (1 - k))))
+      return 2.8
     },
   },
 ]

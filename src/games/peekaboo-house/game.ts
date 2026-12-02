@@ -28,7 +28,7 @@ import {
   Vector3,
   WebGLRenderer,
 } from 'three'
-import { numberPhrase, say } from '../../lib/speech'
+import { numberPhrase, say, type Sayable } from '../../lib/speech'
 import { sfx } from '../../lib/sound'
 import { pick, shuffle } from '../../lib/random'
 import { load, save } from '../../lib/storage'
@@ -38,12 +38,9 @@ import {
   ITEMS,
   makeBasket,
   makeClock,
-  makeCupboard,
-  makeFridge,
-  makeToybox,
-  makeWardrobe,
   makeWindow,
   openFurniture,
+  ROOMS,
   type BoxId,
   type Furniture,
   type ItemDef,
@@ -56,7 +53,7 @@ const BASKET_FULL = 6
 
 type Live = { def: ItemDef; root: Group; jelly: Jelly; model: Group; proxy: Mesh }
 type State = 'intro' | 'idle' | 'opening' | 'present' | 'acting' | 'toBasket' | 'party'
-type Saved = { basket: ItemId[] }
+type Saved = { basket: ItemId[]; room?: number }
 
 const hidden = new MeshBasicMaterial({ visible: false })
 
@@ -71,8 +68,13 @@ export class PeekabooGame {
   private resizeObs: ResizeObserver
 
   private furniture: Furniture[] = []
+  private furnitureProxy = new Map<Furniture, Mesh>()
   private proxies = new Map<Object3D, () => void>()
   private room: Object3D[] = []
+  private roomIdx = 0
+  private floor!: Mesh
+  private rug!: Mesh
+  private wall!: Mesh
   private clockGroup!: Group
   private basket = new Group()
   private basketJelly!: Jelly
@@ -98,8 +100,10 @@ export class PeekabooGame {
     host.appendChild(canvas)
     this.fx = new Particles(this.scene)
 
+    const saved = load<Saved>(GAME_ID, { basket: [] })
+    this.roomIdx = (saved.room ?? 0) % ROOMS.length
     this.buildRoom()
-    this.restore()
+    this.restore(saved)
 
     canvas.addEventListener('pointerdown', this.onPointer)
     document.addEventListener('visibilitychange', this.onVisibility)
@@ -119,12 +123,13 @@ export class PeekabooGame {
     sun.position.set(4, 9, 7)
     s.add(sun)
 
-    const floor = new Mesh(new PlaneGeometry(160, 160), toon('#f5c98f'))
+    const look = ROOMS[this.roomIdx]
+    const floor = (this.floor = new Mesh(new PlaneGeometry(160, 160), toon(look.floor)))
     floor.rotation.x = -Math.PI / 2
-    const rug = new Mesh(new PlaneGeometry(13, 5.5), toon('#ffb3c6'))
+    const rug = (this.rug = new Mesh(new PlaneGeometry(13, 5.5), toon(look.rug)))
     rug.rotation.x = -Math.PI / 2
     rug.position.set(0, 0.005, 2.2)
-    const wall = new Mesh(new PlaneGeometry(160, 60), toon('#fff1dc'))
+    const wall = (this.wall = new Mesh(new PlaneGeometry(160, 60), toon(look.wall)))
     wall.position.set(0, 30, -1.2)
     const skirting = new Mesh(new BoxGeometry(160, 0.4, 0.1), toon('#ffd0a0'))
     skirting.position.set(0, 0.2, -1.15)
@@ -138,18 +143,7 @@ export class PeekabooGame {
     s.add(win, this.clockGroup)
     this.addProxy(this.clockGroup, new SphereGeometry(1.2), () => this.tapClock())
 
-    const makers = [makeFridge, makeCupboard, makeToybox, makeWardrobe]
-    const xs = [-4.6, -1.55, 1.55, 4.6]
-    makers.forEach((make, i) => {
-      const f = make()
-      f.root.position.set(xs[i], 0, 0)
-      f.root.add(blobShadow(3.2, 2.4))
-      s.add(f.root)
-      const [w, h, d] = f.hit
-      const proxy = this.addProxy(f.root, new BoxGeometry(w, h, d), () => this.tapFurniture(f))
-      proxy.position.y = h / 2
-      this.furniture.push(f)
-    })
+    this.setFurniture()
 
     const inner = makeBasket()
     const basketJellyGroup = new Group()
@@ -160,6 +154,20 @@ export class PeekabooGame {
     this.addProxy(this.basket, new SphereGeometry(1.45), () => this.tapBasket()).position.y = 0.5
   }
 
+  /** Builds the current room's four pieces of furniture (laid out by resize()). */
+  private setFurniture() {
+    for (const make of ROOMS[this.roomIdx].make) {
+      const f = make()
+      f.root.add(blobShadow(3.2, 2.4))
+      this.scene.add(f.root)
+      const [w, h, d] = f.hit
+      const proxy = this.addProxy(f.root, new BoxGeometry(w, h, d), () => this.tapFurniture(f))
+      proxy.position.y = h / 2
+      this.furnitureProxy.set(f, proxy)
+      this.furniture.push(f)
+    }
+  }
+
   private addProxy(parent: Object3D, geo: BufferGeometry, onTap: () => void) {
     const m = new Mesh(geo, hidden)
     parent.add(m)
@@ -167,8 +175,7 @@ export class PeekabooGame {
     return m
   }
 
-  private restore() {
-    const saved = load<Saved>(GAME_ID, { basket: [] })
+  private restore(saved: Saved) {
     for (const id of saved.basket.slice(0, BASKET_FULL - 1)) {
       if (!ITEM[id]) continue
       const l = this.spawn(ITEM[id])
@@ -177,7 +184,7 @@ export class PeekabooGame {
   }
 
   private persist() {
-    save<Saved>(GAME_ID, { basket: this.basketItems.map((l) => l.def.id) })
+    save<Saved>(GAME_ID, { basket: this.basketItems.map((l) => l.def.id), room: this.roomIdx })
   }
 
   // ------------------------------------------------------------ layout
@@ -370,7 +377,7 @@ export class PeekabooGame {
 
   // ------------------------------------------------------------ the loop
 
-  private intro() {
+  private intro(line: Sayable = p.intro) {
     // Furniture drops in, one after another, with a bounce.
     this.furniture.forEach((f, i) => {
       const inner = f.jelly.g
@@ -384,7 +391,7 @@ export class PeekabooGame {
       })
     })
     this.tw.wait(1.3, () => {
-      void say(p.intro)
+      void say(line)
       this.state = 'idle'
       this.sinceHint = 0
     })
@@ -562,11 +569,36 @@ export class PeekabooGame {
       }))
       this.basketItems = []
       this.persist()
-      this.tw.wait(1.2, () => {
-        this.state = 'idle'
-        this.quietFor = 0
-        this.sinceHint = 0
+      this.tw.wait(1.2, () => this.changeRoom())
+    })
+  }
+
+  /** After a party: the furniture flies away and the other room drops in. */
+  private changeRoom() {
+    this.state = 'intro'
+    sfx.slideUp()
+    this.furniture.forEach((f, i) => this.tw.wait(i * 0.1, () => {
+      const g = f.jelly.g
+      f.jelly.kick(0.5)
+      this.tw.add(0.5, (k) => (g.position.y = 12 * k * k), () => {
+        f.root.removeFromParent()
+        const proxy = this.furnitureProxy.get(f)
+        if (proxy) this.proxies.delete(proxy)
+        this.furnitureProxy.delete(f)
+        disposeTree(f.root, false)
       })
+    }))
+    this.tw.wait(0.95, () => {
+      this.furniture = []
+      this.roomIdx = (this.roomIdx + 1) % ROOMS.length
+      const look = ROOMS[this.roomIdx]
+      this.floor.material = toon(look.floor)
+      this.rug.material = toon(look.rug)
+      this.wall.material = toon(look.wall)
+      this.persist()
+      this.setFurniture()
+      this.resize()
+      this.intro(look.name)
     })
   }
 

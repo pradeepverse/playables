@@ -1,50 +1,271 @@
 {
   "$comment": "Lines for a 2-year-old: short, the object's name said clearly, then what we do with it. Tamil is spoken Tamil.",
-  "title": { "en": "Peekaboo House", "ta": "கண்ணாமூச்சி வீடு" },
-
-  "intro": { "en": "Peekaboo! What's inside?", "ta": "கண்ணாமூச்சி! உள்ளே என்ன இருக்கு?" },
-  "whatsInside": { "en": "What's inside?", "ta": "உள்ளே என்ன இருக்கு?" },
-  "openIt": { "en": "Open a door!", "ta": "ஒரு கதவைத் திற!" },
-  "tapIt": { "en": "Tap it!", "ta": "தொட்டுப் பாரு!" },
-  "inBasket": { "en": "In the basket!", "ta": "கூடைக்குள்ளே!" },
-  "letsCount": { "en": "Let's count!", "ta": "எண்ணலாம் வா!" },
-  "party": { "en": "A full basket! Hooray!", "ta": "கூடை நிறைஞ்சுது! ஹையா!" },
-
-  "fridge": { "en": "The fridge!", "ta": "ஃப்ரிட்ஜ்!" },
-  "cupboard": { "en": "The cupboard!", "ta": "சமையல் அலமாரி!" },
-  "toybox": { "en": "The toy box!", "ta": "பொம்மைப் பெட்டி!" },
-  "wardrobe": { "en": "The wardrobe!", "ta": "துணி அலமாரி!" },
-  "clock": { "en": "Tick tock! A clock.", "ta": "டிக் டிக்! கடிகாரம்." },
-
-  "milk": { "en": "Milk!", "ta": "பால்!" },
-  "milkDo": { "en": "Glug, glug! We drink milk.", "ta": "மடக் மடக்! பால் குடிப்போம்." },
-  "apple": { "en": "An apple!", "ta": "ஆப்பிள்!" },
-  "appleDo": { "en": "Crunch! We eat apples.", "ta": "கடக்! ஆப்பிள் சாப்பிடுவோம்." },
-  "banana": { "en": "A banana!", "ta": "வாழைப்பழம்!" },
-  "bananaDo": { "en": "Yum! We eat bananas.", "ta": "ஆஹா! வாழைப்பழம் சாப்பிடுவோம்." },
-
-  "cup": { "en": "A cup!", "ta": "டம்ளர்!" },
-  "cupDo": { "en": "Sip, sip! We drink from a cup.", "ta": "உறிஞ்சு! டம்ளர்ல தண்ணி குடிப்போம்." },
-  "spoon": { "en": "A spoon!", "ta": "கரண்டி!" },
-  "spoonDo": { "en": "Stir, stir! We eat with a spoon.", "ta": "கலக்கு கலக்கு! கரண்டியால சாப்பிடுவோம்." },
-  "pot": { "en": "A pot!", "ta": "பாத்திரம்!" },
-  "potDo": { "en": "Bubble, bubble! We cook in a pot.", "ta": "கொதி கொதி! பாத்திரத்துல சமைப்போம்." },
-
-  "ball": { "en": "A ball!", "ta": "பந்து!" },
-  "ballDo": { "en": "Bounce, bounce! We play with a ball.", "ta": "டொய்ங் டொய்ங்! பந்து விளையாடுவோம்." },
-  "car": { "en": "A car!", "ta": "கார்!" },
-  "carDo": { "en": "Vroom, vroom! The car goes.", "ta": "ப்ர்ர்ர்ம்! கார் போகுது." },
-  "duck": { "en": "A duck!", "ta": "வாத்து!" },
-  "duckDo": { "en": "Quack, quack! The duck says quack.", "ta": "குவாக் குவாக்! வாத்து கத்துது." },
-  "drum": { "en": "A drum!", "ta": "மேளம்!" },
-  "drumDo": { "en": "Boom, boom! Bang the drum.", "ta": "டும் டும்! மேளம் அடிப்போம்." },
-
-  "shoe": { "en": "A shoe!", "ta": "ஷூ!" },
-  "shoeDo": { "en": "Tap, tap! Shoes go on feet.", "ta": "டக் டக்! ஷூ கால்ல போடுவோம்." },
-  "hat": { "en": "A hat!", "ta": "தொப்பி!" },
-  "hatDo": { "en": "A hat goes on your head!", "ta": "தொப்பி தலையில போடுவோம்!" },
-  "umbrella": { "en": "An umbrella!", "ta": "குடை!" },
-  "umbrellaDo": { "en": "Rain, rain! Open the umbrella.", "ta": "மழை மழை! குடையைத் திற." },
-  "sock": { "en": "A sock!", "ta": "சாக்ஸ்!" },
-  "sockDo": { "en": "Wiggle, wiggle! Socks keep feet warm.", "ta": "நெளி நெளி! சாக்ஸ் காலை சூடா வைக்கும்." }
+  "title": {
+    "en": "Peekaboo House",
+    "ta": "கண்ணாமூச்சி வீடு"
+  },
+  "intro": {
+    "en": "Peekaboo! What's inside?",
+    "ta": "கண்ணாமூச்சி! உள்ளே என்ன இருக்கு?"
+  },
+  "whatsInside": {
+    "en": "What's inside?",
+    "ta": "உள்ளே என்ன இருக்கு?"
+  },
+  "openIt": {
+    "en": "Open a door!",
+    "ta": "ஒரு கதவைத் திற!"
+  },
+  "tapIt": {
+    "en": "Tap it!",
+    "ta": "தொட்டுப் பாரு!"
+  },
+  "inBasket": {
+    "en": "In the basket!",
+    "ta": "கூடைக்குள்ளே!"
+  },
+  "letsCount": {
+    "en": "Let's count!",
+    "ta": "எண்ணலாம் வா!"
+  },
+  "party": {
+    "en": "A full basket! Hooray!",
+    "ta": "கூடை நிறைஞ்சுது! ஹையா!"
+  },
+  "fridge": {
+    "en": "The fridge!",
+    "ta": "ஃப்ரிட்ஜ்!"
+  },
+  "cupboard": {
+    "en": "The cupboard!",
+    "ta": "சமையல் அலமாரி!"
+  },
+  "toybox": {
+    "en": "The toy box!",
+    "ta": "பொம்மைப் பெட்டி!"
+  },
+  "wardrobe": {
+    "en": "The wardrobe!",
+    "ta": "துணி அலமாரி!"
+  },
+  "clock": {
+    "en": "Tick tock! A clock.",
+    "ta": "டிக் டிக்! கடிகாரம்."
+  },
+  "milk": {
+    "en": "Milk!",
+    "ta": "பால்!"
+  },
+  "milkDo": {
+    "en": "Glug, glug! We drink milk.",
+    "ta": "மடக் மடக்! பால் குடிப்போம்."
+  },
+  "apple": {
+    "en": "An apple!",
+    "ta": "ஆப்பிள்!"
+  },
+  "appleDo": {
+    "en": "Crunch! We eat apples.",
+    "ta": "கடக்! ஆப்பிள் சாப்பிடுவோம்."
+  },
+  "banana": {
+    "en": "A banana!",
+    "ta": "வாழைப்பழம்!"
+  },
+  "bananaDo": {
+    "en": "Yum! We eat bananas.",
+    "ta": "ஆஹா! வாழைப்பழம் சாப்பிடுவோம்."
+  },
+  "cup": {
+    "en": "A cup!",
+    "ta": "டம்ளர்!"
+  },
+  "cupDo": {
+    "en": "Sip, sip! We drink from a cup.",
+    "ta": "உறிஞ்சு! டம்ளர்ல தண்ணி குடிப்போம்."
+  },
+  "spoon": {
+    "en": "A spoon!",
+    "ta": "கரண்டி!"
+  },
+  "spoonDo": {
+    "en": "Stir, stir! We eat with a spoon.",
+    "ta": "கலக்கு கலக்கு! கரண்டியால சாப்பிடுவோம்."
+  },
+  "pot": {
+    "en": "A pot!",
+    "ta": "பாத்திரம்!"
+  },
+  "potDo": {
+    "en": "Bubble, bubble! We cook in a pot.",
+    "ta": "கொதி கொதி! பாத்திரத்துல சமைப்போம்."
+  },
+  "ball": {
+    "en": "A ball!",
+    "ta": "பந்து!"
+  },
+  "ballDo": {
+    "en": "Bounce, bounce! We play with a ball.",
+    "ta": "டொய்ங் டொய்ங்! பந்து விளையாடுவோம்."
+  },
+  "car": {
+    "en": "A car!",
+    "ta": "கார்!"
+  },
+  "carDo": {
+    "en": "Vroom, vroom! The car goes.",
+    "ta": "ப்ர்ர்ர்ம்! கார் போகுது."
+  },
+  "duck": {
+    "en": "A duck!",
+    "ta": "வாத்து!"
+  },
+  "duckDo": {
+    "en": "Quack, quack! The duck says quack.",
+    "ta": "குவாக் குவாக்! வாத்து கத்துது."
+  },
+  "drum": {
+    "en": "A drum!",
+    "ta": "மேளம்!"
+  },
+  "drumDo": {
+    "en": "Boom, boom! Bang the drum.",
+    "ta": "டும் டும்! மேளம் அடிப்போம்."
+  },
+  "shoe": {
+    "en": "A shoe!",
+    "ta": "ஷூ!"
+  },
+  "shoeDo": {
+    "en": "Tap, tap! Shoes go on feet.",
+    "ta": "டக் டக்! ஷூ கால்ல போடுவோம்."
+  },
+  "hat": {
+    "en": "A hat!",
+    "ta": "தொப்பி!"
+  },
+  "hatDo": {
+    "en": "A hat goes on your head!",
+    "ta": "தொப்பி தலையில போடுவோம்!"
+  },
+  "umbrella": {
+    "en": "An umbrella!",
+    "ta": "குடை!"
+  },
+  "umbrellaDo": {
+    "en": "Rain, rain! Open the umbrella.",
+    "ta": "மழை மழை! குடையைத் திற."
+  },
+  "sock": {
+    "en": "A sock!",
+    "ta": "சாக்ஸ்!"
+  },
+  "sockDo": {
+    "en": "Wiggle, wiggle! Socks keep feet warm.",
+    "ta": "நெளி நெளி! சாக்ஸ் காலை சூடா வைக்கும்."
+  },
+  "kitchenRoom": {
+    "en": "Back to the kitchen!",
+    "ta": "மறுபடியும் சமையலறைக்கு!"
+  },
+  "bedRoom": {
+    "en": "Let's go to the bedroom!",
+    "ta": "படுக்கை அறைக்குப் போகலாம்!"
+  },
+  "cabinet": {
+    "en": "The mirror cabinet!",
+    "ta": "கண்ணாடி அலமாரி!"
+  },
+  "washer": {
+    "en": "The washing machine!",
+    "ta": "வாஷிங் மெஷின்!"
+  },
+  "nightstand": {
+    "en": "The drawer!",
+    "ta": "இழுப்பறை!"
+  },
+  "bed": {
+    "en": "The bed!",
+    "ta": "கட்டில்!"
+  },
+  "toothbrush": {
+    "en": "A toothbrush!",
+    "ta": "பல் பிரஷ்!"
+  },
+  "toothbrushDo": {
+    "en": "Brush, brush! We brush our teeth.",
+    "ta": "தேய் தேய்! பல் துலக்குவோம்."
+  },
+  "soap": {
+    "en": "Soap!",
+    "ta": "சோப்பு!"
+  },
+  "soapDo": {
+    "en": "Bubbles! We wash with soap.",
+    "ta": "நுரை நுரை! சோப்பு போட்டுக் குளிப்போம்."
+  },
+  "comb": {
+    "en": "A comb!",
+    "ta": "சீப்பு!"
+  },
+  "combDo": {
+    "en": "Comb, comb! We comb our hair.",
+    "ta": "வாரு வாரு! சீப்பால தலை வாருவோம்."
+  },
+  "towel": {
+    "en": "A towel!",
+    "ta": "துண்டு!"
+  },
+  "towelDo": {
+    "en": "Rub, rub! We dry with a towel.",
+    "ta": "துடை துடை! துண்டால துடைப்போம்."
+  },
+  "shirt": {
+    "en": "A shirt!",
+    "ta": "சட்டை!"
+  },
+  "shirtDo": {
+    "en": "Arms in! We wear a shirt.",
+    "ta": "கையை உள்ளே விடு! சட்டை போடுவோம்."
+  },
+  "book": {
+    "en": "A book!",
+    "ta": "புத்தகம்!"
+  },
+  "bookDo": {
+    "en": "Open it! We read a book.",
+    "ta": "திற! புத்தகம் படிப்போம்."
+  },
+  "torch": {
+    "en": "A torch!",
+    "ta": "டார்ச்!"
+  },
+  "torchDo": {
+    "en": "Click! The torch makes light.",
+    "ta": "க்ளிக்! டார்ச் வெளிச்சம் தரும்."
+  },
+  "phone": {
+    "en": "A phone!",
+    "ta": "ஃபோன்!"
+  },
+  "phoneDo": {
+    "en": "Ring, ring! Hello!",
+    "ta": "ட்ரிங் ட்ரிங்! ஹலோ!"
+  },
+  "teddy": {
+    "en": "A teddy bear!",
+    "ta": "டெடி கரடி!"
+  },
+  "teddyDo": {
+    "en": "Hug! A soft, soft teddy.",
+    "ta": "கட்டிப்பிடி! மெத்து மெத்து கரடி."
+  },
+  "pillow": {
+    "en": "A pillow!",
+    "ta": "தலையணை!"
+  },
+  "pillowDo": {
+    "en": "Yawn! We sleep on a pillow.",
+    "ta": "கொட்டாவி! தலையணையில தூங்குவோம்."
+  }
 }
