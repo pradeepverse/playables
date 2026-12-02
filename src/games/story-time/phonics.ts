@@ -26,6 +26,7 @@ const SOUND: Record<string, string> = {
 const OVERRIDE: Record<string, [string, string][]> = {
   is: [['i', 'i'], ['s', 'z']],
   his: [['h', 'h'], ['i', 'i'], ['s', 'z']],
+  has: [['h', 'h'], ['a', 'a'], ['s', 'z']],
 }
 
 export type Sound = { g: string; ph: string }
@@ -41,6 +42,12 @@ export function soundsOf(word: string): Sound[] {
     out.push({ g, ph: SOUND[g] ?? g })
     i += g.length
   }
+  const last = out[out.length - 1]
+  const before = out[out.length - 2]
+  // happy, puppy: a final y after a consonant says "ee"
+  if (out.length > 2 && last.g === 'y') last.ph = 'ee'
+  // bags, dogs: a final s after a voiced sound says "z"
+  if (last.g === 's' && before && /^(b|d|g|l|m|n|r|v|w|ll|ee|oo|ar|or|ur|ow|oi|ai)$/.test(before.g)) last.ph = 'z'
   return out
 }
 
