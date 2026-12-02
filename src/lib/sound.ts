@@ -217,6 +217,11 @@ export const sfx = {
     tone(vary(140), 0.3, 'sine', 0.35, 0, 60)
     noise(0.09, 1400, 300, 1, 0.12)
   },
+  /** A friendly cow. */
+  moo: () => {
+    tone(vary(150), 1.1, 'sawtooth', 0.12, 0, undefined, { curve: [150, 190, 175, 120], attack: 0.12, lp: 900, q: 3, vib: [5, 6] })
+    tone(300, 0.9, 'sawtooth', 0.03, 0.1, undefined, { curve: [300, 380, 340, 240], attack: 0.15, lp: 1200 })
+  },
   /** Light switch. */
   click: () => {
     tone(1800, 0.03, 'square', 0.05)

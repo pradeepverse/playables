@@ -1,5 +1,5 @@
 /**
- * Tiny 3D toolkit for Peekaboo House: toy-like toon materials with outlines,
+ * Tiny 3D toolkit shared by the three.js games: toy-like toon materials with outlines,
  * blob shadows, tweens, squash-and-stretch springs and a particle pool.
  * Everything is built from primitives, so there are no model files to load.
  */
@@ -11,6 +11,7 @@ import {
   DataTexture,
   Float32BufferAttribute,
   IcosahedronGeometry,
+  Material,
   Mesh,
   MeshBasicMaterial,
   MeshToonMaterial,
@@ -47,6 +48,11 @@ export function toon(color: string | number, glow = 0): MeshToonMaterial {
   return m
 }
 
+/** An unshared toon material, for parts whose look changes on their own (e.g. fading to see inside). */
+export function freshToon(color: string | number): MeshToonMaterial {
+  return new MeshToonMaterial({ color, gradientMap: gradientMap() })
+}
+
 let vcMat: MeshToonMaterial | null = null
 /** Toon material that uses the geometry's vertex colours (striped ball, umbrella). */
 export function toonVC() {
@@ -68,10 +74,11 @@ function outline() {
 /** A toon mesh with an outline. Returns the mesh; position/rotate/scale it as usual. */
 export function part(
   geo: BufferGeometry,
-  color: string | number | 'vc',
+  color: string | number | 'vc' | Material,
   { line = true, glow = 0 }: { line?: boolean; glow?: number } = {},
 ): Mesh {
-  const m = new Mesh(geo, color === 'vc' ? toonVC() : toon(color, glow))
+  const mat = color instanceof Material ? color : color === 'vc' ? toonVC() : toon(color, glow)
+  const m = new Mesh(geo, mat)
   if (line) m.add(new Mesh(geo, outline()))
   return m
 }

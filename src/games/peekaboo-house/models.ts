@@ -25,7 +25,7 @@ import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeom
 import { sfx } from '../../lib/sound'
 import { pick } from '../../lib/random'
 import type { Phrase } from '../../lib/speech'
-import { ease, Jelly, paint, part, Particles, toon, Tweens, worldOf } from './kit'
+import { ease, Jelly, paint, part, Particles, toon, Tweens, worldOf } from '../../lib/three-kit'
 import p from './phrases.json'
 
 const box = (w: number, h: number, d: number, r = 0.12) => new RoundedBoxGeometry(w, h, d, 3, r)

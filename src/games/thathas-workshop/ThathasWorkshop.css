@@ -1,0 +1,205 @@
+.tw {
+  position: absolute;
+  inset: 0;
+  background: #bfe6ff;
+  overflow: hidden;
+}
+
+.tw-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tw__fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 3.5rem;
+  text-align: center;
+  padding: 2rem;
+}
+
+.tw button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* machine badges: top centre (the top-left strip belongs to the shell) */
+.tw__badges {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgb(255 255 255 / 0.55);
+  backdrop-filter: blur(4px);
+}
+
+.tw__badge {
+  position: relative;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #fff7e8;
+  box-shadow: 0 3px 0 #e0b98a;
+  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  transition: transform 0.2s;
+}
+
+.tw__badge.is-here {
+  background: #ffd96a;
+  box-shadow: 0 3px 0 #d29a2a, 0 0 0 4px #fff;
+  transform: scale(1.12);
+}
+
+.tw__badge:disabled {
+  cursor: default;
+}
+
+.tw__star {
+  position: absolute;
+  right: -6px;
+  bottom: -6px;
+  font-size: 1.3rem;
+  font-style: normal;
+  animation: tw-pop 0.5s ease-out;
+}
+
+/* walk to the next machine */
+.tw__arrow {
+  position: absolute;
+  top: 50%;
+  width: 76px;
+  height: 76px;
+  margin-top: -38px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 4px 0 rgb(0 0 0 / 0.15);
+  color: #e26d3c;
+  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  animation: tw-nudge 2.4s ease-in-out infinite;
+}
+
+.tw__arrow--left {
+  left: calc(env(safe-area-inset-left) + 10px);
+}
+
+.tw__arrow--right {
+  right: calc(env(safe-area-inset-right) + 10px);
+}
+
+.tw__arrow:disabled {
+  opacity: 0.35;
+  animation: none;
+}
+
+/* x-ray glasses */
+.tw__xray {
+  position: absolute;
+  right: calc(env(safe-area-inset-right) + 14px);
+  bottom: calc(env(safe-area-inset-bottom) + 14px);
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: #fff7e8;
+  box-shadow: 0 5px 0 #e0b98a;
+  font-size: 2.6rem;
+  display: grid;
+  place-items: center;
+}
+
+.tw__xray.is-on {
+  background: #7fe3ff;
+  box-shadow: 0 5px 0 #2fa8d0, 0 0 24px 6px rgb(127 227 255 / 0.8);
+}
+
+/* Thatha */
+.tw__thatha {
+  position: absolute;
+  left: calc(env(safe-area-inset-left) + 4px);
+  bottom: env(safe-area-inset-bottom);
+  height: min(30vh, 34vw, 240px);
+  aspect-ratio: 3 / 4;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 6px rgb(0 0 0 / 0.18));
+}
+
+.tw__thatha svg {
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes tw-pop {
+  from {
+    transform: scale(0);
+  }
+  70% {
+    transform: scale(1.4);
+  }
+}
+
+@keyframes tw-nudge {
+  0%,
+  80%,
+  100% {
+    transform: none;
+  }
+  90% {
+    transform: scale(1.1);
+  }
+}
+
+/* upright phones: badges clear of the home button, arrows down by Thatha */
+@media (max-aspect-ratio: 4/5) {
+  .tw__badges {
+    left: auto;
+    right: calc(env(safe-area-inset-right) + 8px);
+    transform: none;
+    gap: 6px;
+  }
+  .tw__badge {
+    width: 54px;
+    height: 54px;
+    font-size: 1.7rem;
+  }
+  .tw__arrow {
+    top: auto;
+    margin-top: 0;
+    bottom: calc(env(safe-area-inset-bottom) + 18px);
+  }
+  .tw__arrow--left {
+    left: calc(50% - 82px);
+  }
+  .tw__arrow--right {
+    right: auto;
+    left: calc(50% + 6px);
+  }
+}
+
+@media (max-height: 420px) {
+  .tw__badge {
+    width: 50px;
+    height: 50px;
+    font-size: 1.6rem;
+  }
+  .tw__arrow {
+    width: 64px;
+    height: 64px;
+    margin-top: -32px;
+  }
+}

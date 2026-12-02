@@ -32,7 +32,7 @@ import { numberPhrase, say, type Sayable } from '../../lib/speech'
 import { sfx } from '../../lib/sound'
 import { pick, shuffle } from '../../lib/random'
 import { load, save } from '../../lib/storage'
-import { blobShadow, ease, Jelly, Particles, toon, Tweens, worldOf } from './kit'
+import { blobShadow, ease, Jelly, Particles, toon, Tweens, worldOf } from '../../lib/three-kit'
 import {
   ITEM,
   ITEMS,

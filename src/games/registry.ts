@@ -6,6 +6,7 @@ import elliePhrases from './ellies-day/phrases.json'
 import wakePhrases from './wake-up-words/phrases.json'
 import storyPhrases from './story-time/phrases.json'
 import peekabooPhrases from './peekaboo-house/phrases.json'
+import workshopPhrases from './thathas-workshop/phrases.json'
 
 export type GameInfo = {
   /** URL slug: the game is played at /play/<id>. Never change it once shipped. */
@@ -97,6 +98,17 @@ export const games: GameInfo[] = [
     skills: ['Reading', 'Phonics', 'Kindness stories', 'English words'],
     color: '#ffd98a',
     component: lazy(() => import('./story-time/StoryTime')),
+  },
+  {
+    id: 'thathas-workshop',
+    title: "Thatha's Workshop",
+    names: workshopPhrases.title,
+    emoji: '🔧',
+    minAge: 4,
+    maxAge: 7,
+    skills: ['How things work', 'Cause and effect', 'Machines at home', 'Doing things in order'],
+    color: '#b8e2c8',
+    component: lazy(() => import('./thathas-workshop/ThathasWorkshop')),
   },
 ]
 

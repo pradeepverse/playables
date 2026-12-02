@@ -31,6 +31,7 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
 - `lib/useLater.ts`: timeouts auto-cleared on unmount. Use instead of raw `setTimeout`.
 - `lib/random.ts`: `randInt`, `pick`, `shuffle`.
 - `lib/storage.ts`: `load/save` for per-game progress (keys are namespaced; never throws); `clearGame(id)` (used by start over).
+- `lib/three-kit.ts`: for three.js games: outlined `toon` materials, `part`, `paint`, `blobShadow`, `Tweens`, `Jelly` springs, `Particles`, `worldOf`.
 - `components/Confetti.tsx`: celebration burst.
 - `components/HoldButton.tsx`: press-and-hold parent lock (home button, grown-up settings).
 - `components/Critter.tsx`: original round cartoon animal in inline SVG (kitten, bunny, puppy, duck, bear, frog, pig),
