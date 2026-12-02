@@ -1,6 +1,12 @@
 import { useEffect, useId, useMemo, useRef } from 'react'
 import nila from './nila.svg?raw'
+import squirrel from './squirrel.svg?raw'
+import crow from './crow.svg?raw'
+import cow from './cow.svg?raw'
+import puppy from './puppy.svg?raw'
+import parrot from './parrot.svg?raw'
 import './nila.css'
+import './animals.css'
 
 /**
  * Nila's world: original Chennai characters drawn as inline SVG rigs (Nila,
@@ -8,15 +14,20 @@ import './nila.css'
  * same data attributes: data-mouth, data-eyes, data-arms, data-mood, plus a
  * hop class, and a --<prefix>-gaze-x/y pair for the eyes.
  */
-export type Who = 'nila'
+export type Who = 'nila' | 'squirrel' | 'crow' | 'cow' | 'puppy' | 'parrot'
 export type Mouth = 'smile' | 'laugh' | 'o' | 'sad'
 export type Eyes = 'open' | 'happy' | 'closed'
 export type Arms = 'down' | 'wave' | 'up' | 'hold' | 'give' | 'hug'
 
-type Rig = { raw: string; root: string; prefix: string; gaze: [number, number] }
+type Rig = { raw: string; root: string; prefix: string; gaze: [number, number]; animal?: boolean }
 
 const RIGS: Record<Who, Rig> = {
   nila: { raw: nila, root: 'ni-char', prefix: 'ni', gaze: [5, 4] },
+  squirrel: { raw: squirrel, root: 'sq-char', prefix: 'sq', gaze: [4, 3], animal: true },
+  crow: { raw: crow, root: 'cr-char', prefix: 'cr', gaze: [4, 3], animal: true },
+  cow: { raw: cow, root: 'co-char', prefix: 'co', gaze: [4, 3], animal: true },
+  puppy: { raw: puppy, root: 'pu-char', prefix: 'pu', gaze: [4, 3], animal: true },
+  parrot: { raw: parrot, root: 'pr-char', prefix: 'pr', gaze: [4, 3], animal: true },
 }
 
 function parse(raw: string) {
@@ -89,7 +100,7 @@ export default function Character({
       ref={svg}
       viewBox={viewBox}
       className={`${rig.root} ${hopClass} ${className}`}
-      data-mouth={mouth}
+      data-mouth={rig.animal && mouth === 'laugh' ? 'open' : mouth}
       data-eyes={eyes}
       data-arms={arms}
       data-mood={mood}
