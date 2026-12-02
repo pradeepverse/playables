@@ -5,8 +5,12 @@ import crow from './crow.svg?raw'
 import cow from './cow.svg?raw'
 import puppy from './puppy.svg?raw'
 import parrot from './parrot.svg?raw'
+import paati from './paati.svg?raw'
+import thatha from './thatha.svg?raw'
+import amma from './amma.svg?raw'
 import './nila.css'
 import './animals.css'
+import './family.css'
 
 /**
  * Nila's world: original Chennai characters drawn as inline SVG rigs (Nila,
@@ -14,15 +18,18 @@ import './animals.css'
  * same data attributes: data-mouth, data-eyes, data-arms, data-mood, plus a
  * hop class, and a --<prefix>-gaze-x/y pair for the eyes.
  */
-export type Who = 'nila' | 'squirrel' | 'crow' | 'cow' | 'puppy' | 'parrot'
+export type Who = 'nila' | 'paati' | 'thatha' | 'amma' | 'squirrel' | 'crow' | 'cow' | 'puppy' | 'parrot'
 export type Mouth = 'smile' | 'laugh' | 'o' | 'sad'
 export type Eyes = 'open' | 'happy' | 'closed'
 export type Arms = 'down' | 'wave' | 'up' | 'hold' | 'give' | 'hug'
 
-type Rig = { raw: string; root: string; prefix: string; gaze: [number, number]; animal?: boolean }
+type Rig = { raw: string; root: string; prefix: string; gaze: [number, number]; animal?: boolean; gazeVar?: string; hop?: [string, string] }
 
 const RIGS: Record<Who, Rig> = {
   nila: { raw: nila, root: 'ni-char', prefix: 'ni', gaze: [5, 4] },
+  paati: { raw: paati, root: 'pa-char', prefix: 'pa', gaze: [4, 3], gazeVar: '--gaze', hop: ['fam-bounce', 'fam-nodding'] },
+  thatha: { raw: thatha, root: 'th-char', prefix: 'th', gaze: [4, 3], gazeVar: '--gaze', hop: ['fam-bounce', 'fam-nodding'] },
+  amma: { raw: amma, root: 'am-char', prefix: 'am', gaze: [4, 3], gazeVar: '--gaze', hop: ['fam-bounce', 'fam-nodding'] },
   squirrel: { raw: squirrel, root: 'sq-char', prefix: 'sq', gaze: [4, 3], animal: true },
   crow: { raw: crow, root: 'cr-char', prefix: 'cr', gaze: [4, 3], animal: true },
   cow: { raw: cow, root: 'co-char', prefix: 'co', gaze: [4, 3], animal: true },
@@ -79,12 +86,12 @@ export default function Character({
       const dy = e.clientY - (r.top + r.height * 0.3)
       const d = Math.hypot(dx, dy) || 1
       const k = Math.min(1, d / (r.width * 1.2))
-      el.style.setProperty(`--${rig.prefix}-gaze-x`, `${((dx / d) * rig.gaze[0] * k).toFixed(2)}px`)
-      el.style.setProperty(`--${rig.prefix}-gaze-y`, `${((dy / d) * rig.gaze[1] * k).toFixed(2)}px`)
+      el.style.setProperty(`${rig.gazeVar ?? `--${rig.prefix}-gaze`}-x`, `${((dx / d) * rig.gaze[0] * k).toFixed(2)}px`)
+      el.style.setProperty(`${rig.gazeVar ?? `--${rig.prefix}-gaze`}-y`, `${((dy / d) * rig.gaze[1] * k).toFixed(2)}px`)
       window.clearTimeout(back)
       back = window.setTimeout(() => {
-        el.style.setProperty(`--${rig.prefix}-gaze-x`, '0px')
-        el.style.setProperty(`--${rig.prefix}-gaze-y`, '0px')
+        el.style.setProperty(`${rig.gazeVar ?? `--${rig.prefix}-gaze`}-x`, '0px')
+        el.style.setProperty(`${rig.gazeVar ?? `--${rig.prefix}-gaze`}-y`, '0px')
       }, 2500)
     }
     window.addEventListener('pointerdown', look)
@@ -94,7 +101,8 @@ export default function Character({
     }
   }, [follow, rig])
 
-  const hopClass = hop === 'loop' ? `${rig.prefix}-hopping` : hop ? `${rig.prefix}-hop` : ''
+  const [one, loop] = rig.hop ?? [`${rig.prefix}-hop`, `${rig.prefix}-hopping`]
+  const hopClass = hop === 'loop' ? loop : hop ? one : ''
   return (
     <svg
       ref={svg}

@@ -37,6 +37,8 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
   moods `happy / sad / surprised / celebrating`, optional `colors` to make new friends. Breathes and blinks by itself.
 - `components/Ellie.tsx`: Ellie, the detailed baby-elephant mascot (inline SVG + CSS rig): `mouth`, `eyes`,
   scene moods via `className` (`ellie--wave / dance / spray / sad / sleepy…`), optional mud and scrub zones; eyes follow the finger.
+- `components/chennai/Character.tsx`: Nila's world, original Chennai characters as SVG rigs: `nila`, `paati`, `thatha`,
+  `amma`, `squirrel`, `crow`, `cow`, `puppy`, `parrot`, with `mouth`, `eyes`, `arms` (`down/wave/up/hold/give/hug`), `mood`, `hop`.
 - `components/MicButton.tsx`: big "talk to me" mic whose rings pulse with the child's voice; bump `startKey` to
   start listening right after a question. Always pair it with a tap alternative.
 - If a helper would help two or more games, add it to `lib/` or `components/`. Don't copy it.

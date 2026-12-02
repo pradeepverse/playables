@@ -13,13 +13,30 @@ import meadow from './scenes/meadow.svg?raw'
 import pond from './scenes/pond.svg?raw'
 import kitchen from './scenes/kitchen.svg?raw'
 import forest from './scenes/forest.svg?raw'
+import homefront from './scenes/homefront.svg?raw'
+import ckitchen from './scenes/ckitchen.svg?raw'
+import terrace from './scenes/terrace.svg?raw'
+import beach from './scenes/beach.svg?raw'
+import Character, { type Who } from '../../components/chennai/Character'
+import { Appalam, BananaLeaf, Bin, Jasmine, Kolam, PaperCup, PlasticBag, PowderBowl, RicePlate, SambarPot, Tumbler, type KolamState } from './chennaiProps'
 import './StoryTime.css'
 import './StoryTime.extra.css'
 
 const ID = 'story-time'
 const P = p as unknown as Record<string, Phrase>
 const fill = (svg: string) => svg.replace('<svg ', '<svg preserveAspectRatio="xMidYMid slice" ')
-const SCENES: Record<Scene, string> = { meadow: fill(meadow), pond: fill(pond), home: fill(kitchen), forest: fill(forest) }
+const SCENES: Record<Scene, string> = {
+  meadow: fill(meadow),
+  pond: fill(pond),
+  home: fill(kitchen),
+  forest: fill(forest),
+  homefront: fill(homefront),
+  ckitchen: fill(ckitchen),
+  terrace: fill(terrace),
+  beach: fill(beach),
+}
+/** width ÷ height of each Chennai character's drawing */
+const ASPECT: Record<Who, number> = { nila: 300 / 480, paati: 0.5, thatha: 0.5, amma: 0.5, squirrel: 1, crow: 1, cow: 1, puppy: 1, parrot: 1 }
 const VOWELS = new Set(['a', 'e', 'i', 'o', 'u', 'ee', 'oo', 'ai', 'oa', 'igh', 'ar', 'or', 'ur', 'ow', 'oi'])
 
 type Saved = { stars: Record<string, number>; seen: boolean }
@@ -489,9 +506,24 @@ function ActorView({ a, still }: { a: Actor; still: boolean }) {
   const ref = useRef<HTMLDivElement>(null)
   const tap = () => {
     if (still) return
-    if (a.who === 'ellie') sfx.trumpet()
+    if ('who' in a && a.who === 'ellie') sfx.trumpet()
     else sfx.giggle()
     ref.current?.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.12,.88)' }, { transform: 'scale(.95,1.06)' }, { transform: 'scale(1,1)' }], { duration: 420 })
+  }
+  if ('c' in a) {
+    const st: CSSProperties = { left: `${a.x}%`, bottom: `${a.y}%`, height: `${a.size}%`, aspectRatio: String(ASPECT[a.c]), transform: `translateX(-50%)${a.flip ? ' scaleX(-1)' : ''}` }
+    const tapC = () => {
+      if (still) return
+      sfx.giggle()
+      ref.current?.animate([{ transform: 'scale(1,1)' }, { transform: 'scale(1.1,.9)' }, { transform: 'scale(.96,1.05)' }, { transform: 'scale(1,1)' }], { duration: 420 })
+    }
+    return (
+      <div className="st-actor st-actor--c" style={st} onClick={tapC}>
+        <div ref={ref} className="st-actor__body">
+          <Character who={a.c} mouth={a.mouth} eyes={a.eyes} arms={a.arms} mood={a.mood} hop={still ? false : a.hop} follow={!still} />
+        </div>
+      </div>
+    )
   }
   const tilt = 'tilt' in a && a.tilt ? ` rotate(${a.tilt}deg)` : ''
   const style: CSSProperties = { left: `${a.x}%`, bottom: `${a.y}%`, height: `${a.size}%`, transform: `translateX(-50%)${a.flip ? ' scaleX(-1)' : ''}${tilt}` }
@@ -530,6 +562,46 @@ function PropView({ prop }: { prop: Prop }) {
           {colors.map((c, i) => (
             <i key={i} style={{ background: c, '--i': i } as CSSProperties} />
           ))}
+        </div>
+      )
+    }
+    case 'kolam-dots':
+    case 'kolam-half':
+    case 'kolam-full':
+    case 'kolam-flower':
+    case 'kolam-smudged':
+      return (
+        <div className="st-flat" style={{ ...pos, width: `${prop.size}%` }}>
+          <Kolam state={prop.e.slice(6) as KolamState} />
+        </div>
+      )
+    case 'tumbler':
+    case 'bowl':
+    case 'plate':
+    case 'plate-empty':
+    case 'leaf':
+    case 'appalam':
+    case 'sambar':
+    case 'jasmine':
+    case 'cup':
+    case 'bag':
+    case 'bin': {
+      const Art = {
+        tumbler: <Tumbler />,
+        bowl: <PowderBowl />,
+        plate: <RicePlate />,
+        'plate-empty': <RicePlate empty />,
+        leaf: <BananaLeaf />,
+        appalam: <Appalam />,
+        sambar: <SambarPot />,
+        jasmine: <Jasmine />,
+        cup: <PaperCup />,
+        bag: <PlasticBag />,
+        bin: <Bin />,
+      }[prop.e]
+      return (
+        <div className={`st-thing ${prop.anim ? `st-anim-${prop.anim}` : ''}`} style={{ ...pos, height: `${prop.size}%` }}>
+          {Art}
         </div>
       )
     }

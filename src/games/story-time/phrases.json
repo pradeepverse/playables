@@ -671,5 +671,441 @@
  "ph_oi": {
   "en": "oy",
   "ta": ""
+ },
+ "t_kolam": {
+  "en": "Nila Helps Paati",
+  "ta": ""
+ },
+ "m_kolam": {
+  "en": "When something goes wrong we can fix it together.",
+  "ta": "ஏதாவது தப்பா போனா, சேர்ந்து சரி பண்ணலாம்."
+ },
+ "q_kolam": {
+  "en": "What can you do when something you made gets spoiled?",
+  "ta": "நீ செஞ்சது கெட்டுப்போனா, என்ன செய்யலாம்?"
+ },
+ "s_kolam_0": {
+  "en": "It is morning. Paati makes a big kolam.",
+  "ta": "",
+  "timed": true
+ },
+ "w_morning": {
+  "en": "morning",
+  "ta": ""
+ },
+ "w_paati": {
+  "en": "Paati",
+  "ta": ""
+ },
+ "w_makes": {
+  "en": "makes",
+  "ta": ""
+ },
+ "w_kolam": {
+  "en": "kolam",
+  "ta": ""
+ },
+ "s_kolam_1": {
+  "en": "Nila helps. She makes little white dots.",
+  "ta": "",
+  "timed": true
+ },
+ "w_nila": {
+  "en": "Nila",
+  "ta": ""
+ },
+ "w_helps": {
+  "en": "helps",
+  "ta": ""
+ },
+ "w_little": {
+  "en": "little",
+  "ta": ""
+ },
+ "w_white": {
+  "en": "white",
+  "ta": ""
+ },
+ "w_dots": {
+  "en": "dots",
+  "ta": ""
+ },
+ "s_kolam_2": {
+  "en": "Oh no. A cow walks on the kolam.",
+  "ta": "",
+  "timed": true
+ },
+ "w_oh": {
+  "en": "oh",
+  "ta": ""
+ },
+ "w_cow": {
+  "en": "cow",
+  "ta": ""
+ },
+ "w_walks": {
+  "en": "walks",
+  "ta": ""
+ },
+ "s_kolam_3": {
+  "en": "Nila is sad. Paati laughs and laughs.",
+  "ta": "",
+  "timed": true
+ },
+ "w_laughs": {
+  "en": "laughs",
+  "ta": ""
+ },
+ "s_kolam_4": {
+  "en": "Paati says we can make it again.",
+  "ta": "",
+  "timed": true
+ },
+ "w_says": {
+  "en": "says",
+  "ta": ""
+ },
+ "w_make": {
+  "en": "make",
+  "ta": ""
+ },
+ "w_again": {
+  "en": "again",
+  "ta": ""
+ },
+ "s_kolam_5": {
+  "en": "Paati and Nila make the kolam again.",
+  "ta": "",
+  "timed": true
+ },
+ "s_kolam_6": {
+  "en": "Now it has a big flower. The cow says moo.",
+  "ta": "",
+  "timed": true
+ },
+ "w_now": {
+  "en": "now",
+  "ta": ""
+ },
+ "w_has": {
+  "en": "has",
+  "ta": ""
+ },
+ "w_flower": {
+  "en": "flower",
+  "ta": ""
+ },
+ "w_moo": {
+  "en": "moo",
+  "ta": ""
+ },
+ "s_kolam_7": {
+  "en": "Paati says thank you. She gives Nila jasmine.",
+  "ta": "",
+  "timed": true
+ },
+ "w_thank": {
+  "en": "thank",
+  "ta": ""
+ },
+ "w_gives": {
+  "en": "gives",
+  "ta": ""
+ },
+ "w_jasmine": {
+  "en": "jasmine",
+  "ta": ""
+ },
+ "t_crow": {
+  "en": "Rice for the Crow",
+  "ta": ""
+ },
+ "m_crow": {
+  "en": "When we share everyone gets a turn to be happy.",
+  "ta": "பகிர்ந்துகிட்டா, எல்லாருக்கும் சந்தோஷம்."
+ },
+ "q_crow": {
+  "en": "Why did Nila give her appalam to the little crow?",
+  "ta": "நிலா ஏன் தன் அப்பளத்தைக் குட்டிக் காக்காவுக்குக் கொடுத்தா?"
+ },
+ "s_crow_0": {
+  "en": "It is lunch time. Amma makes rice and sambar.",
+  "ta": "",
+  "timed": true
+ },
+ "w_lunch": {
+  "en": "lunch",
+  "ta": ""
+ },
+ "w_time": {
+  "en": "time",
+  "ta": ""
+ },
+ "w_amma": {
+  "en": "Amma",
+  "ta": ""
+ },
+ "w_rice": {
+  "en": "rice",
+  "ta": ""
+ },
+ "w_sambar": {
+  "en": "sambar",
+  "ta": ""
+ },
+ "s_crow_1": {
+  "en": "Paati gives Nila a little rice for the crow.",
+  "ta": "",
+  "timed": true
+ },
+ "w_for": {
+  "en": "for",
+  "ta": ""
+ },
+ "w_crow": {
+  "en": "crow",
+  "ta": ""
+ },
+ "s_crow_2": {
+  "en": "Nila goes up to the terrace. Caw caw.",
+  "ta": "",
+  "timed": true
+ },
+ "w_goes": {
+  "en": "goes",
+  "ta": ""
+ },
+ "w_terrace": {
+  "en": "terrace",
+  "ta": ""
+ },
+ "w_caw": {
+  "en": "caw",
+  "ta": ""
+ },
+ "s_crow_3": {
+  "en": "One crow comes. Two crows. Three crows.",
+  "ta": "",
+  "timed": true
+ },
+ "w_one": {
+  "en": "one",
+  "ta": ""
+ },
+ "w_comes": {
+  "en": "comes",
+  "ta": ""
+ },
+ "w_two": {
+  "en": "two",
+  "ta": ""
+ },
+ "w_crows": {
+  "en": "crows",
+  "ta": ""
+ },
+ "w_three": {
+  "en": "three",
+  "ta": ""
+ },
+ "s_crow_4": {
+  "en": "The big crows eat the rice.",
+  "ta": "",
+  "timed": true
+ },
+ "w_eat": {
+  "en": "eat",
+  "ta": ""
+ },
+ "s_crow_5": {
+  "en": "A little crow gets no rice. It looks sad.",
+  "ta": "",
+  "timed": true
+ },
+ "w_gets": {
+  "en": "gets",
+  "ta": ""
+ },
+ "w_looks": {
+  "en": "looks",
+  "ta": ""
+ },
+ "s_crow_6": {
+  "en": "Nila gives some appalam to the little crow.",
+  "ta": "",
+  "timed": true
+ },
+ "w_some": {
+  "en": "some",
+  "ta": ""
+ },
+ "w_appalam": {
+  "en": "appalam",
+  "ta": ""
+ },
+ "s_crow_7": {
+  "en": "Nila and the crows have lunch. Caw caw!",
+  "ta": "",
+  "timed": true
+ },
+ "w_have": {
+  "en": "have",
+  "ta": ""
+ },
+ "t_beach": {
+  "en": "A Clean Beach",
+  "ta": ""
+ },
+ "m_beach": {
+  "en": "We keep the beach clean so people and animals can play safely.",
+  "ta": "கடற்கரையைச் சுத்தமா வெச்சா, மனுஷங்களும் மிருகங்களும் பாதுகாப்பா விளையாடலாம்."
+ },
+ "q_beach": {
+  "en": "What can we do with our rubbish when we go to the beach?",
+  "ta": "கடற்கரைக்குப் போகும்போது, குப்பையை என்ன செய்யணும்?"
+ },
+ "s_beach_0": {
+  "en": "Thatha and Nila go to the beach.",
+  "ta": "",
+  "timed": true
+ },
+ "w_thatha": {
+  "en": "Thatha",
+  "ta": ""
+ },
+ "w_go": {
+  "en": "go",
+  "ta": ""
+ },
+ "w_beach": {
+  "en": "beach",
+  "ta": ""
+ },
+ "s_beach_1": {
+  "en": "Look at the big waves. Splash splash.",
+  "ta": "",
+  "timed": true
+ },
+ "w_look": {
+  "en": "look",
+  "ta": ""
+ },
+ "w_waves": {
+  "en": "waves",
+  "ta": ""
+ },
+ "w_splash": {
+  "en": "splash",
+  "ta": ""
+ },
+ "s_beach_2": {
+  "en": "Thatha buys hot corn. Yum yum.",
+  "ta": "",
+  "timed": true
+ },
+ "w_buys": {
+  "en": "buys",
+  "ta": ""
+ },
+ "w_hot": {
+  "en": "hot",
+  "ta": ""
+ },
+ "w_corn": {
+  "en": "corn",
+  "ta": ""
+ },
+ "w_yum": {
+  "en": "yum",
+  "ta": ""
+ },
+ "s_beach_3": {
+  "en": "A puppy comes. A cup is on its nose.",
+  "ta": "",
+  "timed": true
+ },
+ "w_puppy": {
+  "en": "puppy",
+  "ta": ""
+ },
+ "w_cup": {
+  "en": "cup",
+  "ta": ""
+ },
+ "w_its": {
+  "en": "its",
+  "ta": ""
+ },
+ "w_nose": {
+  "en": "nose",
+  "ta": ""
+ },
+ "s_beach_4": {
+  "en": "Nila takes off the cup. The puppy is happy.",
+  "ta": "",
+  "timed": true
+ },
+ "w_takes": {
+  "en": "takes",
+  "ta": ""
+ },
+ "w_happy": {
+  "en": "happy",
+  "ta": ""
+ },
+ "s_beach_5": {
+  "en": "Nila looks. There are more cups and bags.",
+  "ta": "",
+  "timed": true
+ },
+ "w_there": {
+  "en": "there",
+  "ta": ""
+ },
+ "w_are": {
+  "en": "are",
+  "ta": ""
+ },
+ "w_more": {
+  "en": "more",
+  "ta": ""
+ },
+ "w_cups": {
+  "en": "cups",
+  "ta": ""
+ },
+ "w_bags": {
+  "en": "bags",
+  "ta": ""
+ },
+ "s_beach_6": {
+  "en": "Nila and Thatha pick them all up.",
+  "ta": "",
+  "timed": true
+ },
+ "w_pick": {
+  "en": "pick",
+  "ta": ""
+ },
+ "w_them": {
+  "en": "them",
+  "ta": ""
+ },
+ "s_beach_7": {
+  "en": "Into the bin they go. The beach is clean!",
+  "ta": "",
+  "timed": true
+ },
+ "w_into": {
+  "en": "into",
+  "ta": ""
+ },
+ "w_bin": {
+  "en": "bin",
+  "ta": ""
+ },
+ "w_clean": {
+  "en": "clean",
+  "ta": ""
  }
 }

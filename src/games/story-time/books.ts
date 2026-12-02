@@ -1,16 +1,18 @@
 import type { CritterKind, CritterMood } from '../../components/Critter'
 import type { Eyes, Mouth } from '../../components/Ellie'
+import type { Arms, Who } from '../../components/chennai/Character'
 
 /** Someone in the picture. x = centre and y = feet, in % of the picture; size = % of picture height. */
 export type Actor =
   | { who: 'ellie'; x: number; y: number; size: number; mouth?: Mouth; eyes?: Eyes; act?: string; flip?: boolean; dirty?: boolean }
   | { who: CritterKind; x: number; y: number; size: number; mood?: CritterMood; flip?: boolean; dirty?: boolean; tilt?: number }
+  | { c: Who; x: number; y: number; size: number; mouth?: 'smile' | 'laugh' | 'o' | 'sad'; eyes?: 'open' | 'happy' | 'closed'; arms?: Arms; mood?: 'sad' | 'surprised'; hop?: boolean | 'loop'; flip?: boolean }
 
 /** A prop: an emoji, or a drawn thing ('pit', 'log', 'tower', 'tumble', 'rainbow'). */
 export type Prop = { e: string; x: number; y: number; size: number; anim?: 'bob' | 'spin' | 'float' | 'pop' | 'shake' | 'rise' }
 
 export type Page = { text: string; scene: Scene; cast: Actor[]; props?: Prop[] }
-export type Scene = 'meadow' | 'pond' | 'home' | 'forest'
+export type Scene = 'meadow' | 'pond' | 'home' | 'forest' | 'homefront' | 'ckitchen' | 'terrace' | 'beach'
 export type Book = {
   id: string
   title: string
@@ -244,6 +246,68 @@ export const BOOKS: Book[] = [
         ],
         props: [{ e: 'tower', x: 14, y: 6, size: 60 }, { e: '💗', x: 50, y: 74, size: 10, anim: 'rise' }, { e: '💛', x: 62, y: 80, size: 8, anim: 'rise' }],
       },
+    ],
+  },
+
+  // ---------------- Nila's books: everyday Chennai English, full stops only ----------------
+  {
+    id: 'kolam',
+    title: 'Nila Helps Paati',
+    cover: '🌸',
+    color: '#d6457c',
+    scene: 'homefront',
+    moral: 'When something goes wrong we can fix it together.',
+    talk: 'What can you do when something you made gets spoiled?',
+    whole: ['morning', 'makes', 'make', 'she', 'little', 'white', 'oh', 'no', 'cow', 'walks', 'the', 'laughs', 'says', 'we', 'again', 'now', 'flower', 'moo', 'thank', 'you', 'gives', 'jasmine', 'paati', 'nila', 'kolam'],
+    pages: [
+      { text: 'It is morning. Paati makes a big kolam.', scene: 'homefront', cast: [{ c: 'paati', x: 36, y: 6, size: 66 }, { c: 'thatha', x: 84, y: 12, size: 60, eyes: 'closed' }], props: [{ e: 'kolam-half', x: 56, y: 2, size: 70 }, { e: 'tumbler', x: 72, y: 12, size: 14 }, { e: 'bowl', x: 22, y: 3, size: 12 }] },
+      { text: 'Nila helps. She makes little white dots.', scene: 'homefront', cast: [{ c: 'nila', x: 30, y: 4, size: 53, arms: 'hold' }, { c: 'paati', x: 76, y: 6, size: 64, eyes: 'happy' }], props: [{ e: 'kolam-dots', x: 52, y: 2, size: 64 }, { e: 'bowl', x: 44, y: 2, size: 12 }] },
+      { text: 'Oh no. A cow walks on the kolam.', scene: 'homefront', cast: [{ c: 'cow', x: 58, y: 3, size: 46 }, { c: 'nila', x: 18, y: 4, size: 53, mouth: 'o', mood: 'surprised', arms: 'up' }], props: [{ e: 'kolam-smudged', x: 56, y: 1, size: 70 }] },
+      { text: 'Nila is sad. Paati laughs and laughs.', scene: 'homefront', cast: [{ c: 'nila', x: 24, y: 4, size: 53, mouth: 'sad', mood: 'sad' }, { c: 'paati', x: 58, y: 6, size: 64, mouth: 'laugh', eyes: 'happy' }, { c: 'cow', x: 88, y: 3, size: 38 }], props: [{ e: 'kolam-smudged', x: 50, y: 1, size: 70 }] },
+      { text: 'Paati says we can make it again.', scene: 'homefront', cast: [{ c: 'nila', x: 28, y: 4, size: 53 }, { c: 'paati', x: 64, y: 6, size: 64, arms: 'hug' }], props: [{ e: 'bowl', x: 46, y: 3, size: 14 }] },
+      { text: 'Paati and Nila make the kolam again.', scene: 'homefront', cast: [{ c: 'nila', x: 28, y: 4, size: 53, arms: 'hold', eyes: 'happy' }, { c: 'paati', x: 72, y: 6, size: 64, eyes: 'happy' }], props: [{ e: 'kolam-full', x: 50, y: 2, size: 70 }, { e: 'bowl', x: 40, y: 2, size: 12 }] },
+      { text: 'Now it has a big flower. The cow says moo.', scene: 'homefront', cast: [{ c: 'nila', x: 24, y: 4, size: 53, arms: 'up', mouth: 'laugh', eyes: 'happy', hop: 'loop' }, { c: 'cow', x: 84, y: 3, size: 40, mouth: 'o', mood: 'surprised' }], props: [{ e: 'kolam-flower', x: 52, y: 2, size: 70 }] },
+      { text: 'Paati says thank you. She gives Nila jasmine.', scene: 'homefront', cast: [{ c: 'nila', x: 32, y: 4, size: 53, mouth: 'laugh', eyes: 'happy' }, { c: 'paati', x: 60, y: 6, size: 64, arms: 'hug', mouth: 'laugh' }, { c: 'thatha', x: 88, y: 12, size: 58, arms: 'wave' }], props: [{ e: 'kolam-flower', x: 50, y: 1, size: 66 }, { e: 'jasmine', x: 34, y: 52, size: 9 }, { e: 'tumbler', x: 78, y: 12, size: 12 }] },
+    ],
+  },
+  {
+    id: 'crow',
+    title: 'Rice for the Crow',
+    cover: '🍚',
+    color: '#3f8f6f',
+    scene: 'terrace',
+    moral: 'When we share everyone gets a turn to be happy.',
+    talk: 'Why did Nila give her appalam to the little crow?',
+    whole: ['time', 'makes', 'rice', 'gives', 'little', 'for', 'the', 'crow', 'crows', 'goes', 'to', 'terrace', 'caw', 'one', 'comes', 'two', 'three', 'eat', 'no', 'looks', 'some', 'have', 'nila', 'amma', 'paati', 'sambar', 'appalam'],
+    pages: [
+      { text: 'It is lunch time. Amma makes rice and sambar.', scene: 'ckitchen', cast: [{ c: 'amma', x: 38, y: 4, size: 66 }, { c: 'nila', x: 80, y: 4, size: 53, mouth: 'o' }], props: [{ e: 'sambar', x: 58, y: 4, size: 16 }, { e: '🍚', x: 20, y: 4, size: 15 }] },
+      { text: 'Paati gives Nila a little rice for the crow.', scene: 'ckitchen', cast: [{ c: 'paati', x: 32, y: 4, size: 66, arms: 'give' }, { c: 'nila', x: 74, y: 4, size: 53, arms: 'hold' }], props: [{ e: 'plate', x: 52, y: 34, size: 14 }] },
+      { text: 'Nila goes up to the terrace. Caw caw.', scene: 'terrace', cast: [{ c: 'nila', x: 38, y: 4, size: 55, arms: 'hold' }, { c: 'crow', x: 80, y: 28, size: 18, flip: true }], props: [{ e: 'plate', x: 38, y: 22, size: 12 }] },
+      { text: 'One crow comes. Two crows. Three crows.', scene: 'terrace', cast: [{ c: 'nila', x: 26, y: 4, size: 55, mouth: 'o', mood: 'surprised' }, { c: 'crow', x: 58, y: 28, size: 16, flip: true }, { c: 'crow', x: 73, y: 28, size: 16, flip: true }, { c: 'crow', x: 88, y: 28, size: 16, flip: true }], props: [{ e: 'plate', x: 26, y: 2, size: 12 }] },
+      { text: 'The big crows eat the rice.', scene: 'terrace', cast: [{ c: 'crow', x: 46, y: 4, size: 22, mouth: 'laugh' }, { c: 'crow', x: 66, y: 4, size: 22, mouth: 'laugh', flip: true }, { c: 'nila', x: 18, y: 4, size: 53, mouth: 'laugh', eyes: 'happy' }], props: [{ e: 'plate', x: 56, y: 2, size: 14 }] },
+      { text: 'A little crow gets no rice. It looks sad.', scene: 'terrace', cast: [{ c: 'crow', x: 80, y: 28, size: 13, mouth: 'sad', mood: 'sad', flip: true }, { c: 'nila', x: 34, y: 4, size: 55, mouth: 'o' }], props: [{ e: 'plate-empty', x: 56, y: 2, size: 14 }] },
+      { text: 'Nila gives some appalam to the little crow.', scene: 'terrace', cast: [{ c: 'nila', x: 36, y: 4, size: 55, arms: 'hold' }, { c: 'crow', x: 70, y: 4, size: 15, mouth: 'o', mood: 'surprised', hop: 'loop', flip: true }], props: [{ e: 'appalam', x: 50, y: 22, size: 14 }] },
+      { text: 'Nila and the crows have lunch. Caw caw!', scene: 'terrace', cast: [{ c: 'nila', x: 44, y: 4, size: 53, mouth: 'laugh', eyes: 'happy' }, { c: 'crow', x: 16, y: 4, size: 15 }, { c: 'crow', x: 72, y: 4, size: 15, flip: true }, { c: 'crow', x: 86, y: 4, size: 12, flip: true, mouth: 'laugh' }], props: [{ e: 'leaf', x: 44, y: 1, size: 12 }] },
+    ],
+  },
+  {
+    id: 'beach',
+    title: 'A Clean Beach',
+    cover: '🌊',
+    color: '#2f8fc8',
+    scene: 'beach',
+    moral: 'We keep the beach clean so people and animals can play safely.',
+    talk: 'What can we do with our rubbish when we go to the beach?',
+    whole: ['go', 'to', 'the', 'beach', 'look', 'looks', 'waves', 'buys', 'corn', 'comes', 'nose', 'takes', 'there', 'are', 'more', 'all', 'they', 'clean', 'thatha', 'nila', 'splash', 'yum'],
+    pages: [
+      { text: 'Thatha and Nila go to the beach.', scene: 'beach', cast: [{ c: 'thatha', x: 38, y: 4, size: 66 }, { c: 'nila', x: 64, y: 4, size: 53, arms: 'wave' }], props: [{ e: '🪁', x: 82, y: 72, size: 9, anim: 'float' }] },
+      { text: 'Look at the big waves. Splash splash.', scene: 'beach', cast: [{ c: 'nila', x: 40, y: 6, size: 53, arms: 'up', mouth: 'laugh', eyes: 'happy', hop: 'loop' }, { c: 'thatha', x: 76, y: 4, size: 64, mouth: 'laugh', eyes: 'happy' }], props: [{ e: '💦', x: 30, y: 40, size: 9, anim: 'pop' }, { e: '💦', x: 52, y: 44, size: 8, anim: 'pop' }, { e: '🐚', x: 14, y: 4, size: 9 }] },
+      { text: 'Thatha buys hot corn. Yum yum.', scene: 'beach', cast: [{ c: 'thatha', x: 32, y: 4, size: 66, arms: 'give' }, { c: 'nila', x: 70, y: 4, size: 53, mouth: 'laugh', eyes: 'happy', arms: 'hold' }], props: [{ e: '🌽', x: 52, y: 36, size: 14 }] },
+      { text: 'A puppy comes. A cup is on its nose.', scene: 'beach', cast: [{ c: 'puppy', x: 56, y: 4, size: 32, mouth: 'o', mood: 'surprised' }, { c: 'nila', x: 18, y: 4, size: 53, mouth: 'o' }, { c: 'thatha', x: 88, y: 4, size: 64, mouth: 'o' }], props: [{ e: 'cup', x: 56, y: 20, size: 10 }] },
+      { text: 'Nila takes off the cup. The puppy is happy.', scene: 'beach', cast: [{ c: 'nila', x: 34, y: 4, size: 53, arms: 'hold' }, { c: 'puppy', x: 64, y: 4, size: 32, mouth: 'laugh', eyes: 'happy', hop: 'loop' }], props: [{ e: 'cup', x: 34, y: 24, size: 10 }] },
+      { text: 'Nila looks. There are more cups and bags.', scene: 'beach', cast: [{ c: 'nila', x: 26, y: 4, size: 53, mouth: 'o', mood: 'sad' }], props: [{ e: 'cup', x: 52, y: 4, size: 10 }, { e: 'bag', x: 66, y: 3, size: 15 }, { e: 'cup', x: 80, y: 6, size: 9 }, { e: 'bag', x: 90, y: 2, size: 14 }, { e: '🌽', x: 44, y: 3, size: 9 }] },
+      { text: 'Nila and Thatha pick them all up.', scene: 'beach', cast: [{ c: 'nila', x: 28, y: 4, size: 53, arms: 'hold' }, { c: 'thatha', x: 56, y: 4, size: 64, arms: 'give' }, { c: 'puppy', x: 84, y: 4, size: 28, mouth: 'laugh' }], props: [{ e: '🧺', x: 42, y: 3, size: 15 }, { e: 'cup', x: 84, y: 20, size: 9 }, { e: 'bag', x: 70, y: 36, size: 12 }] },
+      { text: 'Into the bin they go. The beach is clean!', scene: 'beach', cast: [{ c: 'nila', x: 44, y: 4, size: 53, arms: 'up', mouth: 'laugh', eyes: 'happy', hop: 'loop' }, { c: 'thatha', x: 18, y: 4, size: 64, arms: 'wave', mouth: 'laugh' }, { c: 'puppy', x: 88, y: 4, size: 28, mouth: 'laugh', hop: 'loop' }], props: [{ e: 'bin', x: 68, y: 3, size: 24 }, { e: '🪁', x: 30, y: 76, size: 9, anim: 'float' }, { e: '🪁', x: 82, y: 82, size: 7, anim: 'float' }] },
     ],
   },
 ]
