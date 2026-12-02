@@ -23,6 +23,8 @@ const SRC = join(ROOT, 'src')
 const OUT = join(ROOT, 'public', 'voice')
 const CONFIG = join(SRC, 'voice', 'voice.config.json')
 const MANIFEST = join(SRC, 'voice', 'manifest.json')
+// Word timings for phrases marked "timed": true (karaoke reading, tap-a-word): clip path -> [[word, start, end], …]
+const TIMINGS = join(SRC, 'voice', 'timings.json')
 const LANGS = ['en', 'ta']
 
 const args = process.argv.slice(2)
@@ -57,6 +59,8 @@ const files = findPhraseFiles(SRC)
 
 /** lang -> Set of texts */
 const wanted = Object.fromEntries(LANGS.map((l) => [l, new Set()]))
+/** "lang|text" of phrases that also need word timings */
+const timed = new Set()
 const problems = []
 for (const f of files) {
   let data
@@ -73,6 +77,7 @@ for (const f of files) {
       continue
     }
     for (const l of LANGS) if (typeof phrase[l] === 'string' && phrase[l].trim()) wanted[l].add(phrase[l].trim())
+    if (phrase.timed) for (const l of LANGS) if (typeof phrase[l] === 'string' && phrase[l].trim()) timed.add(`${l}|${phrase[l].trim()}`)
     // "ta": "" means "English on purpose" (e.g. the English word a game teaches).
     if (phrase.ta === undefined) problems.push(`${relative(ROOT, f)} → "${key}": no Tamil yet (Tamil mode will use English)`)
   }
@@ -133,19 +138,44 @@ if (todo.length && !dry) {
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 
+const timings = existsSync(TIMINGS) ? JSON.parse(readFileSync(TIMINGS, 'utf8')) : {}
+
+/** Groups ElevenLabs' per-character alignment into words: [[word, startSec, endSec], …]. */
+function wordsFrom(al) {
+  const out = []
+  let cur = null
+  al.characters.forEach((ch, i) => {
+    if (/\s/.test(ch)) {
+      if (cur) out.push(cur)
+      cur = null
+      return
+    }
+    if (!cur) cur = ['', al.character_start_times_seconds[i], 0]
+    cur[0] += ch
+    cur[2] = al.character_end_times_seconds[i]
+  })
+  if (cur) out.push(cur)
+  return out.map(([w, a, b]) => [w, Math.round(a * 1000) / 1000, Math.round(b * 1000) / 1000])
+}
+
 async function generate({ l, text, rel }) {
   const c = config[l]
-  const url = `https://api.elevenlabs.io/v1/text-to-speech/${c.voiceId}?output_format=${config.outputFormat}`
+  const withTimes = timed.has(`${l}|${text}`)
+  const url = `https://api.elevenlabs.io/v1/text-to-speech/${c.voiceId}${withTimes ? '/with-timestamps' : ''}?output_format=${config.outputFormat}`
   for (let attempt = 1; ; attempt++) {
     const res = await fetch(url, {
       method: 'POST',
-      headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: 'audio/mpeg' },
+      headers: { 'xi-api-key': key, 'content-type': 'application/json', accept: withTimes ? 'application/json' : 'audio/mpeg' },
       body: JSON.stringify({ text, model_id: c.modelId, voice_settings: c.settings, language_code: c.languageCode }),
     })
     if (res.ok) {
       const out = join(ROOT, 'public', rel)
       mkdirSync(join(OUT, l), { recursive: true })
-      writeFileSync(out, Buffer.from(await res.arrayBuffer()))
+      if (withTimes) {
+        const j = await res.json()
+        writeFileSync(out, Buffer.from(j.audio_base64, 'base64'))
+        timings[rel] = wordsFrom(j.alignment ?? j.normalized_alignment)
+      } else writeFileSync(out, Buffer.from(await res.arrayBuffer()))
       return
     }
     const body = await res.text()
@@ -183,6 +213,12 @@ if (!dry) {
 
 const sorted = Object.fromEntries(Object.entries(manifest).sort(([a], [b]) => a.localeCompare(b)))
 if (!dry) writeFileSync(MANIFEST, JSON.stringify(sorted, null, 2) + '\n')
+if (!dry && timed.size) {
+  const keep = Object.fromEntries(Object.entries(timings).filter(([rel]) => Object.values(sorted).includes(rel)).sort(([a], [b]) => a.localeCompare(b)))
+  writeFileSync(TIMINGS, JSON.stringify(keep) + '\n')
+  const missing = [...timed].filter((k) => sorted[k] && !keep[sorted[k]])
+  if (missing.length) console.log(`  ! ${missing.length} timed line(s) were recorded before timings existed; delete their clips and rerun to get word timings.`)
+}
 
 const used = new Set(Object.values(manifest))
 const orphans = []

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { say, type Phrase } from '../../lib/speech'
 import { sfx } from '../../lib/sound'
-import Ellie, { type Eyes, type Mouth } from './Ellie'
+import Ellie, { type Eyes, type Mouth } from '../../components/Ellie'
 import { burst, centerOf, floatUp, local, throwTo, wiggle } from './fx'
 import { ListenBadge, useFlow, useIdle, useListen, useWait } from './hooks'
 import { BedBack, BedFront, Blanket, Cup, Lamp, Moon, Star, Toothbrush } from './props'

@@ -11,6 +11,7 @@
  * one-offs, but only gets a clip if that exact text is in some phrases file.
  */
 import manifest from '../voice/manifest.json'
+import timingsJson from '../voice/timings.json'
 import common from '../voice/common.phrases.json'
 import { getLang, type Lang } from './settings'
 
@@ -20,6 +21,8 @@ export type Phrase = { en: string; ta?: string }
 export type Sayable = Phrase | string | Sayable[]
 
 const clips = manifest as Record<string, string>
+/** Per-clip word timings ([word, startSec, endSec]) for phrases recorded with "timed": true. */
+const timings = timingsJson as Record<string, [string, number, number][]>
 
 /** Shared lines every game can use: praise, numbers 0–20, colours. */
 export const phrases = common satisfies Record<string, Phrase>
@@ -153,3 +156,114 @@ export function stopSpeaking() {
 
 /** True once at least one narrator clip has been generated (for the credit line). */
 export const hasRecordedVoices = Object.keys(clips).length > 0
+
+// ---------- reading along (storybooks) ----------
+
+function clipKey(p: Phrase | string, lang: Lang): { text: string; l: Lang; clip?: string } {
+  const text = textOf(p, lang)
+  const l: Lang = typeof p === 'string' ? (isTamil(text) ? 'ta' : 'en') : lang === 'ta' && p.ta ? 'ta' : 'en'
+  return { text, l, clip: clips[`${l}|${text}`] }
+}
+
+/** Word timings for a phrase's recorded clip, if it was recorded with "timed": true. */
+export function wordTimesOf(p: Phrase | string, lang: Lang = getLang()): [string, number, number][] | undefined {
+  const { clip } = clipKey(p, lang)
+  return clip ? timings[clip] : undefined
+}
+
+/**
+ * Says a sentence and calls `onWord(i)` as each word starts (karaoke), then
+ * `onWord(-1)` at the end. Uses the recorded clip's word timings, or the
+ * device voice's word-boundary events.
+ */
+export async function sayAlong(p: Phrase | string, onWord: (i: number) => void, lang: Lang = getLang()): Promise<void> {
+  stopSpeaking()
+  const gen = generation
+  const { text, l, clip } = clipKey(p, lang)
+  const times = clip ? timings[clip] : undefined
+  if (clip && times) {
+    await new Promise<void>((resolve) => {
+      const a = new Audio(`${import.meta.env.BASE_URL}${clip}`)
+      audio = a
+      let raf = 0
+      let last = -1
+      const tick = () => {
+        let i = -1
+        for (let k = 0; k < times.length; k++) if (a.currentTime >= times[k][1] - 0.05) i = k
+        if (i !== last) onWord((last = i))
+        raf = requestAnimationFrame(tick)
+      }
+      const done = () => {
+        cancelAnimationFrame(raf)
+        if (audio === a) audio = null
+        resolve()
+      }
+      a.onended = done
+      a.onerror = done
+      a.onpause = done
+      a.play().then(() => (raf = requestAnimationFrame(tick)), done)
+    })
+    if (gen === generation) onWord(-1)
+    return
+  }
+  // Device voice: follow its word boundaries where the browser reports them.
+  if (!('speechSynthesis' in window)) return
+  const starts: number[] = []
+  text.replace(/\S+/g, (m, at: number) => (starts.push(at), m))
+  await new Promise<void>((resolve) => {
+    const u = new SpeechSynthesisUtterance(text)
+    const v = deviceVoice[l]
+    if (v) u.voice = v
+    u.lang = v?.lang ?? (l === 'ta' ? 'ta-IN' : 'en-US')
+    u.rate = 0.85
+    u.pitch = 1.1
+    u.onboundary = (e) => {
+      if (gen !== generation) return
+      let i = 0
+      for (let k = 0; k < starts.length; k++) if (e.charIndex >= starts[k]) i = k
+      onWord(i)
+    }
+    const fallback = window.setTimeout(resolve, 2000 + text.length * 110)
+    u.onend = u.onerror = () => {
+      window.clearTimeout(fallback)
+      resolve()
+    }
+    speechSynthesis.speak(u)
+  })
+  if (gen === generation) onWord(-1)
+}
+
+/**
+ * Says word number `index` of a recorded sentence by playing just its slice of
+ * the clip. Without timings it speaks `fallbackWord` with the device voice.
+ */
+export async function sayWordOf(p: Phrase | string, index: number, fallbackWord: string, lang: Lang = getLang()): Promise<void> {
+  stopSpeaking()
+  const gen = generation
+  const { clip } = clipKey(p, lang)
+  const w = clip ? timings[clip]?.[index] : undefined
+  if (!clip || !w) return void (await say(fallbackWord, { lang: 'en' }))
+  await new Promise<void>((resolve) => {
+    const a = new Audio(`${import.meta.env.BASE_URL}${clip}`)
+    audio = a
+    let raf = 0
+    const end = w[2] + 0.08
+    const done = () => {
+      cancelAnimationFrame(raf)
+      a.pause()
+      if (audio === a) audio = null
+      resolve()
+    }
+    const tick = () => {
+      if (gen !== generation || a.currentTime >= end) return done()
+      raf = requestAnimationFrame(tick)
+    }
+    a.onerror = done
+    a.onended = done
+    a.onloadedmetadata = () => {
+      a.currentTime = Math.max(0, w[1] - 0.04)
+      a.play().then(() => (raf = requestAnimationFrame(tick)), done)
+    }
+    a.load()
+  })
+}
