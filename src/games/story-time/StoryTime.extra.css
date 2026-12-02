@@ -343,3 +343,30 @@
 .st-tok:last-child {
   margin-right: 0;
 }
+
+/* more books than fit: the shelf scrolls sideways */
+.bk-shelf-screen .bk-shelf {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding-top: calc(var(--cover-h) * 0.1);
+}
+.bk-shelf-screen .bk-shelf::-webkit-scrollbar {
+  display: none;
+}
+.bk-shelf-screen .bk-shelf__books,
+.bk-shelf-screen .bk-shelf__plank {
+  width: max-content;
+  min-width: 100%;
+}
+.bk-shelf-screen .bk-shelf__books {
+  gap: calc(var(--cover-w) * 0.22);
+  padding: 0 calc(var(--cover-w) * 0.3);
+  justify-content: center;
+}
+.bk-shelf-screen .bk-cover-card {
+  flex: none;
+  scroll-snap-align: center;
+}

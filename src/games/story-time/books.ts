@@ -11,7 +11,18 @@ export type Prop = { e: string; x: number; y: number; size: number; anim?: 'bob'
 
 export type Page = { text: string; scene: Scene; cast: Actor[]; props?: Prop[] }
 export type Scene = 'meadow' | 'pond' | 'home' | 'forest'
-export type Book = { id: string; title: string; cover: string; color: string; scene: Scene; moral: string; talk: string; pages: Page[] }
+export type Book = {
+  id: string
+  title: string
+  cover: string
+  color: string
+  scene: Scene
+  moral: string
+  talk: string
+  pages: Page[]
+  /** Everyday words in this book that don't sound out simply: read whole (with a heart). */
+  whole?: string[]
+}
 
 const pit = (x = 55, size = 40): Prop => ({ e: 'pit', x, y: 4, size })
 

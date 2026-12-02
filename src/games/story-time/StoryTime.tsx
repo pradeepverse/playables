@@ -112,6 +112,7 @@ function Shelf({ stars, onOpen }: { stars: Record<string, number>; onOpen: (b: B
 function Reader({ book, onShelf, onFinish, firstTime, onSeen }: { book: Book; onShelf: () => void; onFinish: () => void; firstTime: boolean; onSeen: () => void }) {
   const later = useLater()
   const n = book.pages.length // spreads 0..n-1 are story pages, n is "The end"
+  const wholeWords = new Set((book.whole ?? []).map((w) => w.toLowerCase()))
   const [page, setPage] = useState(0)
   const [turn, setTurn] = useState<Turn | null>(null)
   const [readIdx, setReadIdx] = useState<number | null>(null)
@@ -165,7 +166,7 @@ function Reader({ book, onShelf, onFinish, firstTime, onSeen }: { book: Book; on
     const t = flow.current
     const w = bare(token)
     const whole = P[`w_${w.toLowerCase()}`] ?? w
-    if (isTricky(w) || w.length < 2) {
+    if (isTricky(w) || wholeWords.has(w.toLowerCase()) || w.length < 2) {
       setSounding({ k, sounds: null, now: 99 })
       await say(whole)
     } else {
@@ -280,6 +281,7 @@ function Reader({ book, onShelf, onFinish, firstTime, onSeen }: { book: Book; on
       <div className="bk-sheet bk-sheet--right">
         <TextPage
           text={book.pages[i].text}
+          whole={wholeWords}
           readIdx={live ? readIdx : null}
           sounding={live ? sounding : null}
           onWord={live ? soundOut : undefined}
@@ -402,7 +404,19 @@ function lines(text: string): string[][] {
   return out.filter((l) => l.length)
 }
 
-function TextPage({ text, readIdx, sounding, onWord }: { text: string; readIdx: number | null; sounding: Sounding | null; onWord?: (k: number, token: string) => void }) {
+function TextPage({
+  text,
+  whole,
+  readIdx,
+  sounding,
+  onWord,
+}: {
+  text: string
+  whole: Set<string>
+  readIdx: number | null
+  sounding: Sounding | null
+  onWord?: (k: number, token: string) => void
+}) {
   let k = 0
   return (
     <div className="bk-text">
@@ -418,7 +432,7 @@ function TextPage({ text, readIdx, sounding, onWord }: { text: string; readIdx: 
               s ? 'bk-word--sounding' : '',
               readIdx !== null && readIdx >= 0 && idx < readIdx ? 'bk-word--read' : '',
               readIdx === idx ? 'bk-word--now' : '',
-              s && isTricky(core) ? 'st-word--tricky' : '',
+              s && (isTricky(core) || whole.has(core.toLowerCase())) ? 'st-word--tricky' : '',
             ].join(' ')
             return (
               <span key={idx} className="st-tok">
