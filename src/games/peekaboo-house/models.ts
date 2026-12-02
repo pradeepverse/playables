@@ -245,11 +245,11 @@ export function makeBed() {
   })
 }
 
-export type RoomDef = { name: Phrase; wall: string; rug: string; floor: string; make: (() => Furniture)[] }
+export type RoomDef = { name: Phrase; icon: string; wall: string; rug: string; floor: string; make: (() => Furniture)[] }
 
 export const ROOMS: RoomDef[] = [
-  { name: p.kitchenRoom, wall: '#fff1dc', rug: '#ffb3c6', floor: '#f5c98f', make: [makeFridge, makeCupboard, makeToybox, makeWardrobe] },
-  { name: p.bedRoom, wall: '#e2f1ff', rug: '#bdeccf', floor: '#ecc9a2', make: [makeCabinet, makeWasher, makeNightstand, makeBed] },
+  { name: p.kitchenRoom, icon: '🍳', wall: '#fff1dc', rug: '#ffb3c6', floor: '#f5c98f', make: [makeFridge, makeCupboard, makeToybox, makeWardrobe] },
+  { name: p.bedRoom, icon: '🛏️', wall: '#e2f1ff', rug: '#bdeccf', floor: '#ecc9a2', make: [makeCabinet, makeWasher, makeNightstand, makeBed] },
 ]
 
 // ====================================================================
