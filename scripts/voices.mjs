@@ -117,23 +117,33 @@ for (const p of problems) console.log(`  ! ${p}`)
 
 // ---------- generate ----------
 
-const key = readEnvKey()
+// Several keys may be given, comma-separated: when one runs out of credits we move to the next.
+const keys = readEnvKey()
+  .split(',')
+  .map((k) => k.trim())
+  .filter(Boolean)
+let keyIdx = 0
+let key = keys[0] ?? ''
 if (todo.length && !dry) {
   if (!key) {
-    console.error('\nMissing ELEVENLABS_API_KEY. Add a line like this to .env.local (it is git-ignored):\n  ELEVENLABS_API_KEY=sk_...')
+    console.error('\nMissing ELEVENLABS_API_KEY. Add a line like this to .env.local (it is git-ignored):\n  ELEVENLABS_API_KEY=sk_...   (or several, comma-separated)')
     process.exit(1)
   }
-  try {
-    const res = await fetch('https://api.elevenlabs.io/v1/user/subscription', { headers: { 'xi-api-key': key } })
-    if (res.ok) {
-      const s = await res.json()
-      const left = s.character_limit - s.character_count
-      console.log(`ElevenLabs credits left this month: ${left} of ${s.character_limit}`)
-      if (left < chars) console.log('  ! Not enough credits for everything. Generating until they run out; rerun next month for the rest.')
+  let total = 0
+  for (const [i, k] of keys.entries()) {
+    try {
+      const res = await fetch('https://api.elevenlabs.io/v1/user/subscription', { headers: { 'xi-api-key': k } })
+      if (res.ok) {
+        const s = await res.json()
+        const left = s.character_limit - s.character_count
+        total += left
+        console.log(`ElevenLabs key ${i + 1}: ${left} of ${s.character_limit} credits left this month`)
+      }
+    } catch {
+      /* only informational */
     }
-  } catch {
-    /* only informational */
   }
+  if (total && total < chars) console.log('  ! Not enough credits for everything. Generating until they run out; rerun next month for the rest.')
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
@@ -202,6 +212,18 @@ if (!dry) {
     } catch (e) {
       console.error(`    ✗ ${e.message}`)
       if (e.status === 401 || /quota|credit/i.test(e.body ?? '')) {
+        if (keyIdx + 1 < keys.length) {
+          key = keys[++keyIdx]
+          console.log(`    → switching to key ${keyIdx + 1} and retrying`)
+          try {
+            await generate(t)
+            manifest[`${t.l}|${t.text}`] = t.rel
+            made++
+            continue
+          } catch (e2) {
+            console.error(`    ✗ ${e2.message}`)
+          }
+        }
         console.error('Stopping: key rejected or out of credits. Clips made so far are kept.')
         break
       }
