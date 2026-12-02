@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+<!-- kitchen | floor line y≈292 (wall meets floor) | light: daylight from the window upper-left + warm pendant lamp top-centre; window light falls down-right across the rug
+ ground spots (feet x,y): A 300,354 (rug centre) · B 200,348 · C 405,352 -->
+<defs>
+<linearGradient id="kitchen-wall" x2="0" y2="1"><stop offset="0" stop-color="#f3d9b0"/><stop offset="1" stop-color="#fbebcf"/></linearGradient>
+<pattern id="kitchen-wp" width="36" height="36" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="2.4" fill="#e3a978"/><path d="M27 23l2.5 4-2.5 4-2.5-4z" fill="#9fc2a4"/></pattern>
+<linearGradient id="kitchen-wain" x2="0" y2="1"><stop offset="0" stop-color="#a5c8bb"/><stop offset="1" stop-color="#86ad9f"/></linearGradient>
+<linearGradient id="kitchen-floor" x2="0" y2="1"><stop offset="0" stop-color="#b17244"/><stop offset="1" stop-color="#d49a62"/></linearGradient>
+<linearGradient id="kitchen-out" x2="0" y2="1"><stop offset="0" stop-color="#9fd3ee"/><stop offset="1" stop-color="#eef6e6"/></linearGradient>
+<linearGradient id="kitchen-cur" x2="1"><stop offset="0" stop-color="#f4a588"/><stop offset=".5" stop-color="#e8826a"/><stop offset="1" stop-color="#cf6450"/></linearGradient>
+<pattern id="kitchen-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.5" fill="#fff3e6"/><circle cx="9" cy="9" r="1.5" fill="#fff3e6"/></pattern>
+<radialGradient id="kitchen-lamp" cx="300" cy="66" r="240" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffe6a0" stop-opacity=".75"/><stop offset=".4" stop-color="#ffe6a0" stop-opacity=".25"/><stop offset="1" stop-color="#ffe6a0" stop-opacity="0"/></radialGradient>
+<linearGradient id="kitchen-beam" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".3"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
+<linearGradient id="kitchen-cab" x2="1"><stop offset="0" stop-color="#accdc1"/><stop offset="1" stop-color="#8bb3a6"/></linearGradient>
+<linearGradient id="kitchen-base" x2="0" y2="1"><stop offset="0" stop-color="#5a3520" stop-opacity=".35"/><stop offset="1" stop-color="#5a3520" stop-opacity="0"/></linearGradient>
+<radialGradient id="kitchen-pot" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f0956a"/><stop offset="1" stop-color="#c4643f"/></radialGradient>
+<radialGradient id="kitchen-vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#5a3216" stop-opacity="0"/><stop offset="1" stop-color="#5a3216" stop-opacity=".32"/></radialGradient>
+<filter id="kitchen-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="2"/><feColorMatrix type="saturate" values="0"/></filter>
+<path id="kitchen-curL" d="M42 50H96C90 100 98 150 84 214C72 222 54 222 44 214C50 160 38 100 42 50Z"/>
+<path id="kitchen-curR" d="M194 50H248C252 100 240 160 246 214C236 222 218 222 206 214C192 150 200 100 194 50Z"/>
+<clipPath id="kitchen-win"><rect x="72" y="66" width="146" height="128"/></clipPath>
+</defs>
+<rect width="600" height="300" fill="url(#kitchen-wall)"/>
+<rect width="600" height="224" fill="url(#kitchen-wp)" opacity=".5"/>
+<rect width="600" height="300" fill="url(#kitchen-lamp)"/>
+<rect y="226" width="600" height="66" fill="url(#kitchen-wain)"/>
+<g fill="none" stroke="#7fa699" stroke-width="2"><rect x="14" y="240" width="72" height="40" rx="3"/><rect x="100" y="240" width="72" height="40" rx="3"/><rect x="186" y="240" width="72" height="40" rx="3"/><rect x="272" y="240" width="72" height="40" rx="3"/><rect x="358" y="240" width="34" height="40" rx="3"/></g>
+<rect y="220" width="600" height="8" fill="#fcefd8"/><rect y="228" width="600" height="3" fill="#6f978a" opacity=".5"/>
+<rect y="284" width="600" height="9" fill="#b07448"/>
+<rect y="292" width="600" height="108" fill="url(#kitchen-floor)"/>
+<path d="M30 292L-150 400M84 292L-60 400M138 292L30 400M192 292L120 400M246 292L210 400M300 292L300 400M354 292L390 400M408 292L480 400M462 292L570 400M516 292L660 400M570 292L750 400M100 318H160M260 330H330M420 312H470M60 360H130M380 372H470M520 340H580M190 388H260" stroke="#93582f" stroke-width="1.5" opacity=".45"/>
+<rect y="292" width="600" height="22" fill="url(#kitchen-base)"/>
+<rect x="66" y="62" width="170" height="150" rx="6" fill="#d4a674" opacity=".6"/>
+<rect x="60" y="56" width="170" height="150" rx="6" fill="#fff4e2"/>
+<rect x="72" y="66" width="146" height="128" fill="url(#kitchen-out)"/>
+<g clip-path="url(#kitchen-win)"><circle cx="100" cy="92" r="11" fill="#fff6cc"/><ellipse cx="180" cy="96" rx="22" ry="7" fill="#fff"/><path d="M72 158C110 138 150 144 218 154V194H72Z" fill="#b2da94"/><path d="M72 176C120 164 170 168 218 172V194H72Z" fill="#8cc272"/><rect x="190" y="138" width="3" height="16" fill="#8a6446"/><circle cx="191" cy="134" r="11" fill="#6ea458"/></g>
+<g fill="#fff4e2"><rect x="142" y="66" width="6" height="128"/><rect x="72" y="127" width="146" height="6"/></g>
+<path d="M84 120L120 72M98 126L132 82M160 186L200 136" stroke="#fff" stroke-width="4" opacity=".35" stroke-linecap="round"/>
+<rect x="48" y="201" width="194" height="11" rx="3" fill="#fdf0da"/><rect x="54" y="212" width="182" height="4" fill="#c9995f" opacity=".5"/>
+<g><ellipse cx="98" cy="178" rx="6" ry="14" fill="#6aa65a" transform="rotate(-30 98 178)"/><ellipse cx="108" cy="172" rx="6" ry="16" fill="#86c26a"/><ellipse cx="119" cy="179" rx="6" ry="13" fill="#5e9c50" transform="rotate(32 119 179)"/><path d="M94 201L97 184H119L122 201Z" fill="url(#kitchen-pot)"/><rect x="93" y="182" width="30" height="5" rx="2" fill="#e88c5f"/></g>
+<g><path d="M188 186L186 176M194 186L196 172M200 186L204 178" stroke="#5e9c50" stroke-width="2"/><circle cx="186" cy="175" r="4" fill="#f6c94e"/><circle cx="196" cy="171" r="4" fill="#fff8ec"/><circle cx="205" cy="177" r="4" fill="#f39ab8"/><path d="M184 201C180 193 182 186 188 184H202C208 186 210 193 206 201Z" fill="#8fbcd8"/><path d="M188 190C187 194 188 197 190 199" stroke="#d6ebf5" stroke-width="2" fill="none" stroke-linecap="round"/></g>
+<path d="M34 46H256" stroke="#b9774a" stroke-width="4" stroke-linecap="round"/><circle cx="34" cy="46" r="5" fill="#c98a58"/><circle cx="256" cy="46" r="5" fill="#c98a58"/>
+<use href="#kitchen-curL" fill="url(#kitchen-cur)"/><use href="#kitchen-curL" fill="url(#kitchen-dots)" opacity=".6"/>
+<use href="#kitchen-curR" fill="url(#kitchen-cur)"/><use href="#kitchen-curR" fill="url(#kitchen-dots)" opacity=".6"/>
+<path d="M62 64C60 110 66 160 60 210M78 64C76 120 80 160 72 214M222 64C226 110 218 160 226 210M212 64C214 120 210 170 216 214" stroke="#c15e49" stroke-width="2" fill="none" opacity=".55"/>
+<path d="M38 46H252V60Q241 71 230 60Q219 71 208 60Q197 71 186 60Q175 71 164 60Q153 71 142 60Q131 71 120 60Q109 71 98 60Q87 71 76 60Q65 71 54 60Q46 68 38 60Z" fill="#f29a80"/>
+<rect x="273" y="116" width="62" height="48" rx="3" fill="#b98a5c" opacity=".4"/>
+<rect x="270" y="112" width="62" height="48" rx="3" fill="#c98f5e"/><rect x="276" y="118" width="50" height="36" fill="#fdf3dc"/><path d="M276 154V142C290 132 300 138 310 134C318 130 322 134 326 136V154Z" fill="#a6d47f"/><circle cx="292" cy="128" r="5" fill="#f8c95a"/>
+<path d="M300 0V36" stroke="#8a6446" stroke-width="2"/>
+<path d="M276 58C276 44 287 36 300 36C313 36 324 44 324 58Z" fill="#f2b45c"/><path d="M282 52C283 45 289 40 296 39" stroke="#fbd590" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+<ellipse cx="300" cy="58" rx="24" ry="4" fill="#ffe9a8"/><ellipse cx="300" cy="61" rx="6" ry="4" fill="#fff7d6"/>
+<rect x="412" y="112" width="170" height="7" rx="2" fill="#c98f5e"/><path d="M424 119H436L424 131ZM570 119H558L570 131Z" fill="#a8744a"/>
+<g><rect x="424" y="84" width="24" height="28" rx="5" fill="#fdf0d8"/><rect x="427" y="96" width="18" height="14" rx="3" fill="#f2c14e"/><rect x="422" y="79" width="28" height="7" rx="3" fill="#e07a5f"/><rect x="458" y="90" width="22" height="22" rx="5" fill="#fdf0d8"/><rect x="461" y="98" width="16" height="12" rx="3" fill="#d9775c"/><rect x="456" y="85" width="26" height="7" rx="3" fill="#7fb4c9"/><rect x="490" y="80" width="20" height="32" rx="5" fill="#fdf0d8"/><rect x="493" y="94" width="14" height="16" rx="3" fill="#9ccc6a"/><rect x="488" y="75" width="24" height="7" rx="3" fill="#f2c14e"/></g>
+<path d="M429 90V104M462 95V106M494 86V104" stroke="#fff" stroke-width="2" opacity=".7" stroke-linecap="round"/>
+<circle cx="544" cy="92" r="20" fill="#fffaf0"/><circle cx="544" cy="92" r="14" fill="none" stroke="#8fb6d6" stroke-width="2.5"/>
+<rect x="566" y="94" width="15" height="18" rx="3" fill="#f2c14e"/><path d="M581 98C588 98 588 108 581 108" stroke="#f2c14e" stroke-width="3" fill="none"/>
+<rect x="400" y="206" width="200" height="86" fill="url(#kitchen-cab)"/>
+<g fill="none" stroke="#76a093" stroke-width="2"><rect x="412" y="218" width="54" height="58" rx="4"/><rect x="474" y="218" width="54" height="58" rx="4"/><rect x="536" y="218" width="54" height="58" rx="4"/></g>
+<g fill="#e9c27a"><circle cx="458" cy="248" r="3"/><circle cx="482" cy="248" r="3"/><circle cx="544" cy="248" r="3"/></g>
+<rect x="400" y="284" width="200" height="8" fill="#6f9488"/>
+<rect x="392" y="196" width="208" height="12" rx="3" fill="#f7e9d0"/><rect x="396" y="208" width="204" height="3" fill="#6f978a" opacity=".5"/>
+<path d="M476 180L494 168L492 175L480 188Z" fill="#cf6450"/><path d="M434 196C430 178 440 166 456 166C472 166 482 178 478 196Z" fill="#e8826a"/><path d="M442 170C442 152 470 152 470 170" stroke="#7d5a40" stroke-width="3" fill="none"/><ellipse cx="456" cy="167" rx="9" ry="3" fill="#cf6450"/><circle cx="456" cy="163" r="3" fill="#7d5a40"/><path d="M442 188C440 180 443 174 449 171" stroke="#fbc3b0" stroke-width="3" fill="none" stroke-linecap="round"/>
+<circle cx="532" cy="178" r="8" fill="#e5604e"/><circle cx="548" cy="174" r="9" fill="#9ccc5a"/><circle cx="562" cy="179" r="8" fill="#f2b84b"/><path d="M518 182H574C572 194 562 198 546 198C530 198 520 194 518 182Z" fill="#8fbcd8"/><path d="M524 186C528 192 536 194 544 194" stroke="#cfe5f1" stroke-width="2" fill="none" stroke-linecap="round"/>
+<ellipse cx="304" cy="358" rx="180" ry="38" fill="#6b3a20" opacity=".22"/>
+<ellipse cx="300" cy="354" rx="176" ry="37" fill="#c45f49"/><ellipse cx="300" cy="354" rx="166" ry="32" fill="#e8876a"/><ellipse cx="300" cy="354" rx="152" ry="28" fill="none" stroke="#fff0d4" stroke-width="2" stroke-dasharray="4 6" opacity=".8"/><ellipse cx="300" cy="354" rx="138" ry="25" fill="#f4c574"/><ellipse cx="300" cy="354" rx="110" ry="19" fill="#e8876a"/><ellipse cx="300" cy="354" rx="78" ry="13" fill="#fadfa6"/><ellipse cx="300" cy="354" rx="94" ry="16" fill="none" stroke="#fff0d4" stroke-width="1.6" stroke-dasharray="3 5" opacity=".8"/>
+<path d="M72 292H232L360 400H110Z" fill="url(#kitchen-beam)"/>
+<path d="M10 340C0 304 8 270 30 248C28 280 26 312 28 340ZM30 340C40 310 54 290 76 280C64 300 54 320 46 340ZM20 340C12 316 -4 300 -14 296" fill="#5f9c55"/><path d="M26 340C24 306 30 282 46 262C40 290 36 316 36 340Z" fill="#7fbb66"/>
+<path d="M2 382L8 336H52L58 382Z" fill="url(#kitchen-pot)"/><rect x="2" y="332" width="56" height="8" rx="3" fill="#e88c5f"/>
+<rect width="600" height="400" fill="url(#kitchen-vig)"/>
+<rect width="600" height="400" filter="url(#kitchen-grain)" opacity=".22" style="mix-blend-mode:overlay"/>
+</svg>

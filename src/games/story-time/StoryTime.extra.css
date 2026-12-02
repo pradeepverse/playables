@@ -1,0 +1,345 @@
+/* Game pieces on top of the ported book design: pictures, props, end page, extras. */
+
+/* ---------- pictures ---------- */
+.st-art {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+  overflow: hidden;
+}
+.st-art__scene,
+.st-art__scene svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.st-actor {
+  position: absolute;
+  aspect-ratio: 1;
+  transform-origin: 50% 100%;
+  cursor: pointer;
+}
+.st-actor::before {
+  /* soft ground shadow */
+  content: '';
+  position: absolute;
+  left: 18%;
+  right: 12%;
+  bottom: -2%;
+  height: 10%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(40 50 20 / 0.32), transparent);
+}
+.st-actor__body,
+.st-actor__body > * {
+  width: 100%;
+  height: 100%;
+}
+.st-actor .critter {
+  overflow: visible;
+}
+
+.st-prop {
+  position: absolute;
+  line-height: 1;
+  translate: -50% 0;
+  filter: drop-shadow(0 0.6cqh 0 rgb(0 0 0 / 0.12));
+  pointer-events: none;
+}
+.st-anim-bob {
+  animation: st-bob 2.6s ease-in-out infinite;
+}
+.st-anim-float {
+  animation: st-float 5s ease-in-out infinite;
+}
+.st-anim-spin {
+  animation: st-spin 14s linear infinite;
+}
+.st-anim-pop {
+  animation: st-pop 1.6s ease-in-out infinite;
+}
+.st-anim-rise {
+  animation: st-rise 2.4s ease-out infinite;
+}
+@keyframes st-bob {
+  50% {
+    transform: translateY(-6%);
+  }
+}
+@keyframes st-float {
+  25% {
+    transform: translate(12%, -18%) rotate(8deg);
+  }
+  75% {
+    transform: translate(-10%, -6%) rotate(-6deg);
+  }
+}
+@keyframes st-spin {
+  to {
+    rotate: 360deg;
+  }
+}
+@keyframes st-pop {
+  0%,
+  100% {
+    transform: scale(0.8);
+  }
+  50% {
+    transform: scale(1.15) rotate(-8deg);
+  }
+}
+@keyframes st-rise {
+  0% {
+    transform: translateY(20%) scale(0.7);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-60%) scale(1.05);
+    opacity: 0;
+  }
+}
+
+/* mud pit: a squishy brown puddle */
+.st-pit {
+  position: absolute;
+  translate: -50% 30%;
+  aspect-ratio: 4.2;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse 30% 30% at 35% 40%, rgb(255 255 255 / 0.18), transparent),
+    radial-gradient(ellipse at 50% 55%, #7a4a26 0 45%, #8d5a30 60%, #6b3f1e 100%);
+  box-shadow:
+    inset 0 0.8cqh 1.2cqh rgb(40 20 5 / 0.45),
+    0 0 0 0.8cqh #a7744a;
+}
+
+.st-log {
+  position: absolute;
+  translate: -50% 0;
+  overflow: visible;
+}
+
+/* building blocks */
+.st-blocks {
+  position: absolute;
+  translate: -50% 0;
+  aspect-ratio: 0.42;
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+}
+.st-blocks i {
+  display: block;
+  width: 100%;
+  height: calc(100% / 6);
+  border-radius: 12%;
+  box-shadow:
+    inset 0 -0.6cqh 0 rgb(0 0 0 / 0.18),
+    inset 0 0.5cqh 0 rgb(255 255 255 / 0.35);
+  rotate: calc((var(--i) - 2.5) * 2deg);
+}
+.st-blocks--tumble {
+  aspect-ratio: 2.4;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  align-content: flex-end;
+}
+.st-blocks--tumble i {
+  width: 30%;
+  height: 40%;
+  margin: 0 1%;
+  rotate: calc(var(--i) * 37deg - 40deg);
+}
+
+.st-rainbow {
+  position: absolute;
+  translate: -50% 0;
+  aspect-ratio: 2;
+  border-radius: 999px 999px 0 0;
+  background: radial-gradient(circle at 50% 100%, transparent 44%, #b79bff 44% 50%, #7cc8ff 50% 56%, #8fe39a 56% 62%, #fff07a 62% 68%, #ffc46b 68% 74%, #ff8a8a 74% 80%, transparent 80%);
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+.st-art.is-final .st-art__glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 60%, rgb(255 240 180 / 0.45), transparent 60%);
+  pointer-events: none;
+}
+
+/* the turning copies are frozen: no animations inside them */
+.bk-turn *,
+.st-art.is-still * {
+  animation: none !important;
+}
+
+/* Ellie spinning (The Big Bump) */
+.ellie--spin {
+  animation: st-spin-ellie 1.2s ease-in-out infinite;
+}
+@keyframes st-spin-ellie {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg) scaleX(-1);
+  }
+}
+
+/* ---------- words ---------- */
+.bk-word {
+  cursor: pointer;
+}
+.bk-g--blend {
+  transform: translateY(-0.04em);
+}
+.bk-g--blend .bk-g__dot {
+  opacity: 1;
+}
+.st-word--tricky {
+  box-shadow:
+    0 0 0 calc(var(--u) * 0.7) #ff8fb1,
+    0 calc(var(--u) * 1.4) calc(var(--u) * 3) rgb(var(--bk-shadow) / 0.22);
+}
+.st-word--tricky::after {
+  content: '♥';
+  position: absolute;
+  top: -0.55em;
+  right: -0.2em;
+  font-size: 0.45em;
+  color: #ff5c8a;
+}
+
+/* ---------- the end ---------- */
+.st-end {
+  position: absolute;
+  z-index: 2;
+  inset: calc(var(--u) * 6) calc(var(--u) * 7) calc(var(--u) * 10);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: calc(var(--u) * 2);
+}
+.st-end__star {
+  font-size: calc(var(--u) * 16);
+  line-height: 1;
+  animation: st-pop 1.8s ease-in-out infinite;
+}
+.st-end__title {
+  font-size: calc(var(--u) * 11);
+  font-weight: 700;
+  color: var(--bk-board);
+}
+.st-end__moral {
+  margin: 0;
+  font-size: calc(var(--u) * 5.6);
+  font-weight: 500;
+  line-height: 1.25;
+}
+.st-end__talk {
+  margin: 0;
+  font-size: calc(var(--u) * 4);
+  color: var(--bk-ink-soft);
+}
+.st-end__again {
+  width: var(--bk-tap);
+  height: var(--bk-tap);
+  border-radius: 50%;
+  font-size: calc(var(--bk-tap) * 0.5);
+  color: #fff !important;
+  background: radial-gradient(circle at 35% 28%, #ffe27a, var(--bk-sun) 55%, var(--bk-sun-dark));
+  box-shadow: 0 calc(var(--u) * 0.9) 0 #c8890a;
+}
+
+/* ---------- shelf ---------- */
+.st-cover {
+  cursor: pointer;
+}
+.st-cover__art {
+  position: absolute;
+  left: 8%;
+  right: 6%;
+  top: 30%;
+  bottom: 6%;
+  border-radius: 6%;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 3px rgb(255 255 255 / 0.5);
+}
+.st-award__n {
+  font-size: calc(var(--cover-w) * 0.07);
+  color: #b26b00;
+  letter-spacing: -0.05em;
+}
+
+/* back to the bookshelf: under GameShell's home + start-over buttons */
+.st-shelf-btn {
+  position: absolute;
+  z-index: 30;
+  left: max(10px, env(safe-area-inset-left));
+  top: calc(max(10px, env(safe-area-inset-top)) + 132px);
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  background: rgb(255 255 255 / 0.85);
+  box-shadow: 0 3px 0 rgb(0 0 0 / 0.15);
+}
+
+/* ---------- phone held upright: ask to turn it ---------- */
+.st-rotate {
+  display: none;
+}
+@media (orientation: portrait) and (max-width: 640px) {
+  .st-rotate {
+    position: absolute;
+    inset: 0;
+    z-index: 70;
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 12px;
+    background: rgb(22 55 66 / 0.94);
+    color: #fff;
+  }
+  .st-rotate__phone {
+    font-size: 110px;
+    animation: st-turn-phone 2.4s ease-in-out infinite;
+  }
+  .st-rotate__arrow {
+    font-size: 56px;
+    color: var(--bk-sun);
+  }
+}
+@keyframes st-turn-phone {
+  0%,
+  30% {
+    rotate: 0deg;
+  }
+  60%,
+  100% {
+    rotate: -90deg;
+  }
+}
+
+/* one token = optional punctuation + word chip; spacing between tokens */
+.st-tok {
+  display: inline-block;
+  margin-right: 0.28em;
+  white-space: nowrap;
+}
+.st-tok:last-child {
+  margin-right: 0;
+}

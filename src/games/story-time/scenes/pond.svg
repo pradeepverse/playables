@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+<!-- pond | horizon (far shore) y≈232, water y≈235–322, grassy front bank y≥320 | light: sun upper-left (110,60), sparkles on the water's left
+ ground spots (feet x,y): A 300,360 · B 165,354 · C 440,356 (all on the front bank) -->
+<defs>
+<linearGradient id="pond-sky" x2="0" y2="1"><stop offset="0" stop-color="#92cbea"/><stop offset=".6" stop-color="#d9eff2"/><stop offset="1" stop-color="#fff1d2"/></linearGradient>
+<radialGradient id="pond-sun" cx="110" cy="60" r="220" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe6"/><stop offset=".11" stop-color="#fff3b8"/><stop offset=".15" stop-color="#ffefa8" stop-opacity=".6"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="pond-cl" x2="0" y2="1"><stop offset=".35" stop-color="#fffdf6"/><stop offset="1" stop-color="#dfe7f2"/></linearGradient>
+<linearGradient id="pond-haze" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity="0"/><stop offset="1" stop-color="#fff6dc" stop-opacity=".5"/></linearGradient>
+<linearGradient id="pond-water" x2="0" y2="1"><stop offset="0" stop-color="#cdeaf0"/><stop offset=".45" stop-color="#8fcde0"/><stop offset="1" stop-color="#5aa4c0"/></linearGradient>
+<linearGradient id="pond-bank" x2="0" y2="1"><stop offset="0" stop-color="#a6d676"/><stop offset=".5" stop-color="#86c25e"/><stop offset="1" stop-color="#5a9a42"/></linearGradient>
+<radialGradient id="pond-leaf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#b4dc86"/><stop offset=".6" stop-color="#7fb562"/><stop offset="1" stop-color="#5d9552"/></radialGradient>
+<pattern id="pond-grass" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M3 14q1-5 4-8M11 15q0-5 2-8M17 13q1-4 4-6" stroke="#3f7a30" fill="none" stroke-width="1.2" stroke-linecap="round"/></pattern>
+<radialGradient id="pond-vig" cx=".45" cy=".4" r=".78"><stop offset=".55" stop-color="#2f4a5a" stop-opacity="0"/><stop offset="1" stop-color="#2f4a5a" stop-opacity=".28"/></radialGradient>
+<filter id="pond-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="11"/><feColorMatrix type="saturate" values="0"/></filter>
+<g id="pond-cloud"><ellipse rx="52" ry="13"/><circle cx="-24" cy="-7" r="15"/><circle cx="2" cy="-15" r="21"/><circle cx="27" cy="-5" r="14"/></g>
+<g id="pond-pad"><path d="M0 0L16.3-4.8A17 17 0 1 0 16.3 4.8Z" fill="#4f9846"/><path d="M0 0L14.9-4.4A15.5 15.5 0 1 0 14.9 4.4Z" fill="#79c05b"/><path d="M0 0L-11-5M0 0L-12 3M0 0L-3 11M0 0L-2-11" stroke="#62a94c" stroke-width="1.4" fill="none"/></g>
+<g id="pond-lotus"><ellipse rx="3.6" ry="8" cy="-6" fill="#f39ab8" transform="rotate(-38)"/><ellipse rx="3.6" ry="8" cy="-6" fill="#f39ab8" transform="rotate(38)"/><ellipse rx="3.8" ry="9" cy="-7" fill="#fbc8d8" transform="rotate(-14)"/><ellipse rx="3.8" ry="9" cy="-7" fill="#fdd6e2" transform="rotate(14)"/><circle cy="-4" r="2.4" fill="#ffd75e"/></g>
+</defs>
+<rect width="600" height="400" fill="url(#pond-sky)"/>
+<rect width="600" height="400" fill="url(#pond-sun)"/>
+<circle cx="110" cy="60" r="24" fill="#fff8d8"/>
+<g fill="url(#pond-cl)"><use href="#pond-cloud" transform="translate(300 70)"/><use href="#pond-cloud" transform="translate(220 130) scale(.5)"/></g>
+<path d="M0 214C80 196 160 196 240 210C320 190 420 186 500 204C540 198 580 200 600 206V260H0Z" fill="#b4d5b4"/>
+<rect y="160" width="600" height="80" fill="url(#pond-haze)"/>
+<path d="M0 234C120 222 220 226 300 230C400 224 500 222 600 230V290H0Z" fill="#94c477"/>
+<g fill="url(#pond-leaf)"><circle cx="40" cy="228" r="16"/><circle cx="66" cy="224" r="19"/><circle cx="92" cy="229" r="13"/><circle cx="352" cy="226" r="10"/><circle cx="370" cy="222" r="13"/></g>
+<path d="M508 236C512 210 512 180 506 140L520 140C516 180 520 210 528 236Z" fill="#8a5e3e"/>
+<g fill="url(#pond-leaf)"><circle cx="470" cy="160" r="34"/><circle cx="500" cy="126" r="44"/><circle cx="548" cy="138" r="46"/><circle cx="584" cy="172" r="34"/><circle cx="526" cy="170" r="32"/></g>
+<g stroke="#a7d47e" stroke-width="3" stroke-linecap="round" fill="none"><path d="M446 160q-4 36 2 70M462 170q-3 34 1 60M478 176q-2 30 2 52M572 180q4 30 0 52M590 176q3 34-1 58M556 184q3 28 0 44M536 186q2 26-1 40"/></g>
+<g stroke="#6e9f58" stroke-width="2.4" stroke-linecap="round" fill="none"><path d="M454 172q-3 34 1 60M584 186q3 28 0 46M566 190q2 26 0 40"/></g>
+<path d="M24 266C70 238 210 232 320 234C440 236 560 240 588 268C600 300 520 318 400 323C280 328 120 326 60 310C18 300 12 280 24 266Z" fill="url(#pond-water)"/>
+<ellipse cx="515" cy="252" rx="72" ry="10" fill="#6ea58a" opacity=".3"/><ellipse cx="300" cy="258" rx="64" ry="5" fill="#fff" opacity=".35"/>
+<path d="M40 258C120 240 250 238 330 240" stroke="#f4fbfb" stroke-width="3" fill="none" opacity=".6" stroke-linecap="round"/>
+<g fill="#fffbe8"><ellipse cx="132" cy="268" rx="10" ry="1.6"/><ellipse cx="164" cy="275" rx="7" ry="1.3"/><ellipse cx="112" cy="282" rx="12" ry="1.6"/><ellipse cx="150" cy="290" rx="6" ry="1.2" opacity=".7"/></g>
+<g stroke="#e9f7fa" fill="none" stroke-width="1.3" opacity=".75"><ellipse cx="300" cy="292" rx="36" ry="6"/><ellipse cx="300" cy="292" rx="60" ry="10" opacity=".5"/><ellipse cx="420" cy="306" rx="26" ry="4"/></g>
+<use href="#pond-pad" transform="translate(150 290) scale(1.3 0.546) rotate(20)"/><use href="#pond-pad" transform="translate(214 306) scale(1.0 0.42) rotate(160)"/><use href="#pond-pad" transform="translate(430 280) scale(1.0 0.42) rotate(-40)"/><use href="#pond-pad" transform="translate(478 300) scale(1.4 0.588) rotate(200)"/><use href="#pond-pad" transform="translate(352 266) scale(0.7 0.294) rotate(60)"/><use href="#pond-pad" transform="translate(250 260) scale(0.6 0.252) rotate(-150)"/><use href="#pond-pad" transform="translate(100 276) scale(0.9 0.378) rotate(-100)"/><use href="#pond-pad" transform="translate(540 286) scale(0.85 0.357) rotate(100)"/><use href="#pond-pad" transform="translate(384 312) scale(0.8 0.336) rotate(300)"/>
+<use href="#pond-lotus" transform="translate(476 298) scale(1.15)"/><use href="#pond-lotus" transform="translate(150 288) scale(.9)"/><use href="#pond-lotus" transform="translate(352 265) scale(.55)"/>
+<g stroke-linecap="round" fill="none"><g stroke="#6a9e4a" stroke-width="4"><path d="M40 330C38 290 44 262 34 226M58 332C58 296 52 270 60 236M76 330C80 300 86 280 96 256M20 330C16 300 8 286 2 270"/><path d="M552 324C556 290 550 262 560 228M572 322C570 290 578 268 572 238M590 320C592 296 598 280 604 268M534 326C530 300 522 284 512 266"/></g><g stroke="#8cc062" stroke-width="3"><path d="M48 330C50 300 44 280 50 250M66 330C70 304 72 290 78 270M562 322C560 296 566 276 564 250"/></g></g>
+<g fill="#8a5a3a"><rect x="31" y="222" width="8" height="24" rx="4"/><rect x="56" y="232" width="8" height="22" rx="4"/><rect x="557" y="224" width="8" height="24" rx="4"/><rect x="568" y="236" width="7" height="20" rx="3.5"/></g>
+<g fill="#a87250"><rect x="32" y="224" width="3" height="16" rx="1.5"/><rect x="558" y="226" width="3" height="16" rx="1.5"/></g>
+<path d="M0 314C100 326 200 324 300 325C420 327 520 318 600 302V400H0Z" fill="url(#pond-bank)"/>
+<path d="M0 314C100 326 200 324 300 325C420 327 520 318 600 302V400H0Z" fill="url(#pond-grass)" opacity=".2"/>
+<path d="M0 315C100 327 200 325 300 326C420 328 520 319 600 303" stroke="#e2d29e" stroke-width="6" fill="none"/>
+<g fill="#cdbb86"><ellipse cx="120" cy="326" rx="6" ry="2.5"/><ellipse cx="250" cy="328" rx="5" ry="2"/><ellipse cx="380" cy="327" rx="7" ry="2.5"/><ellipse cx="510" cy="320" rx="5" ry="2"/></g>
+<ellipse cx="300" cy="360" rx="190" ry="24" fill="#c3e894" opacity=".22"/>
+<g fill="#5a9a42"><path d="M20 400q-2-14-10-22q9 5 12 14q1-12 6-20q-2 11-1 22q4-9 11-13q-6 7-8 19z"/><path d="M560 400q-2-14-10-22q9 5 12 14q1-12 6-20q-2 11-1 22q4-9 11-13q-6 7-8 19z"/><path d="M110 360q-2-10-8-15q7 4 9 10q1-9 4-14q-1 8-1 15q3-6 8-9q-4 5-6 13z"/><path d="M500 366q-2-10-8-15q7 4 9 10q1-9 4-14q-1 8-1 15q3-6 8-9q-4 5-6 13z"/></g>
+<g><circle cx="60" cy="372" r="3.5" fill="#fff8ec"/><circle cx="60" cy="372" r="1.4" fill="#f3b93a"/><circle cx="84" cy="384" r="3.5" fill="#f7a6c1"/><circle cx="540" cy="378" r="3.5" fill="#fff8ec"/><circle cx="540" cy="378" r="1.4" fill="#f3b93a"/><circle cx="566" cy="360" r="3.2" fill="#a99cf0"/><circle cx="40" cy="350" r="3" fill="#ffd84d"/></g>
+<rect width="600" height="400" fill="url(#pond-vig)"/>
+<rect width="600" height="400" filter="url(#pond-grain)" opacity=".22" style="mix-blend-mode:overlay"/>
+</svg>

@@ -1,0 +1,675 @@
+{
+ "$comment": "Story text, titles, words and phonics sounds are English on purpose (\"ta\": \"\"): this is an English reading book. Page lines are \"timed\" so the app gets word timings (karaoke).",
+ "title": {
+  "en": "Story Time",
+  "ta": "கதை நேரம்"
+ },
+ "pickBook": {
+  "en": "Pick a book!",
+  "ta": "ஒரு புத்தகம் எடு!"
+ },
+ "tapWords": {
+  "en": "Tap a word to sound it out. Tap play to listen!",
+  "ta": "ஒரு சொல்லைத் தொட்டா, அது எழுத்து எழுத்தா படிக்கும். கேட்க, ப்ளே பட்டனைத் தொடு!"
+ },
+ "theEnd": {
+  "en": "The end!",
+  "ta": "கதை முடிஞ்சது!"
+ },
+ "wellRead": {
+  "en": "You read a whole book! A star for you!",
+  "ta": "நீ ஒரு முழு புத்தகம் படிச்சிட்ட! உனக்கு ஒரு நட்சத்திரம்!"
+ },
+ "turnPhone": {
+  "en": "Turn your phone sideways to read!",
+  "ta": "படிக்க, ஃபோனை பக்கவாட்டில் திருப்பு!"
+ },
+ "m_mud": {
+  "en": "Sharing makes it more fun, for everyone!",
+  "ta": "பகிர்ந்து விளையாடினா, எல்லாருக்கும் இன்னும் ஜாலி!"
+ },
+ "q_mud": {
+  "en": "What could you share with a friend today?",
+  "ta": "இன்னைக்கு உன் நண்பரோட என்ன பகிர்ந்துக்கலாம்?"
+ },
+ "m_toot": {
+  "en": "If it is hard, keep trying. You will get there!",
+  "ta": "கஷ்டமா இருந்தாலும் விடாம முயற்சி பண்ணு. கண்டிப்பா முடியும்!"
+ },
+ "q_toot": {
+  "en": "What was hard for you, but you kept trying?",
+  "ta": "உனக்கு எது கஷ்டமா இருந்துச்சு, ஆனா நீ விடாம முயற்சி பண்ணின?"
+ },
+ "m_bump": {
+  "en": "If you break something, say sorry and help fix it.",
+  "ta": "ஏதாவது உடைச்சிட்டா, சாரி சொல்லி, சரி பண்ண உதவு."
+ },
+ "q_bump": {
+  "en": "What could you do if you bumped a friend's toy?",
+  "ta": "நண்பரோட பொம்மையைத் தெரியாம இடிச்சிட்டா, என்ன செய்யலாம்?"
+ },
+ "t_mud": {
+  "en": "Pig's Big Mud Pit",
+  "ta": ""
+ },
+ "t_toot": {
+  "en": "Ellie's Big Toot",
+  "ta": ""
+ },
+ "t_bump": {
+  "en": "The Big Bump",
+  "ta": ""
+ },
+ "s_mud_0": {
+  "en": "Pig dug a big mud pit.",
+  "ta": "",
+  "timed": true
+ },
+ "s_mud_1": {
+  "en": "Kit and Pup ran up. \"Can we get in?\"",
+  "ta": "",
+  "timed": true
+ },
+ "s_mud_2": {
+  "en": "\"No!\" said Pig. \"It is my mud!\"",
+  "ta": "",
+  "timed": true
+ },
+ "s_mud_3": {
+  "en": "Pig did a big flop. Splat! But it was not fun.",
+  "ta": "",
+  "timed": true
+ },
+ "s_mud_4": {
+  "en": "Pig was sad. Mud is no fun with no friends.",
+  "ta": "",
+  "timed": true
+ },
+ "s_mud_5": {
+  "en": "\"Come in, all of you!\" said Pig.",
+  "ta": "",
+  "timed": true
+ },
+ "s_mud_6": {
+  "en": "Kit, Pup and Duck got in. Then Ellie got in. SPLAT!",
+  "ta": "",
+  "timed": true
+ },
+ "s_mud_7": {
+  "en": "Mud is best when we share it!",
+  "ta": "",
+  "timed": true
+ },
+ "s_toot_0": {
+  "en": "Ellie had a big trunk.",
+  "ta": "",
+  "timed": true
+ },
+ "s_toot_1": {
+  "en": "She went to toot. Pfft! Just a puff.",
+  "ta": "",
+  "timed": true
+ },
+ "s_toot_2": {
+  "en": "\"Hop, then toot!\" said Frog. Hop, hop... pfft!",
+  "ta": "",
+  "timed": true
+ },
+ "s_toot_3": {
+  "en": "\"Flap, then toot!\" said Duck. Flap, flap... pfft!",
+  "ta": "",
+  "timed": true
+ },
+ "s_toot_4": {
+  "en": "Ellie sat on a log. \"I can not toot.\"",
+  "ta": "",
+  "timed": true
+ },
+ "s_toot_5": {
+  "en": "Then she got up. \"I will not quit!\"",
+  "ta": "",
+  "timed": true
+ },
+ "s_toot_6": {
+  "en": "She did a big sniff... TOOT! Frog fell off the log!",
+  "ta": "",
+  "timed": true
+ },
+ "s_toot_7": {
+  "en": "Keep at it, and you will get it. TOOT!",
+  "ta": "",
+  "timed": true
+ },
+ "s_bump_0": {
+  "en": "Kit had a big stack of blocks.",
+  "ta": "",
+  "timed": true
+ },
+ "s_bump_1": {
+  "en": "Ellie did a spin. Spin, spin, spin!",
+  "ta": "",
+  "timed": true
+ },
+ "s_bump_2": {
+  "en": "BUMP! The blocks fell. Crash!",
+  "ta": "",
+  "timed": true
+ },
+ "s_bump_3": {
+  "en": "Kit was sad. Ellie ran and hid.",
+  "ta": "",
+  "timed": true
+ },
+ "s_bump_4": {
+  "en": "But Ellie felt bad in her tum.",
+  "ta": "",
+  "timed": true
+ },
+ "s_bump_5": {
+  "en": "Ellie went back. \"Sorry, Kit! Can I help?\"",
+  "ta": "",
+  "timed": true
+ },
+ "s_bump_6": {
+  "en": "They set the blocks up, up, up. Ellie did the top!",
+  "ta": "",
+  "timed": true
+ },
+ "s_bump_7": {
+  "en": "Say sorry, help fix it, and then... a big hug!",
+  "ta": "",
+  "timed": true
+ },
+ "w_a": {
+  "en": "a",
+  "ta": ""
+ },
+ "w_all": {
+  "en": "all",
+  "ta": ""
+ },
+ "w_and": {
+  "en": "and",
+  "ta": ""
+ },
+ "w_at": {
+  "en": "at",
+  "ta": ""
+ },
+ "w_back": {
+  "en": "back",
+  "ta": ""
+ },
+ "w_bad": {
+  "en": "bad",
+  "ta": ""
+ },
+ "w_best": {
+  "en": "best",
+  "ta": ""
+ },
+ "w_big": {
+  "en": "big",
+  "ta": ""
+ },
+ "w_blocks": {
+  "en": "blocks",
+  "ta": ""
+ },
+ "w_bump": {
+  "en": "bump",
+  "ta": ""
+ },
+ "w_but": {
+  "en": "but",
+  "ta": ""
+ },
+ "w_can": {
+  "en": "can",
+  "ta": ""
+ },
+ "w_come": {
+  "en": "come",
+  "ta": ""
+ },
+ "w_crash": {
+  "en": "crash",
+  "ta": ""
+ },
+ "w_did": {
+  "en": "did",
+  "ta": ""
+ },
+ "w_duck": {
+  "en": "Duck",
+  "ta": ""
+ },
+ "w_dug": {
+  "en": "dug",
+  "ta": ""
+ },
+ "w_ellie": {
+  "en": "Ellie",
+  "ta": ""
+ },
+ "w_fell": {
+  "en": "fell",
+  "ta": ""
+ },
+ "w_felt": {
+  "en": "felt",
+  "ta": ""
+ },
+ "w_fix": {
+  "en": "fix",
+  "ta": ""
+ },
+ "w_flap": {
+  "en": "flap",
+  "ta": ""
+ },
+ "w_flop": {
+  "en": "flop",
+  "ta": ""
+ },
+ "w_friends": {
+  "en": "friends",
+  "ta": ""
+ },
+ "w_frog": {
+  "en": "Frog",
+  "ta": ""
+ },
+ "w_fun": {
+  "en": "fun",
+  "ta": ""
+ },
+ "w_get": {
+  "en": "get",
+  "ta": ""
+ },
+ "w_got": {
+  "en": "got",
+  "ta": ""
+ },
+ "w_had": {
+  "en": "had",
+  "ta": ""
+ },
+ "w_help": {
+  "en": "help",
+  "ta": ""
+ },
+ "w_her": {
+  "en": "her",
+  "ta": ""
+ },
+ "w_hid": {
+  "en": "hid",
+  "ta": ""
+ },
+ "w_hop": {
+  "en": "hop",
+  "ta": ""
+ },
+ "w_hug": {
+  "en": "hug",
+  "ta": ""
+ },
+ "w_i": {
+  "en": "I",
+  "ta": ""
+ },
+ "w_in": {
+  "en": "in",
+  "ta": ""
+ },
+ "w_is": {
+  "en": "is",
+  "ta": ""
+ },
+ "w_it": {
+  "en": "it",
+  "ta": ""
+ },
+ "w_just": {
+  "en": "just",
+  "ta": ""
+ },
+ "w_keep": {
+  "en": "keep",
+  "ta": ""
+ },
+ "w_kit": {
+  "en": "Kit",
+  "ta": ""
+ },
+ "w_log": {
+  "en": "log",
+  "ta": ""
+ },
+ "w_mud": {
+  "en": "mud",
+  "ta": ""
+ },
+ "w_my": {
+  "en": "my",
+  "ta": ""
+ },
+ "w_no": {
+  "en": "no",
+  "ta": ""
+ },
+ "w_not": {
+  "en": "not",
+  "ta": ""
+ },
+ "w_of": {
+  "en": "of",
+  "ta": ""
+ },
+ "w_off": {
+  "en": "off",
+  "ta": ""
+ },
+ "w_on": {
+  "en": "on",
+  "ta": ""
+ },
+ "w_pfft": {
+  "en": "pfft",
+  "ta": ""
+ },
+ "w_pig": {
+  "en": "Pig",
+  "ta": ""
+ },
+ "w_pit": {
+  "en": "pit",
+  "ta": ""
+ },
+ "w_puff": {
+  "en": "puff",
+  "ta": ""
+ },
+ "w_pup": {
+  "en": "Pup",
+  "ta": ""
+ },
+ "w_quit": {
+  "en": "quit",
+  "ta": ""
+ },
+ "w_ran": {
+  "en": "ran",
+  "ta": ""
+ },
+ "w_sad": {
+  "en": "sad",
+  "ta": ""
+ },
+ "w_said": {
+  "en": "said",
+  "ta": ""
+ },
+ "w_sat": {
+  "en": "sat",
+  "ta": ""
+ },
+ "w_say": {
+  "en": "say",
+  "ta": ""
+ },
+ "w_set": {
+  "en": "set",
+  "ta": ""
+ },
+ "w_share": {
+  "en": "share",
+  "ta": ""
+ },
+ "w_she": {
+  "en": "she",
+  "ta": ""
+ },
+ "w_sniff": {
+  "en": "sniff",
+  "ta": ""
+ },
+ "w_sorry": {
+  "en": "sorry",
+  "ta": ""
+ },
+ "w_spin": {
+  "en": "spin",
+  "ta": ""
+ },
+ "w_splat": {
+  "en": "splat",
+  "ta": ""
+ },
+ "w_stack": {
+  "en": "stack",
+  "ta": ""
+ },
+ "w_the": {
+  "en": "the",
+  "ta": ""
+ },
+ "w_then": {
+  "en": "then",
+  "ta": ""
+ },
+ "w_they": {
+  "en": "they",
+  "ta": ""
+ },
+ "w_to": {
+  "en": "to",
+  "ta": ""
+ },
+ "w_toot": {
+  "en": "toot",
+  "ta": ""
+ },
+ "w_top": {
+  "en": "top",
+  "ta": ""
+ },
+ "w_trunk": {
+  "en": "trunk",
+  "ta": ""
+ },
+ "w_tum": {
+  "en": "tum",
+  "ta": ""
+ },
+ "w_up": {
+  "en": "up",
+  "ta": ""
+ },
+ "w_was": {
+  "en": "was",
+  "ta": ""
+ },
+ "w_we": {
+  "en": "we",
+  "ta": ""
+ },
+ "w_went": {
+  "en": "went",
+  "ta": ""
+ },
+ "w_when": {
+  "en": "when",
+  "ta": ""
+ },
+ "w_will": {
+  "en": "will",
+  "ta": ""
+ },
+ "w_with": {
+  "en": "with",
+  "ta": ""
+ },
+ "w_you": {
+  "en": "you",
+  "ta": ""
+ },
+ "ph_s": {
+  "en": "sss",
+  "ta": ""
+ },
+ "ph_m": {
+  "en": "mmm",
+  "ta": ""
+ },
+ "ph_n": {
+  "en": "nnn",
+  "ta": ""
+ },
+ "ph_f": {
+  "en": "fff",
+  "ta": ""
+ },
+ "ph_v": {
+  "en": "vvv",
+  "ta": ""
+ },
+ "ph_z": {
+  "en": "zzz",
+  "ta": ""
+ },
+ "ph_l": {
+  "en": "lll",
+  "ta": ""
+ },
+ "ph_sh": {
+  "en": "shhh",
+  "ta": ""
+ },
+ "ph_ng": {
+  "en": "nng",
+  "ta": ""
+ },
+ "ph_r": {
+  "en": "rrr",
+  "ta": ""
+ },
+ "ph_h": {
+  "en": "hh",
+  "ta": ""
+ },
+ "ph_th": {
+  "en": "thhh",
+  "ta": ""
+ },
+ "ph_p": {
+  "en": "puh.",
+  "ta": ""
+ },
+ "ph_t": {
+  "en": "tuh.",
+  "ta": ""
+ },
+ "ph_k": {
+  "en": "kuh.",
+  "ta": ""
+ },
+ "ph_b": {
+  "en": "buh.",
+  "ta": ""
+ },
+ "ph_d": {
+  "en": "duh.",
+  "ta": ""
+ },
+ "ph_g": {
+  "en": "guh.",
+  "ta": ""
+ },
+ "ph_w": {
+  "en": "wuh.",
+  "ta": ""
+ },
+ "ph_y": {
+  "en": "yuh.",
+  "ta": ""
+ },
+ "ph_j": {
+  "en": "juh.",
+  "ta": ""
+ },
+ "ph_ch": {
+  "en": "chuh.",
+  "ta": ""
+ },
+ "ph_x": {
+  "en": "ks",
+  "ta": ""
+ },
+ "ph_qu": {
+  "en": "kwuh.",
+  "ta": ""
+ },
+ "ph_a": {
+  "en": "ah",
+  "ta": ""
+ },
+ "ph_e": {
+  "en": "eh",
+  "ta": ""
+ },
+ "ph_i": {
+  "en": "ih",
+  "ta": ""
+ },
+ "ph_o": {
+  "en": "aw",
+  "ta": ""
+ },
+ "ph_u": {
+  "en": "uh",
+  "ta": ""
+ },
+ "ph_ee": {
+  "en": "eee",
+  "ta": ""
+ },
+ "ph_oo": {
+  "en": "ooo",
+  "ta": ""
+ },
+ "ph_ai": {
+  "en": "ay",
+  "ta": ""
+ },
+ "ph_oa": {
+  "en": "oh",
+  "ta": ""
+ },
+ "ph_igh": {
+  "en": "eye",
+  "ta": ""
+ },
+ "ph_ar": {
+  "en": "ar",
+  "ta": ""
+ },
+ "ph_or": {
+  "en": "or",
+  "ta": ""
+ },
+ "ph_ur": {
+  "en": "er",
+  "ta": ""
+ },
+ "ph_ow": {
+  "en": "ow",
+  "ta": ""
+ },
+ "ph_oi": {
+  "en": "oy",
+  "ta": ""
+ }
+}

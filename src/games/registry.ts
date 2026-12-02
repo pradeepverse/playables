@@ -4,6 +4,7 @@ import type { Phrase } from '../lib/speech'
 import helpPetsPhrases from './help-the-pets/phrases.json'
 import elliePhrases from './ellies-day/phrases.json'
 import wakePhrases from './wake-up-words/phrases.json'
+import storyPhrases from './story-time/phrases.json'
 
 export type GameInfo = {
   /** URL slug: the game is played at /play/<id>. Never change it once shipped. */
@@ -73,6 +74,17 @@ export const games: GameInfo[] = [
     skills: ['Letters', 'Spelling', 'Reading', 'English words'],
     color: '#bfe6ff',
     component: lazy(() => import('./wake-up-words/WakeUpWords')),
+  },
+  {
+    id: 'story-time',
+    title: 'Story Time',
+    names: storyPhrases.title,
+    emoji: '📖',
+    minAge: 4,
+    maxAge: 7,
+    skills: ['Reading', 'Phonics', 'Kindness stories', 'English words'],
+    color: '#ffd98a',
+    component: lazy(() => import('./story-time/StoryTime')),
   },
 ]
 

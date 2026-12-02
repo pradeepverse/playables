@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+<!-- forest | horizon (far treeline base) y≈240 | light: sun upper-left (160,30), soft shafts slanting down-right
+ ground spots (feet x,y): A 300,345 · B 220,335 · C 390,340 -->
+<defs>
+<linearGradient id="forest-sky" x2="0" y2="1"><stop offset="0" stop-color="#bfe3dc"/><stop offset=".6" stop-color="#e8f1d4"/><stop offset="1" stop-color="#fff0c6"/></linearGradient>
+<radialGradient id="forest-sun" cx="200" cy="30" r="260" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe4"/><stop offset=".3" stop-color="#fff2bd" stop-opacity=".6"/><stop offset="1" stop-color="#fff2bd" stop-opacity="0"/></radialGradient>
+<linearGradient id="forest-haze" x2="0" y2="1"><stop offset="0" stop-color="#f6f4dc" stop-opacity="0"/><stop offset="1" stop-color="#f6f4dc" stop-opacity=".55"/></linearGradient>
+<linearGradient id="forest-ground" x2="0" y2="1"><stop offset="0" stop-color="#a3cf74"/><stop offset=".5" stop-color="#80b75b"/><stop offset="1" stop-color="#528c3e"/></linearGradient>
+<radialGradient id="forest-leaf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#8cc466"/><stop offset=".55" stop-color="#5a984d"/><stop offset="1" stop-color="#3a6f3e"/></radialGradient>
+<radialGradient id="forest-leaf2" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#bde38c"/><stop offset=".6" stop-color="#80b862"/><stop offset="1" stop-color="#5a9450"/></radialGradient>
+<linearGradient id="forest-bark" x2="1"><stop offset="0" stop-color="#ad7a4f"/><stop offset=".5" stop-color="#8a5a3a"/><stop offset="1" stop-color="#683f2a"/></linearGradient>
+<linearGradient id="forest-shaft" x2="0" y2="1"><stop offset="0" stop-color="#fffbe0" stop-opacity=".5"/><stop offset="1" stop-color="#fffbe0" stop-opacity="0"/></linearGradient>
+<radialGradient id="forest-cap" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#f88a70"/><stop offset="1" stop-color="#c2443a"/></radialGradient>
+<pattern id="forest-grass" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M3 14q1-5 4-8M11 15q0-5 2-8M17 13q1-4 4-6" stroke="#2f6a2c" fill="none" stroke-width="1.2" stroke-linecap="round"/></pattern>
+<radialGradient id="forest-vig" cx=".5" cy=".45" r=".75"><stop offset=".55" stop-color="#3b3a1a" stop-opacity="0"/><stop offset="1" stop-color="#3b3a1a" stop-opacity=".32"/></radialGradient>
+<filter id="forest-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7"/><feColorMatrix type="saturate" values="0"/></filter>
+<g id="forest-mush"><path d="M-6 0C-7-8-5-16-4-20H4C5-16 7-8 6 0C2 2-2 2-6 0Z" fill="#f6ead2"/><path d="M1-20H4C5-16 7-8 6 0C4 1 3 1 1 1Z" fill="#dcc6a2"/><ellipse cy="-17" rx="15" ry="3" fill="#e6cfa6"/><path d="M-18-17C-18-30-8-38 0-38C8-38 18-30 18-17C10-14-10-14-18-17Z" fill="url(#forest-cap)"/><g fill="#fff3dc"><circle cx="-8" cy="-27" r="3"/><circle cx="3" cy="-32" r="2.4"/><circle cx="10" cy="-23" r="2.6"/><circle cx="-1" cy="-21" r="1.8"/></g><path d="M-13-24C-12-31-6-35 0-35" stroke="#ffb29c" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<path id="forest-fern" d="M0 0C-3-22 2-46 16-64C8-42 6-20 0 0Z"/>
+</defs>
+<rect width="600" height="400" fill="url(#forest-sky)"/>
+<rect width="600" height="400" fill="url(#forest-sun)"/>
+<g fill="#b2d4bb"><circle cx="10" cy="212" r="26"/><circle cx="52" cy="202" r="28"/><circle cx="98" cy="210" r="24"/><circle cx="140" cy="198" r="30"/><circle cx="188" cy="208" r="25"/><circle cx="232" cy="200" r="28"/><circle cx="278" cy="210" r="24"/><circle cx="322" cy="196" r="30"/><circle cx="368" cy="206" r="26"/><circle cx="412" cy="200" r="28"/><circle cx="458" cy="210" r="24"/><circle cx="500" cy="198" r="30"/><circle cx="548" cy="206" r="27"/><circle cx="592" cy="200" r="28"/><rect y="210" width="600" height="50"/></g>
+<g fill="#8fbd96"><circle cx="30" cy="236" r="24"/><circle cx="75" cy="228" r="26"/><circle cx="210" cy="240" r="18"/><circle cx="250" cy="234" r="22"/><circle cx="292" cy="228" r="24"/><circle cx="336" cy="236" r="20"/><circle cx="378" cy="230" r="23"/><circle cx="420" cy="238" r="18"/><circle cx="560" cy="230" r="26"/><rect y="236" width="600" height="30"/></g>
+<g fill="#7aa883"><rect x="248" y="244" width="4" height="16"/><rect x="290" y="240" width="5" height="20"/><rect x="377" y="243" width="4" height="17"/></g>
+<rect y="170" width="600" height="90" fill="url(#forest-haze)"/>
+<path d="M0 254C150 242 450 242 600 252V400H0Z" fill="url(#forest-ground)"/>
+<path d="M0 254C150 242 450 242 600 252V400H0Z" fill="url(#forest-grass)" opacity=".18"/>
+<ellipse cx="300" cy="330" rx="210" ry="52" fill="#bfe08c" opacity=".5"/>
+<path d="M70 332C80 292 86 240 80 160L122 160C116 240 124 294 142 334C122 340 90 340 70 332Z" fill="url(#forest-bark)"/>
+<path d="M56 338C70 330 78 320 84 306M156 340C142 332 132 320 128 306" stroke="#7a4d33" stroke-width="7" stroke-linecap="round" fill="none"/>
+<path d="M94 200C92 230 96 260 92 290M108 220C110 250 106 270 112 300" stroke="#6a432c" stroke-width="2" fill="none" opacity=".5"/>
+<g fill="url(#forest-leaf)"><circle cx="40" cy="120" r="68"/><circle cx="122" cy="100" r="66"/><circle cx="172" cy="142" r="48"/><circle cx="18" cy="40" r="58"/><circle cx="98" cy="28" r="62"/><circle cx="58" cy="180" r="46"/><circle cx="146" cy="186" r="38"/><circle cx="170" cy="70" r="40"/></g>
+<g fill="url(#forest-leaf2)"><circle cx="38" cy="100" r="44"/><circle cx="108" cy="70" r="46"/><circle cx="68" cy="18" r="40"/><circle cx="152" cy="128" r="30"/></g>
+<path d="M480 342C492 302 494 240 488 150L534 150C530 240 538 302 558 344C536 350 500 350 480 342Z" fill="url(#forest-bark)"/>
+<path d="M468 348C482 340 490 328 494 314M570 350C556 342 546 330 540 316" stroke="#7a4d33" stroke-width="8" stroke-linecap="round" fill="none"/>
+<path d="M504 190C502 230 506 270 500 300M520 210C522 250 518 280 526 310" stroke="#6a432c" stroke-width="2" fill="none" opacity=".5"/>
+<ellipse cx="510" cy="250" rx="7" ry="10" fill="#5a3826"/>
+<g fill="url(#forest-leaf)"><circle cx="450" cy="140" r="52"/><circle cx="522" cy="108" r="78"/><circle cx="592" cy="140" r="58"/><circle cx="470" cy="40" r="58"/><circle cx="572" cy="30" r="62"/><circle cx="540" cy="200" r="44"/><circle cx="600" cy="205" r="44"/><circle cx="445" cy="196" r="36"/></g>
+<g fill="url(#forest-leaf2)"><circle cx="455" cy="120" r="36"/><circle cx="505" cy="72" r="44"/><circle cx="480" cy="20" r="34"/><circle cx="548" cy="8" r="34"/><circle cx="432" cy="168" r="22"/></g>
+<path d="M150 0H222L392 400H300Z" fill="url(#forest-shaft)"/>
+<path d="M258 0H290L448 400H404Z" fill="url(#forest-shaft)" opacity=".7"/>
+<g fill="#eef8bf" opacity=".45"><ellipse cx="250" cy="300" rx="34" ry="7"/><ellipse cx="350" cy="360" rx="46" ry="9"/><ellipse cx="300" cy="275" rx="20" ry="4"/><ellipse cx="410" cy="300" rx="22" ry="5"/></g>
+<g fill="url(#forest-leaf)"><circle cx="18" cy="334" r="30"/><circle cx="150" cy="344" r="20"/><circle cx="466" cy="350" r="22"/><circle cx="592" cy="340" r="32"/></g>
+<g fill="url(#forest-leaf2)"><circle cx="8" cy="324" r="16"/><circle cx="584" cy="330" r="16"/></g>
+<use href="#forest-mush" transform="translate(178 342) scale(1.25)"/><use href="#forest-mush" transform="translate(152 350) scale(.8)"/><use href="#forest-mush" transform="translate(446 356) scale(1.05)"/><use href="#forest-mush" transform="translate(424 362) scale(.65)"/><use href="#forest-mush" transform="translate(246 262) scale(.35)"/><use href="#forest-mush" transform="translate(372 266) scale(.3)"/>
+<g fill="#fff6e2"><circle cx="210" cy="300" r="2"/><circle cx="380" cy="290" r="2"/><circle cx="330" cy="380" r="2.5"/><circle cx="250" cy="372" r="2.2"/><circle cx="420" cy="380" r="2.4"/><circle cx="190" cy="270" r="1.6"/></g>
+<g fill="#4a8742"><use href="#forest-fern" transform="translate(30 400) rotate(-35)"/><use href="#forest-fern" transform="translate(50 400) rotate(-10)"/><use href="#forest-fern" transform="translate(70 400) rotate(18)"/><use href="#forest-fern" transform="translate(560 400) scale(-1 1) rotate(-30)"/><use href="#forest-fern" transform="translate(540 400) scale(-1 1) rotate(-5)"/><use href="#forest-fern" transform="translate(520 400) scale(-1 1) rotate(22)"/></g>
+<g fill="#6aab55"><use href="#forest-fern" transform="translate(42 400) rotate(-22) scale(.8)"/><use href="#forest-fern" transform="translate(550 400) scale(-.8 .8) rotate(-18)"/></g>
+<rect width="600" height="400" fill="url(#forest-vig)"/>
+<rect width="600" height="400" filter="url(#forest-grain)" opacity=".22" style="mix-blend-mode:overlay"/>
+</svg>

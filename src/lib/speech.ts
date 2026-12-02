@@ -22,7 +22,7 @@ export type Sayable = Phrase | string | Sayable[]
 
 const clips = manifest as Record<string, string>
 /** Per-clip word timings ([word, startSec, endSec]) for phrases recorded with "timed": true. */
-const timings = timingsJson as Record<string, [string, number, number][]>
+const timings = timingsJson as unknown as Record<string, [string, number, number][]>
 
 /** Shared lines every game can use: praise, numbers 0–20, colours. */
 export const phrases = common satisfies Record<string, Phrase>

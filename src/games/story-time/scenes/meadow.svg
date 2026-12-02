@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400">
+<!-- meadow | horizon (far hills) y≈205, open field from y≈255 | light: warm sun upper-left (95,70), shadows fall down-right
+ ground spots (feet x,y): A 300,348 (on the path) · B 185,338 · C 420,342 -->
+<defs>
+<linearGradient id="meadow-sky" x2="0" y2="1"><stop offset="0" stop-color="#8fc8ea"/><stop offset=".55" stop-color="#cfeaf1"/><stop offset="1" stop-color="#fff0cc"/></linearGradient>
+<radialGradient id="meadow-sun" cx="95" cy="70" r="230" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fffbe6"/><stop offset=".12" stop-color="#fff3b5"/><stop offset=".16" stop-color="#ffefa8" stop-opacity=".7"/><stop offset=".45" stop-color="#ffe7a6" stop-opacity=".25"/><stop offset="1" stop-color="#ffe7a6" stop-opacity="0"/></radialGradient>
+<linearGradient id="meadow-cl" x2="0" y2="1"><stop offset=".35" stop-color="#fffdf6"/><stop offset="1" stop-color="#dfe7f2"/></linearGradient>
+<linearGradient id="meadow-far" x2="0" y2="1"><stop offset="0" stop-color="#bcdab3"/><stop offset="1" stop-color="#a3cb98"/></linearGradient>
+<linearGradient id="meadow-haze" x2="0" y2="1"><stop offset="0" stop-color="#fff6dc" stop-opacity="0"/><stop offset="1" stop-color="#fff6dc" stop-opacity=".5"/></linearGradient>
+<linearGradient id="meadow-mid" x2="0" y2="1"><stop offset="0" stop-color="#a2ce80"/><stop offset="1" stop-color="#84b96a"/></linearGradient>
+<linearGradient id="meadow-field" x2="0" y2="1"><stop offset="0" stop-color="#acda7c"/><stop offset=".45" stop-color="#8dc861"/><stop offset="1" stop-color="#5e9e44"/></linearGradient>
+<linearGradient id="meadow-path" x2="0" y2="1"><stop offset="0" stop-color="#f7ead0"/><stop offset=".5" stop-color="#f0d9a6"/><stop offset="1" stop-color="#e2be84"/></linearGradient>
+<radialGradient id="meadow-leaf" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#a6d67a"/><stop offset=".55" stop-color="#6fa955"/><stop offset="1" stop-color="#4c8642"/></radialGradient>
+<radialGradient id="meadow-bank" cx=".3" cy="0" r="1.1"><stop offset="0" stop-color="#94cd69"/><stop offset="1" stop-color="#4c8b3a"/></radialGradient>
+<pattern id="meadow-grass" width="22" height="16" patternUnits="userSpaceOnUse"><path d="M3 14q1-5 4-8M11 15q0-5 2-8M17 13q1-4 4-6" stroke="#3f7a30" fill="none" stroke-width="1.2" stroke-linecap="round"/></pattern>
+<radialGradient id="meadow-vig" cx=".42" cy=".38" r=".78"><stop offset=".55" stop-color="#6b4a1c" stop-opacity="0"/><stop offset="1" stop-color="#6b4a1c" stop-opacity=".3"/></radialGradient>
+<filter id="meadow-grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4"/><feColorMatrix type="saturate" values="0"/></filter>
+<g id="meadow-cloud"><ellipse rx="52" ry="13"/><circle cx="-24" cy="-7" r="15"/><circle cx="2" cy="-15" r="21"/><circle cx="27" cy="-5" r="14"/></g>
+<g id="meadow-fl"><circle cy="-4" r="3.2"/><circle cx="3.8" cy="-1.2" r="3.2"/><circle cx="2.4" cy="3.2" r="3.2"/><circle cx="-2.4" cy="3.2" r="3.2"/><circle cx="-3.8" cy="-1.2" r="3.2"/><circle r="2.1" fill="#f3b93a"/></g>
+<path id="meadow-tuft" d="M0 0q-2-9-9-14q7 3 9 9q0-9 4-15q-2 8-1 15q3-7 9-10q-5 5-6 15z"/>
+</defs>
+<rect width="600" height="400" fill="url(#meadow-sky)"/>
+<rect width="600" height="400" fill="url(#meadow-sun)"/>
+<circle cx="95" cy="70" r="27" fill="#fff8d8"/>
+<g fill="url(#meadow-cl)"><use href="#meadow-cloud" transform="translate(262 80)"/><use href="#meadow-cloud" transform="translate(440 52) scale(.75)"/><use href="#meadow-cloud" transform="translate(372 132) scale(.5)"/></g>
+<path d="M0 212C70 190 140 192 210 206C290 176 380 172 455 196C515 186 565 190 600 200V270H0Z" fill="url(#meadow-far)"/>
+<g fill="#a3927a"><rect x="399" y="172" width="2" height="8"/><rect x="411" y="175" width="2" height="6"/><rect x="119" y="191" width="2" height="7"/></g><g fill="#93bd88"><circle cx="400" cy="169" r="7"/><circle cx="412" cy="173" r="5"/><circle cx="120" cy="188" r="6"/></g>
+<rect y="150" width="600" height="95" fill="url(#meadow-haze)"/>
+<path d="M0 238C80 212 170 216 250 234C330 220 420 206 500 214C550 218 580 226 600 230V290H0Z" fill="url(#meadow-mid)"/>
+<path d="M330 222C400 208 450 206 492 212" stroke="#c3e29c" stroke-width="4" fill="none" stroke-linecap="round" opacity=".5"/>
+<path d="M0 262C140 248 420 244 600 256V400H0Z" fill="url(#meadow-field)"/>
+<path d="M0 262C140 248 420 244 600 256V400H0Z" fill="url(#meadow-grass)" opacity=".2"/>
+<path d="M0 276C150 262 420 258 600 270M0 300C150 284 420 280 600 294" stroke="#c4e894" stroke-width="7" fill="none" opacity=".3"/>
+<ellipse cx="170" cy="290" rx="210" ry="28" fill="#cdeea0" opacity=".35"/>
+<g fill="url(#meadow-leaf)"><circle cx="8" cy="256" r="15"/><circle cx="32" cy="252" r="17"/><circle cx="60" cy="255" r="14"/><circle cx="84" cy="254" r="15"/><circle cx="106" cy="257" r="11"/><circle cx="126" cy="258" r="9"/><circle cx="368" cy="252" r="9"/><circle cx="386" cy="250" r="12"/><circle cx="408" cy="249" r="14"/><circle cx="432" cy="250" r="12"/><circle cx="452" cy="252" r="10"/></g>
+<g fill="#c49a6a"><rect x="470" y="244" width="5" height="22" rx="1.5"/><rect x="505" y="246" width="5" height="23" rx="1.5"/><rect x="541" y="248" width="5" height="24" rx="1.5"/><rect x="577" y="250" width="5" height="25" rx="1.5"/></g>
+<path d="M466 251L600 257M466 259L600 265" stroke="#d9b583" stroke-width="3"/>
+<ellipse cx="590" cy="304" rx="56" ry="9" fill="#3f7a30" opacity=".3"/>
+<path d="M546 302C552 270 554 240 549 200L567 200C564 240 568 272 578 302C568 307 556 307 546 302Z" fill="#8a5e3e"/>
+<path d="M567 200C564 240 568 272 578 302C572 304 568 304 565 304C562 272 559 240 560 200Z" fill="#6e4730"/>
+<g fill="url(#meadow-leaf)"><circle cx="522" cy="190" r="30"/><circle cx="596" cy="186" r="34"/><circle cx="545" cy="214" r="24"/><circle cx="584" cy="222" r="24"/><circle cx="558" cy="160" r="42"/><circle cx="530" cy="148" r="28"/><circle cx="580" cy="126" r="30"/></g>
+<path d="M186 400C228 366 246 338 280 318C302 305 300 291 291 281C285 274 289 266 297 261L304 261C308 268 309 276 313 285C322 302 337 320 372 342C402 361 422 381 432 400Z" fill="url(#meadow-path)"/>
+<path d="M313 285C322 302 337 320 372 342C402 361 422 381 432 400H414C400 376 372 352 345 336C326 322 316 304 313 285Z" fill="#dcb67c" opacity=".55"/>
+<g fill="#d6b780"><ellipse cx="268" cy="374" rx="6" ry="3"/><ellipse cx="352" cy="386" rx="5" ry="2.5"/><ellipse cx="320" cy="334" rx="4" ry="2"/><ellipse cx="300" cy="297" rx="3" ry="1.5"/><ellipse cx="236" cy="390" rx="4" ry="2"/></g>
+<g fill="#7ab458"><use href="#meadow-tuft" x="242" y="352"/><use href="#meadow-tuft" x="384" y="356"/><use href="#meadow-tuft" x="150" y="300"/><use href="#meadow-tuft" x="470" y="304"/><use href="#meadow-tuft" x="90" y="282"/><use href="#meadow-tuft" x="330" y="296"/></g>
+<g transform="scale(.6)"><use href="#meadow-fl" x="140" y="470" fill="#fffaf0"/><use href="#meadow-fl" x="200" y="455" fill="#f2735e"/><use href="#meadow-fl" x="330" y="475" fill="#ffd84d"/><use href="#meadow-fl" x="620" y="455" fill="#fffaf0"/><use href="#meadow-fl" x="700" y="470" fill="#a99cf0"/><use href="#meadow-fl" x="760" y="452" fill="#f7a6c1"/><use href="#meadow-fl" x="60" y="445" fill="#f7a6c1"/><use href="#meadow-fl" x="420" y="448" fill="#fffaf0"/></g>
+<g transform="scale(.85)"><use href="#meadow-fl" x="190" y="370" fill="#fffaf0"/><use href="#meadow-fl" x="120" y="360" fill="#ffd84d"/><use href="#meadow-fl" x="560" y="376" fill="#f2735e"/><use href="#meadow-fl" x="600" y="362" fill="#fffaf0"/><use href="#meadow-fl" x="225" y="388" fill="#a99cf0"/></g>
+<path d="M0 328C42 316 92 324 132 348C160 366 172 386 170 400H0Z" fill="url(#meadow-bank)"/>
+<path d="M600 320C556 312 506 324 470 348C444 366 436 386 438 400H600Z" fill="url(#meadow-bank)"/>
+<path d="M4 327C44 317 92 325 128 345M596 320C556 313 508 325 474 345" stroke="#b2e08a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+<g stroke="#4f8d3c" stroke-width="2"><path d="M30 346v14M60 340v16M95 352v12M20 372v12M120 372v10M78 378v12M575 342v14M540 338v16M505 352v12M580 374v12M480 376v10M525 380v10"/></g>
+<g transform="scale(1.4)"><use href="#meadow-fl" x="21" y="246" fill="#fffaf0"/><use href="#meadow-fl" x="43" y="242" fill="#f2735e"/><use href="#meadow-fl" x="68" y="251" fill="#ffd84d"/><use href="#meadow-fl" x="14" y="264" fill="#a99cf0"/><use href="#meadow-fl" x="86" y="264" fill="#fffaf0"/><use href="#meadow-fl" x="56" y="268" fill="#f7a6c1"/><use href="#meadow-fl" x="411" y="244" fill="#f2735e"/><use href="#meadow-fl" x="386" y="241" fill="#fffaf0"/><use href="#meadow-fl" x="361" y="251" fill="#a99cf0"/><use href="#meadow-fl" x="414" y="266" fill="#ffd84d"/><use href="#meadow-fl" x="343" y="268" fill="#f7a6c1"/><use href="#meadow-fl" x="376" y="270" fill="#fffaf0"/></g>
+<g fill="#558f40"><use href="#meadow-tuft" x="10" y="400"/><use href="#meadow-tuft" x="140" y="400"/><use href="#meadow-tuft" x="455" y="400"/><use href="#meadow-tuft" x="590" y="400"/></g>
+<rect width="600" height="400" fill="url(#meadow-vig)"/>
+<rect width="600" height="400" filter="url(#meadow-grain)" opacity=".22" style="mix-blend-mode:overlay"/>
+</svg>

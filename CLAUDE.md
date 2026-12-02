@@ -21,6 +21,8 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
 - `lib/speech.ts`: `say(phrase)` speaks in the parent's chosen language (see **Voice** below);
   `phrases` (shared praise, numbers 0–20, colours), `numberPhrase(n)`, `textOf(phrase)`, `stopSpeaking()`.
   `speak(text)` still works for one-offs but gets no Tamil and no recorded clip unless the text is in a phrases file.
+  Read-along: `sayAlong(phrase, onWord)` (karaoke word callback) and `sayWordOf(phrase, i, word)` (one word's slice),
+  using word timings from lines marked `"timed": true` (see **Voice**).
 - `lib/listen.ts`: `listenForSound()` / `listenForWords()` for "say it!" games, `saidAny(text, answers)`.
 - `lib/settings.ts`: `getLang()` / `useLang()` (`'en' | 'ta'`), set by a parent in the ⚙️ settings.
 - `lib/sound.ts`: `sfx.pop / chime / boing / fanfare / whoosh / note(step)`, plus toddler-friendly
@@ -33,6 +35,8 @@ Static React + Vite + TypeScript PWA, deployed to Cloudflare Pages. No backend.
 - `components/HoldButton.tsx`: press-and-hold parent lock (home button, grown-up settings).
 - `components/Critter.tsx`: original round cartoon animal in inline SVG (kitten, bunny, puppy, duck, bear, frog, pig),
   moods `happy / sad / surprised / celebrating`, optional `colors` to make new friends. Breathes and blinks by itself.
+- `components/Ellie.tsx`: Ellie, the detailed baby-elephant mascot (inline SVG + CSS rig): `mouth`, `eyes`,
+  scene moods via `className` (`ellie--wave / dance / spray / sad / sleepy…`), optional mud and scrub zones; eyes follow the finger.
 - `components/MicButton.tsx`: big "talk to me" mic whose rings pulse with the child's voice; bump `startKey` to
   start listening right after a question. Always pair it with a tap alternative.
 - If a helper would help two or more games, add it to `lib/` or `components/`. Don't copy it.
@@ -63,7 +67,9 @@ Every game speaks through one narrator per language, so the whole app sounds lik
 - **Clips:** `npm run voices` (`-- --dry` first to see the credit cost) sends any new lines to ElevenLabs
   and saves mp3s in `public/voice/` plus `src/voice/manifest.json`. Commit both. Lines without a clip
   fall back to the device voice, so a game works before its clips exist. The key is `ELEVENLABS_API_KEY`
-  in `.env.local` (git-ignored); never put any key in source or a `VITE_` variable.
+  in `.env.local` (git-ignored; several keys may be comma-separated, used in turn as each runs out); never put
+  any key in source or a `VITE_` variable. In a cloud session run it with `NODE_USE_ENV_PROXY=1`.
+  Add `"timed": true` to a line to also save its word timings (`src/voice/timings.json`, commit it too).
 - **Narrators** live in `src/voice/voice.config.json` (picked with `tools/voice-lab.html`). Don't change
   them per game: it re-records every clip and costs credits. Free tier ≈ 10k characters/month, so keep lines short.
 - **Listening:** default to `listenForSound()`: any sound is success, offline, nothing sent anywhere.
