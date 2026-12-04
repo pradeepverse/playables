@@ -7,6 +7,7 @@ import wakePhrases from './wake-up-words/phrases.json'
 import storyPhrases from './story-time/phrases.json'
 import peekabooPhrases from './peekaboo-house/phrases.json'
 import workshopPhrases from './thathas-workshop/phrases.json'
+import fencePhrases from './fence-and-tiles/phrases.json'
 
 export type GameInfo = {
   /** URL slug: the game is played at /play/<id>. Never change it once shipped. */
@@ -109,6 +110,17 @@ export const games: GameInfo[] = [
     skills: ['How things work', 'Cause and effect', 'Machines at home', 'Doing things in order'],
     color: '#b8e2c8',
     component: lazy(() => import('./thathas-workshop/ThathasWorkshop')),
+  },
+  {
+    id: 'fence-and-tiles',
+    title: 'Fence & Tiles',
+    names: fencePhrases.title,
+    emoji: '📐',
+    minAge: 8,
+    maxAge: 10,
+    skills: ['Perimeter', 'Area', 'Units', 'Maths in real life'],
+    color: '#ffc6e0',
+    component: lazy(() => import('./fence-and-tiles/FenceAndTiles')),
   },
 ]
 
