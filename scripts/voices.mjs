@@ -212,18 +212,21 @@ if (!dry) {
     } catch (e) {
       console.error(`    ✗ ${e.message}`)
       if (e.status === 401 || /quota|credit/i.test(e.body ?? '')) {
-        if (keyIdx + 1 < keys.length) {
+        // Try each remaining key in turn until one works.
+        let ok = false
+        while (!ok && keyIdx + 1 < keys.length) {
           key = keys[++keyIdx]
           console.log(`    → switching to key ${keyIdx + 1} and retrying`)
           try {
             await generate(t)
             manifest[`${t.l}|${t.text}`] = t.rel
             made++
-            continue
+            ok = true
           } catch (e2) {
             console.error(`    ✗ ${e2.message}`)
           }
         }
+        if (ok) continue
         console.error('Stopping: key rejected or out of credits. Clips made so far are kept.')
         break
       }

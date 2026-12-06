@@ -1,0 +1,105 @@
+.kid {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+svg.kid--crop { overflow: hidden; }
+
+/* Animated groups never carry a transform attribute; poses live in CSS. */
+.kid__whole {
+  transform-origin: 100px 288px;
+  transform: scale(var(--kid-size, 1));
+  animation: kid-breathe 2.8s ease-in-out infinite;
+  animation-delay: var(--kid-delay, 0s);
+}
+.kid__upper {
+  transform-origin: 100px 240px;
+  transition: transform 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+.kid__head {
+  transform-origin: 100px 158px;
+  transition: transform 0.4s ease;
+}
+.kid__eyes {
+  transform-origin: 100px 100px;
+  animation: kid-blink 4.6s infinite;
+  animation-delay: var(--kid-delay, 0s);
+}
+.kid__talk {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kid-talk 0.22s ease-in-out infinite alternate;
+}
+
+.kid__arm {
+  transition: transform 0.35s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.kid__arm--l {
+  transform-origin: 66px 170px;
+  transform: rotate(var(--al, 8deg));
+}
+.kid__arm--r {
+  transform-origin: 134px 170px;
+  transform: rotate(var(--ar, -8deg));
+}
+.kid[data-arms='up'] { --al: 162deg; --ar: -162deg; }
+.kid[data-arms='out'] { --al: 92deg; --ar: -92deg; }
+.kid[data-arms='raise'] { --ar: -168deg; }
+.kid[data-arms='wave'] .kid__arm--r { animation: kid-wave 0.45s ease-in-out infinite alternate; }
+.kid[data-arms='hold'] { --al: -38deg; --ar: 38deg; }
+.kid[data-arms='shh'] { --ar: 152deg; }
+.kid[data-arms='raise'] .kid__arm--r { animation: kid-eager 0.5s ease-in-out infinite alternate; }
+
+/* acts */
+.kid--sleep .kid__head { transform: rotate(16deg) translateY(10px); }
+.kid--sleep .kid__whole { animation: kid-breathe 3.6s ease-in-out infinite; }
+.kid--dance .kid__whole { animation: kid-dance 0.5s ease-in-out infinite alternate; }
+.kid--dance { --al: 130deg; --ar: -60deg; }
+.kid--hiccup .kid__whole { animation: kid-hiccup 1.1s ease-out infinite; }
+.kid--jump .kid__whole { animation: kid-jump 0.6s cubic-bezier(0.3, 1.4, 0.5, 1) infinite; }
+.kid--bounce .kid__whole { animation: kid-jump 0.5s cubic-bezier(0.3, 1.4, 0.5, 1) 2; }
+.kid--squat .kid__upper { transform: translateY(26px) rotate(0deg); }
+.kid--squat { --al: -10deg; --ar: 10deg; }
+.kid--squat .kid__legs { transform-origin: 100px 288px; transform: scaleY(0.55); transition: transform 0.35s; }
+.kid--walk .kid__whole { animation: kid-walk 0.36s ease-in-out infinite alternate; }
+.kid--shy .kid__head { transform: rotate(-10deg); }
+.kid--shy { --al: -30deg; --ar: 30deg; }
+.kid--wobble .kid__whole { animation: kid-wobble 0.7s ease-in-out infinite alternate; }
+
+@keyframes kid-breathe {
+  0%, 100% { transform: scale(var(--kid-size, 1)); }
+  50% { transform: scale(calc(var(--kid-size, 1) * 1.015), calc(var(--kid-size, 1) * 0.985)); }
+}
+@keyframes kid-blink {
+  0%, 94%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+@keyframes kid-talk { from { transform: scaleY(0.35); } to { transform: scaleY(1.1); } }
+@keyframes kid-wave { from { transform: rotate(-150deg); } to { transform: rotate(-115deg); } }
+@keyframes kid-eager { from { transform: rotate(-172deg); } to { transform: rotate(-150deg); } }
+@keyframes kid-dance {
+  from { transform: scale(var(--kid-size, 1)) rotate(-9deg) translateY(0); }
+  to { transform: scale(var(--kid-size, 1)) rotate(9deg) translateY(-10px); }
+}
+@keyframes kid-hiccup {
+  0%, 30%, 100% { transform: scale(var(--kid-size, 1)) translateY(0); }
+  10% { transform: scale(var(--kid-size, 1)) translateY(-16px); }
+}
+@keyframes kid-jump {
+  0%, 100% { transform: scale(var(--kid-size, 1)) translateY(0); }
+  45% { transform: scale(var(--kid-size, 1)) translateY(-50px); }
+}
+@keyframes kid-walk {
+  from { transform: scale(var(--kid-size, 1)) translateY(0) rotate(-4deg); }
+  to { transform: scale(var(--kid-size, 1)) translateY(-8px) rotate(4deg); }
+}
+@keyframes kid-wobble {
+  from { transform: scale(var(--kid-size, 1)) rotate(-7deg); }
+  to { transform: scale(var(--kid-size, 1)) rotate(7deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kid__whole, .kid__eyes, .kid__talk, .kid__arm { animation: none !important; }
+}

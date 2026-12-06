@@ -232,6 +232,19 @@ export const sfx = {
     tone(freq, 1.6, 'sine', 0.12)
     tone(freq * 6.27, 0.2, 'sine', 0.018)
   },
+  /** School hand-bell: ding-ding-ding (pass how many rings). */
+  bell: (rings = 3) => {
+    for (let i = 0; i < rings; i++) {
+      const d = i * 0.28
+      ;[1, 2.76, 5.4].forEach((k, j) => tone(vary(1) * 880 * k, 0.9, 'sine', [0.16, 0.06, 0.025][j], d))
+    }
+  },
+  /** Coach's whistle (a trill). */
+  whistle: () => tone(2400, 0.6, 'sine', 0.12, 0, undefined, { vib: [28, 160], attack: 0.03 }),
+  /** Two hand claps. */
+  clap: () => [0, 0.22].forEach((d) => noise(0.09, 1600, 900, 0.9, 0.35, d)),
+  /** Chalk on the board. */
+  chalk: () => noise(0.08, vary(4200), 3000, 6, 0.05, 0, 'bandpass', 0.01),
   tada: () => {
     tone(392, 0.1, 'triangle', 0.1)
     tone(523.25, 0.1, 'triangle', 0.1, 0.1)

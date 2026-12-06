@@ -147,11 +147,66 @@ export function speak(text: string, opts: SpeakOptions = {}): Promise<void> {
 
 export function stopSpeaking() {
   generation++
+  for (const a of extras.splice(0)) a.pause()
   if (audio) {
     audio.pause()
     audio = null
   }
   if ('speechSynthesis' in window) speechSynthesis.cancel()
+}
+
+// ---------- children's voices ----------
+
+// Chorus copies that play alongside `audio`, stopped together with it.
+const extras: HTMLAudioElement[] = []
+
+function playKidClip(src: string, gen: number, rate: number, voices: number): Promise<boolean> {
+  return new Promise((resolve) => {
+    if (gen !== generation) return resolve(true)
+    const make = (r: number) => {
+      const a = new Audio(`${import.meta.env.BASE_URL}${src}`)
+      a.preservesPitch = false // faster = higher: sounds like a child
+      a.playbackRate = r
+      return a
+    }
+    const lead = make(rate)
+    audio = lead
+    let settled = false
+    const done = (ok: boolean) => {
+      if (settled) return
+      settled = true
+      if (audio === lead) audio = null
+      resolve(ok)
+    }
+    lead.onended = () => done(true)
+    lead.onerror = () => done(false)
+    lead.onpause = () => done(true)
+    lead.play().catch(() => done(false))
+    for (let i = 1; i < voices; i++) {
+      const a = make(rate * (1 + (i % 2 ? 0.05 : -0.04) * Math.ceil(i / 2)))
+      a.volume = 0.55
+      extras.push(a)
+      window.setTimeout(() => gen === generation && void a.play().catch(() => {}), 40 + i * 55)
+    }
+  })
+}
+
+/**
+ * Says a line as a child would: the narrator's clip played a little faster and
+ * higher. `voices` > 1 makes a whole class chorus ("Good mor-ning, tea-cher!").
+ */
+export async function sayKid(what: Sayable, { voices = 1, rate = 1.14, lang }: { voices?: number; rate?: number; lang?: Lang } = {}): Promise<void> {
+  stopSpeaking()
+  const gen = generation
+  const chosen = lang ?? getLang()
+  for (const part of flatten(what)) {
+    if (gen !== generation) return
+    const { text, l, clip } = clipKey(part, chosen)
+    if (!text) continue
+    if (clip && (await playKidClip(clip, gen, rate, voices))) continue
+    if (gen !== generation) return
+    await speakDevice(text, l, 1, 1.7)
+  }
 }
 
 /** True once at least one narrator clip has been generated (for the credit line). */
