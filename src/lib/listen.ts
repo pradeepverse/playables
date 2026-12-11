@@ -14,7 +14,7 @@ import { getLang, getSttKey, type Lang } from './settings'
 
 export type ListenResult =
   /** The child made a sound. `text` is set when speech-to-text understood it. */
-  | { heard: true; text?: string }
+  | { heard: true; text?: string; audio?: Blob }
   /** Nothing loud enough before `maxMs` (or listening was stopped). */
   | { heard: false; reason: 'quiet' | 'stopped' }
   /** No microphone, or permission refused. Fall back to tapping. */
@@ -27,6 +27,10 @@ export type ListenOptions = {
   threshold?: number
   /** Called ~30×/s with the current loudness 0–1, e.g. to animate a mic. */
   onLevel?: (level: number) => void
+  /** Also keep the recording (returned as `audio`, never uploaded unless a key is set), e.g. to play it back. */
+  record?: boolean
+  /** Once they start talking, stop after this long even without a pause. Default 6s. */
+  maxTalkMs?: number
 }
 
 export const STT_MODEL = 'scribe_v1' // ElevenLabs speech-to-text model id
@@ -103,7 +107,7 @@ export async function listenForWords(opts: ListenOptions & { lang?: Lang } = {})
 }
 
 async function run(
-  { maxMs = 8000, threshold = 0.06, onLevel, lang }: ListenOptions & { lang?: Lang },
+  { maxMs = 8000, threshold = 0.06, onLevel, lang, record = false, maxTalkMs = 6000 }: ListenOptions & { lang?: Lang },
   transcribe: boolean,
 ): Promise<ListenResult> {
   stopListening()
@@ -112,7 +116,7 @@ async function run(
 
   let recorder: MediaRecorder | null = null
   const chunks: Blob[] = []
-  if (transcribe) {
+  if ((transcribe || record) && typeof MediaRecorder !== 'undefined') {
     try {
       recorder = new MediaRecorder(s.stream)
       recorder.ondataavailable = (e) => e.data.size && chunks.push(e.data)
@@ -140,7 +144,7 @@ async function run(
       if (heardAt) {
         // Sounds-only: done as soon as we heard them. Words: wait for a pause
         // (0.9s of quiet) or a 6s cap, so we capture the whole word.
-        if (!recorder || now - lastLoud > 900 || now - heardAt > 6000) finish('heard')
+        if (!recorder || now - lastLoud > 900 || now - heardAt > maxTalkMs) finish('heard')
       } else if (now - started > maxMs) finish('quiet')
     }, 33)
     const finish = (r: 'heard' | 'quiet' | 'stopped') => {
@@ -163,8 +167,10 @@ async function run(
 
   if (outcome !== 'heard') return { heard: false, reason: outcome }
   if (!audio) return { heard: true }
+  const kept = record ? audio : undefined
+  if (!transcribe) return { heard: true, audio: kept }
   const text = await transcribeClip(audio, lang ?? getLang()).catch(() => undefined)
-  return { heard: true, text }
+  return { heard: true, text, audio: kept }
 }
 
 /** Sends a recording to ElevenLabs speech-to-text. Throws with the API's message on failure. */

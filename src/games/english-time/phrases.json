@@ -1,0 +1,17 @@
+{
+  "$comment": "Instructions, in English or Tamil (parent's choice). Everything she learns to say is in days.ts / lessons.phrases.json and stays English.",
+  "title": { "en": "English Time!", "ta": "ஆங்கில நேரம்!" },
+  "pickDay": { "en": "Which day shall we play? Tap a picture!", "ta": "எந்த நாள் விளையாடலாம்? ஒரு படத்தைத் தொடு!" },
+  "yourTurn": { "en": "Your turn! Say it!", "ta": "உன் முறை! சொல்லு!" },
+  "together": { "en": "Let's say it together!", "ta": "சேர்ந்து சொல்லலாம்!" },
+  "tapThumb": { "en": "Say it, then tap the thumb!", "ta": "சொல்லிட்டு, கட்டை விரலைத் தொடு!" },
+  "tapPic": { "en": "Tap the picture!", "ta": "படத்தைத் தொடு!" },
+  "tryAnother": { "en": "Hmm, try another one!", "ta": "ம்ம், வேற ஒண்ணைத் தொடு!" },
+  "iHeard": { "en": "I heard you!", "ta": "நீ சொன்னது கேட்டுச்சு!" },
+  "singAlong": { "en": "Now you sing your part!", "ta": "இப்போ உன் பாட்டைப் பாடு!" },
+  "tapAction": { "en": "Do the action with me!", "ta": "என்னோட சேர்ந்து செய்!" },
+  "pickSticker": { "en": "You did it! Pick a sticker!", "ta": "நீ செஞ்சுட்ட! ஒரு ஸ்டிக்கர் எடு!" },
+  "listenShow": { "en": "Listen to your show!", "ta": "உன் ஷோவைக் கேளு!" },
+  "dayDone": { "en": "English time is finished! See you tomorrow!", "ta": "இன்னைக்கு ஆங்கில நேரம் முடிஞ்சது! நாளைக்குப் பார்க்கலாம்!" },
+  "manySentences": { "en": "You said so many sentences today!", "ta": "இன்னைக்கு நிறைய வாக்கியம் சொன்ன!" }
+}

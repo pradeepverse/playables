@@ -9,6 +9,7 @@ import peekabooPhrases from './peekaboo-house/phrases.json'
 import workshopPhrases from './thathas-workshop/phrases.json'
 import fencePhrases from './fence-and-tiles/phrases.json'
 import classPhrases from './my-class/phrases.json'
+import englishPhrases from './english-time/phrases.json'
 
 export type GameInfo = {
   /** URL slug: the game is played at /play/<id>. Never change it once shipped. */
@@ -111,6 +112,17 @@ export const games: GameInfo[] = [
     skills: ['How things work', 'Cause and effect', 'Machines at home', 'Doing things in order'],
     color: '#b8e2c8',
     component: lazy(() => import('./thathas-workshop/ThathasWorkshop')),
+  },
+  {
+    id: 'english-time',
+    title: 'English Time!',
+    names: englishPhrases.title,
+    emoji: '🗣️',
+    minAge: 4,
+    maxAge: 7,
+    skills: ['Speaking English', 'Full sentences', 'Confidence', 'Asking questions', 'Storytelling'],
+    color: '#c8f0ff',
+    component: lazy(() => import('./english-time/EnglishTime')),
   },
   {
     id: 'my-class',

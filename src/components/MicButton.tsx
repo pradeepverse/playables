@@ -15,8 +15,13 @@ export default function MicButton({
   onResult,
   words = true,
   maxMs = 8000,
+  record = false,
+  maxTalkMs,
   className = '',
 }: {
+  /** keep the recording in `onResult`'s `audio` (for playing it back) */
+  record?: boolean
+  maxTalkMs?: number
   startKey?: number
   onResult: (r: ListenResult) => void
   /** true: listenForWords (gives a transcript when a key is set); false: any sound. */
@@ -41,6 +46,8 @@ export default function MicButton({
     const listen = words ? listenForWords : listenForSound
     const r = await listen({
       maxMs,
+      record,
+      maxTalkMs,
       onLevel: (l) => {
         smooth = smooth * 0.6 + l * 0.4
         ref.current?.style.setProperty('--lvl', smooth.toFixed(3))
@@ -54,7 +61,7 @@ export default function MicButton({
       setHeard((h) => h + 1)
     }
     if (r.heard || r.reason !== 'stopped') resultRef.current(r)
-  }, [words, maxMs])
+  }, [words, maxMs, record, maxTalkMs])
 
   // Start only when startKey changes after mount (not for the value it mounted with).
   const seenKey = useRef(startKey)
