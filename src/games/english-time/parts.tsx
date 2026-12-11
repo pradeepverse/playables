@@ -1,17 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import Confetti from '../../components/Confetti'
-import MicButton from '../../components/MicButton'
 import { say } from '../../lib/speech'
 import { sfx } from '../../lib/sound'
 import { pick } from '../../lib/random'
 import p from './phrases.json'
-import { GREET_TURNS, KILI, NAME, PRAISE, PRAISE_SHORT, SONG_KILI, SONG_ME, type Day } from './days'
+import { GREET_TURNS, KILI, NAME, PRAISE, PRAISE_SHORT, SONG_KILI, type Day } from './days'
 import { Talk } from './engines'
-import { SayIt, useAlive, useRoom, wait } from './room'
+import { PicButton, useAlive, useListen, useRoom, wait } from './room'
+import { isQuestion, kiliAnswers, norm, type Opt } from './talk'
 
 type Done = { onDone: () => void }
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
 
-// ---------------- 1. Hello song + greeting ----------------
+// ---------------- 1. Hello song, then she sings back, then a real "how are you" chat ----------------
+
+const SING: Opt = { pic: '🎵', keys: [] }
 
 export function Hello({ onDone }: Done) {
   const room = useRoom()
@@ -19,6 +22,14 @@ export function Hello({ onDone }: Done) {
   const [phase, setPhase] = useState<'kili' | 'me' | 'greet'>('kili')
   const [line, setLine] = useState(-1)
   const [acting, setActing] = useState(0)
+
+  const L = useListen(async (h) => {
+    room.hop()
+    sfx.sparkle()
+    await room.kiliSay(h.quiet ? KILI.okayLater : KILI.lovelySong)
+    if (alive.current) setPhase('greet')
+    return 'next'
+  })
 
   useEffect(() => {
     void (async () => {
@@ -32,8 +43,8 @@ export function Hello({ onDone }: Done) {
         await room.kiliSay(SONG_KILI[n].line)
       }
       if (!alive.current) return
-      await say(p.singAlong)
-      if (alive.current) setPhase('me')
+      setPhase('me')
+      void L.ask(KILI.singToMe, [SING])
     })()
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -46,18 +57,21 @@ export function Hello({ onDone }: Done) {
   if (phase === 'greet') return <Talk turns={GREET_TURNS(new Date().getHours())} onDone={onDone} />
   if (phase === 'me')
     return (
-      <div className="et-stage">
-        <SayIt line={SONG_ME.map((s) => s.line)} pic="🎵" onDone={() => setPhase('greet')} />
+      <div className="et-stage et-song">
+        <div className="et-grid">
+          <PicButton pic="🎵" size="l" onTap={() => L.tap(SING)} hint={L.hint} />
+        </div>
+        {L.mic}
       </div>
     )
   const cur = SONG_KILI[line]
   return (
     <div className="et-stage et-song">
-      <div className="et-song__lines">
+      <div className="et-song__acts">
         {SONG_KILI.map((s, n) => (
-          <p key={s.line} className={n === line ? 'on' : n < line ? 'past' : ''}>
-            {s.act} {s.line}
-          </p>
+          <span key={s.line} className={n === line ? 'on' : n < line ? 'past' : ''}>
+            {s.act}
+          </span>
         ))}
       </div>
       {cur && (
@@ -69,76 +83,65 @@ export function Hello({ onDone }: Done) {
   )
 }
 
-// ---------------- 3. New words + sentence of the day ----------------
+// ---------------- 3. New words: Kili shows a picture and asks "What is this?" ----------------
 
 export function Words({ day, onDone }: { day: Day } & Done) {
   const room = useRoom()
   const alive = useAlive()
   const [i, setI] = useState(-1)
-  const [said, setSaid] = useState<boolean[]>(() => day.words.map(() => false))
-  const [micKey, setMicKey] = useState(0)
-  const [sentence, setSentence] = useState(-1)
-  const busy = useRef(true)
+  const [got, setGot] = useState<boolean[]>(() => day.words.map(() => false))
+  const iRef = useRef(0)
+  const opts = useMemo<Opt[]>(() => day.words.map((w) => ({ pic: w.pic, keys: [w.word, `${w.word}s`] })), [day])
 
-  const show = async (n: number) => {
+  const show = (n: number, first = false) => {
     setI(n)
-    busy.current = true
-    await room.kiliSay(day.words[n].word)
-    if (!alive.current) return
-    busy.current = false
-    setMicKey((k) => k + 1)
+    iRef.current = n
+    void L.ask(first ? KILI.newWords : n === 1 ? KILI.andThis : KILI.whatIsThis, [opts[n]])
   }
-  useEffect(() => {
-    void (async () => {
-      await room.kiliSay(KILI.newWords)
-      if (alive.current) void show(0)
-    })()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(() => show(0, true), []) // eslint-disable-line react-hooks/exhaustive-deps
 
-  const got = async (n: number) => {
-    if (busy.current || n !== i) {
-      // Tapping any card says its word again.
-      if (!busy.current) void room.kiliSay(day.words[n].word)
-      return
-    }
-    busy.current = true
-    sfx.chime()
-    room.spoke()
-    setSaid((s) => s.map((v, j) => v || j === n))
-    await room.kiliSay(pick(PRAISE_SHORT))
-    if (!alive.current) return
-    if (n + 1 < day.words.length) return void show(n + 1)
-    await room.kiliSay(KILI.sentence)
-    if (alive.current) setSentence(0)
-  }
+  const L = useListen(
+    async (h) => {
+      const n = iRef.current
+      const w = day.words[n].word
+      const named = !h.tapped && h.opt?.pic === day.words[n].pic
+      let line: string | string[]
+      if (named) line = [`Yes! ${cap(w)}!`, pick(PRAISE_SHORT)]
+      else if (h.text && isQuestion(h.text) && !norm(h.text).includes(norm(w))) line = ['Good question!', `This is… ${w}!`]
+      else if (h.text) line = h.text.trim().split(/\s+/).length <= 3 ? `${cap(h.text.trim())}? Ooh! We call this… ${w}!` : `Ooh! We call this… ${w}!`
+      else if (h.tapped || h.quiet) line = `This is… ${w}!`
+      else line = [`${cap(w)}!`, pick(PRAISE_SHORT)]
+      if (named || (!h.tapped && !h.quiet)) sfx.chime()
+      setGot((g) => g.map((v, j) => v || j === n))
+      room.hop()
+      await room.kiliSay(line)
+      if (!alive.current) return 'next'
+      if (n + 1 < day.words.length) show(n + 1)
+      else onDone()
+      return 'next'
+    },
+    { maxQuiet: 1 },
+  )
 
-  if (sentence >= 0)
-    return (
-      <div className="et-stage">
-        <SayIt
-          key={sentence}
-          line={day.sentence}
-          pic={day.icon}
-          onDone={() => onDone()}
-        />
-      </div>
-    )
   return (
     <div className="et-stage et-words">
       <div className="et-wordcards">
         {day.words.map((w, n) => (
-          <button key={w.word} className={`et-word ${n === i ? 'et-word--on' : ''} ${said[n] ? 'et-word--said' : ''}`} onClick={() => void got(n)}>
+          <button
+            key={w.word}
+            className={`et-word ${n === i ? 'et-word--on' : ''} ${got[n] ? 'et-word--said' : ''} ${n === i && L.hint ? 'et-pulse' : ''}`}
+            onClick={() => (n === i ? L.tap(opts[n]) : got[n] && void room.kiliSay(w.word))}
+          >
             <span className="et-word__pic">{w.pic}</span>
-            <span className="et-word__text">{w.word}</span>
           </button>
         ))}
       </div>
-      <MicButton startKey={micKey} words={false} maxMs={6000} onResult={(r) => r.heard && void got(i)} />
+      {L.mic}
     </div>
   )
 }
 
-// ---------------- 5. Show time: on stage, alone, recorded; then a sticker ----------------
+// ---------------- 5. Show time: Kili asks, she answers on stage (recorded); then a sticker ----------------
 
 const STICKERS = ['🦄', '🌈', '🦋', '🌸', '🍭', '🐬', '🚀', '👑', '🐼', '🍓', '⭐', '🎀']
 
@@ -150,28 +153,50 @@ export function Show({ day, onDone }: { day: Day; onDone: (sticker: string) => v
   const [sticker, setSticker] = useState<string | null>(null)
   const clips = useRef<Blob[]>([])
   const urls = useRef<string[]>([])
+  const iRef = useRef(0)
   const [playing, setPlaying] = useState(false)
+
+  const askItem = (n: number) => {
+    setI(n)
+    iRef.current = n
+    void L.ask(day.show[n].ask, [{ pic: day.show[n].pic, keys: [] }])
+  }
+
+  const L = useListen(
+    async (h) => {
+      if (h.audio) clips.current.push(h.audio)
+      const line = h.quiet ? KILI.okayLater : h.text && isQuestion(h.text) ? kiliAnswers(h.text) : h.tapped ? pick(PRAISE_SHORT) : pick(PRAISE)
+      if (!h.quiet) {
+        sfx.clap()
+        room.hop()
+      }
+      await room.kiliSay(line)
+      if (!alive.current) return 'next'
+      const n = iRef.current
+      if (n + 1 < day.show.length) {
+        askItem(n + 1)
+        return 'next'
+      }
+      setPhase('clap')
+      sfx.fanfare()
+      ;[0, 250, 500, 750, 1000].forEach((d) => window.setTimeout(() => sfx.clap(), d))
+      await room.kiliSay([KILI.clap, pick(PRAISE)])
+      if (!alive.current) return 'next'
+      await say(p.pickSticker)
+      if (alive.current) setPhase('sticker')
+      return 'next'
+    },
+    { record: true },
+  )
 
   useEffect(() => {
     void (async () => {
       sfx.bell(2)
-      await room.kiliSay([KILI.showTime, KILI.byYourself])
-      if (alive.current) setI(0)
+      await room.kiliSay(KILI.showTime)
+      if (alive.current) askItem(0)
     })()
     return () => urls.current.forEach((u) => URL.revokeObjectURL(u))
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const next = async (audio?: Blob) => {
-    if (audio) clips.current.push(audio)
-    if (i + 1 < day.show.length) return setI(i + 1)
-    setPhase('clap')
-    sfx.fanfare()
-    ;[0, 250, 500, 750, 1000].forEach((d) => window.setTimeout(() => sfx.clap(), d))
-    await room.kiliSay([KILI.clap, pick(PRAISE)])
-    if (!alive.current) return
-    await say(p.pickSticker)
-    if (alive.current) setPhase('sticker')
-  }
 
   const choose = async (s: string) => {
     if (sticker) return
@@ -206,18 +231,26 @@ export function Show({ day, onDone }: { day: Day; onDone: (sticker: string) => v
     void room.kiliSay(pick(PRAISE))
   }
 
+  const item = day.show[i]
   return (
     <div className="et-stage et-showtime">
       <div className="et-curtain et-curtain--l" />
       <div className="et-curtain et-curtain--r" />
       <div className="et-spot" />
-      {phase === 'lines' && i >= 0 && (
-        <SayIt key={i} line={day.show[i].say} pic={day.show[i].pic} model={false} record big onDone={(a) => void next(a)} />
+      {phase === 'lines' && item && (
+        <div className="et-sayit et-sayit--big">
+          <div className="et-grid">
+            <PicButton pic={item.pic} size="l" onTap={() => L.tap({ pic: item.pic, keys: [] })} hint={L.hint} />
+          </div>
+          {L.mic}
+        </div>
       )}
       {phase === 'lines' && i >= 0 && (
         <div className="et-showdots">
           {day.show.map((_, n) => (
-            <span key={n} className={n < i ? 'on' : n === i ? 'now' : ''}>⭐</span>
+            <span key={n} className={n < i ? 'on' : n === i ? 'now' : ''}>
+              ⭐
+            </span>
           ))}
         </div>
       )}
@@ -234,12 +267,12 @@ export function Show({ day, onDone }: { day: Day; onDone: (sticker: string) => v
             <div className="et-after">
               <span className="et-after__sticker">{sticker}</span>
               {clips.current.length > 0 && (
-                <button className="et-btn" onClick={() => void playBack()} disabled={playing}>
-                  {playing ? '🔊' : '▶️'} <span>{playing ? '…' : 'My show'}</span>
+                <button className="et-btn" onClick={() => void playBack()} disabled={playing} aria-label="Hear my show">
+                  {playing ? '🔊' : '▶️'}
                 </button>
               )}
-              <button className="et-btn et-btn--go et-pulse" onClick={() => onDone(sticker)}>
-                🗺️ <span>Done!</span>
+              <button className="et-btn et-btn--go et-pulse" onClick={() => onDone(sticker)} aria-label="Back to the map">
+                🗺️
               </button>
             </div>
           )}

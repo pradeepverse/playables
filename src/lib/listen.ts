@@ -14,7 +14,7 @@ import { getLang, getSttKey, type Lang } from './settings'
 
 export type ListenResult =
   /** The child made a sound. `text` is set when speech-to-text understood it. */
-  | { heard: true; text?: string; audio?: Blob }
+  | { heard: true; text?: string; audio?: Blob; alts?: string[] }
   /** Nothing loud enough before `maxMs` (or listening was stopped). */
   | { heard: false; reason: 'quiet' | 'stopped' }
   /** No microphone, or permission refused. Fall back to tapping. */
@@ -208,4 +208,108 @@ export function saidAny(text: string | undefined, answers: string[]): boolean {
   const norm = (s: string) => ` ${s.toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ').trim()} `
   const said = norm(text)
   return answers.some((a) => said.includes(norm(a)))
+}
+
+// ---------------- real conversation: what did they say? ----------------
+
+type Recognition = {
+  lang: string
+  interimResults: boolean
+  maxAlternatives: number
+  continuous: boolean
+  onresult: ((e: { results: ArrayLike<ArrayLike<{ transcript: string }> & { isFinal: boolean }> }) => void) | null
+  onerror: ((e: { error: string }) => void) | null
+  onend: (() => void) | null
+  onspeechstart: (() => void) | null
+  start: () => void
+  stop: () => void
+  abort: () => void
+}
+
+function recognitionCtor(): (new () => Recognition) | null {
+  const w = window as unknown as Record<string, unknown>
+  return (w.SpeechRecognition ?? w.webkitSpeechRecognition ?? null) as (new () => Recognition) | null
+}
+
+/** Can listenForSpeech understand words (browser speech recognition, or an ElevenLabs key)? */
+export function speechSupported(): boolean {
+  return canTranscribe() || !!recognitionCtor()
+}
+
+/**
+ * Listens for one spoken answer and returns what was said in `text` (plus other
+ * guesses in `alts`), for games where a character answers the child.
+ * Uses ElevenLabs when a parent set a key, otherwise the browser's own speech
+ * recognition (Chrome / Safari send the audio to Google / Apple to transcribe).
+ * With neither, or offline, it still resolves `{ heard: true }` on any sound.
+ */
+export async function listenForSpeech(opts: ListenOptions & { lang?: Lang } = {}): Promise<ListenResult> {
+  if (canTranscribe()) return listenForWords(opts)
+  const Ctor = recognitionCtor()
+  if (!Ctor) return listenForSound(opts)
+  stopListening()
+  const { maxMs = 8000, onLevel, maxTalkMs = 8000 } = opts
+  const lang = opts.lang ?? getLang()
+  const outcome = await new Promise<ListenResult | 'fallback'>((resolve) => {
+    let rec: Recognition
+    try {
+      rec = new Ctor()
+    } catch {
+      return resolve('fallback')
+    }
+    rec.lang = lang === 'ta' ? 'ta-IN' : 'en-IN'
+    rec.interimResults = true
+    rec.maxAlternatives = 3
+    rec.continuous = false
+    let best = ''
+    let alts: string[] = []
+    let spoke = false
+    let done = false
+    let pulse = 0
+    const pulser = window.setInterval(() => onLevel?.(spoke ? 0.25 + 0.35 * Math.abs(Math.sin(pulse++ / 3)) : 0.05), 60)
+    let giveUp = window.setTimeout(() => rec.abort(), maxMs)
+    const finish = (r: ListenResult | 'fallback') => {
+      if (done) return
+      done = true
+      window.clearInterval(pulser)
+      window.clearTimeout(giveUp)
+      stopCurrent = null
+      onLevel?.(0)
+      resolve(r)
+    }
+    stopCurrent = () => {
+      rec.abort()
+      finish({ heard: false, reason: 'stopped' })
+    }
+    rec.onspeechstart = () => {
+      spoke = true
+      window.clearTimeout(giveUp)
+      giveUp = window.setTimeout(() => rec.stop(), maxTalkMs)
+    }
+    rec.onresult = (e) => {
+      spoke = true
+      const parts: string[] = []
+      const more: string[] = []
+      for (let i = 0; i < e.results.length; i++) {
+        const r = e.results[i]
+        parts.push(r[0]?.transcript ?? '')
+        for (let j = 1; j < r.length; j++) more.push(r[j].transcript)
+      }
+      best = parts.join(' ').replace(/\s+/g, ' ').trim()
+      alts = more
+    }
+    rec.onerror = (e) => {
+      if (e.error === 'not-allowed' || e.error === 'audio-capture') finish({ heard: false, reason: 'no-mic' })
+      else if (e.error === 'network' || e.error === 'service-not-allowed' || e.error === 'language-not-supported') finish('fallback')
+      else if (e.error === 'aborted') finish(best ? { heard: true, text: best, alts } : { heard: false, reason: 'quiet' })
+      // 'no-speech' and others: onend decides
+    }
+    rec.onend = () => finish(best ? { heard: true, text: best, alts } : spoke ? { heard: true } : { heard: false, reason: 'quiet' })
+    try {
+      rec.start()
+    } catch {
+      finish('fallback')
+    }
+  })
+  return outcome === 'fallback' ? listenForSound(opts) : outcome
 }

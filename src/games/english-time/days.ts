@@ -9,16 +9,20 @@
 
 export const NAME = 'Nithu'
 
-/** A picture choice: tap it, then say its sentence. */
+/** A picture she can say or tap. `say` is what it means (never shown); Kili recasts it. */
 export type Choice = { pic: string; say: string; right?: boolean }
 
 export type Turn =
   /** Kili (the parrot buddy) says a line. `as` swaps Kili's face for a role, e.g. 👵 on the phone. */
   | { kili: string; pic?: string; mood?: 'sad' | 'surprised'; as?: string }
-  /** She says this sentence (Kili models it first). */
-  | { me: string; pic?: string }
-  /** She picks an answer, then says it. */
-  | { pick: Choice[] }
+  /**
+   * Her turn to talk, in her own words. `me` is only what she might say (never
+   * shown or read out): it helps Kili understand her and recast a tapped picture.
+   * `cue` is Kili's prompt when Kili hasn't just asked her something.
+   */
+  | { me: string; pic?: string; cue?: string }
+  /** Her turn; the pictures are tap-or-say hints (no text). */
+  | { pick: Choice[]; cue?: string }
 
 /** Where a hidden toy is, drawn around a box. */
 export type Place = 'in' | 'on' | 'under' | 'near' | 'behind'
@@ -31,7 +35,7 @@ export type Round = {
   /** Show a toy in / on / under a box. */
   place?: Place
   choices: Choice[]
-  /** What she says once she's found it. */
+  /** Kili's reply once she's found it (her own words are echoed instead when she said a sentence). */
   answer: string
 }
 
@@ -48,12 +52,10 @@ export type Day = {
   title: string
   icon: string
   words: { word: string; pic: string }[]
-  /** The sentence pattern of the day, as model sentences. */
-  sentence: string[]
   warm: Step
   main: Step[]
-  /** Show time: she says these alone (picture cues). */
-  show: { pic: string; say: string }[]
+  /** Show time: Kili asks, she answers on stage (picture cues), recorded. */
+  show: { pic: string; ask: string }[]
   /** Friday: a bigger show, recorded */
   big?: boolean
 }
@@ -83,7 +85,6 @@ export const DAYS: Day[] = [
       { word: 'school', pic: '🏫' },
       { word: 'friend', pic: '🧑‍🤝‍🧑' },
     ],
-    sentence: [`My name is ${NAME}.`, 'I am five years old.'],
     warm: {
       kind: 'actions',
       title: 'Simon Says',
@@ -117,9 +118,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '📛', say: `My name is ${NAME}.` },
-      { pic: '5️⃣', say: 'I am five years old.' },
-      { pic: '♟️', say: 'I like chess and piano.' },
+      { pic: '📛', ask: 'What is your name?' },
+      { pic: '5️⃣', ask: 'How old are you?' },
+      { pic: '♟️', ask: 'What do you like to play?' },
     ],
   },
   {
@@ -134,7 +135,6 @@ export const DAYS: Day[] = [
       { word: 'grandma', pic: '👵' },
       { word: 'grandpa', pic: '👴' },
     ],
-    sentence: ['This is my father.', 'He is tall.'],
     warm: {
       kind: 'choose',
       title: 'Mirror Me',
@@ -159,9 +159,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '👩', say: 'This is my mother.' },
-      { pic: '👨', say: 'This is my father.' },
-      { pic: '👵', say: 'This is my grandma.' },
+      { pic: '👩', ask: 'Who is this?' },
+      { pic: '👨', ask: 'And who is this?' },
+      { pic: '👵', ask: 'Who is this?' },
     ],
   },
   {
@@ -175,7 +175,6 @@ export const DAYS: Day[] = [
       { word: 'eyes', pic: '👀' },
       { word: 'ears', pic: '👂' },
     ],
-    sentence: ['I have two eyes.', 'I can see with my eyes.'],
     warm: {
       kind: 'actions',
       title: 'Head, Shoulders, Knees and Toes',
@@ -217,9 +216,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '👀', say: 'I can see with my eyes.' },
-      { pic: '👏', say: 'I can clap with my hands.' },
-      { pic: '🏃', say: 'I can run with my legs.' },
+      { pic: '👀', ask: 'What can you do with your eyes?' },
+      { pic: '👏', ask: 'What can you do with your hands?' },
+      { pic: '🏃', ask: 'What can you do with your legs?' },
     ],
   },
   {
@@ -233,7 +232,6 @@ export const DAYS: Day[] = [
       { word: 'favourite', pic: '⭐' },
       { word: 'colour', pic: '🎨' },
     ],
-    sentence: ['I like dosa.', "I don't like bitter gourd."],
     warm: {
       kind: 'yesno',
       title: 'Yes or No?',
@@ -279,9 +277,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🫓', say: 'I like dosa.' },
-      { pic: '♟️', say: 'I like chess.' },
-      { pic: '🥒', say: "I don't like bitter gourd." },
+      { pic: '🫓', ask: 'Do you like dosa?' },
+      { pic: '♟️', ask: 'What else do you like?' },
+      { pic: '🥒', ask: 'What don\'t you like?' },
     ],
   },
   {
@@ -296,7 +294,6 @@ export const DAYS: Day[] = [
       { word: 'crayon', pic: '🖍️' },
       { word: 'poster', pic: '🖼️' },
     ],
-    sentence: ['Hello everyone!', 'This is my family.'],
     warm: {
       kind: 'choose',
       title: 'Magic Bag',
@@ -340,10 +337,10 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '👋', say: `Hello everyone! My name is ${NAME}.` },
-      { pic: '👨‍👩‍👧', say: 'I am five years old. This is my family.' },
-      { pic: '♟️', say: 'I like chess and piano.' },
-      { pic: '🩷', say: 'My favourite colour is pink. Thank you!' },
+      { pic: '👋', ask: 'Say hello to everyone! What is your name?' },
+      { pic: '👨‍👩‍👧', ask: 'Tell us about your family!' },
+      { pic: '♟️', ask: 'What do you like to do?' },
+      { pic: '🩷', ask: 'What is your favourite colour?' },
     ],
   },
 
@@ -359,7 +356,6 @@ export const DAYS: Day[] = [
       { word: 'bathroom', pic: '🛁' },
       { word: 'balcony', pic: '🌇' },
     ],
-    sentence: ['This is the kitchen.', 'We cook in the kitchen.'],
     warm: {
       kind: 'choose',
       title: 'Freeze Dance',
@@ -389,9 +385,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🍳', say: 'This is the kitchen. We cook here.' },
-      { pic: '🛏️', say: 'This is the bedroom. We sleep here.' },
-      { pic: '🛋️', say: 'This is the hall. We sit here.' },
+      { pic: '🍳', ask: 'What is this room?' },
+      { pic: '🛏️', ask: 'And this room?' },
+      { pic: '🛋️', ask: 'What do we do here?' },
     ],
   },
   {
@@ -405,7 +401,6 @@ export const DAYS: Day[] = [
       { word: 'near', pic: '↔️' },
       { word: 'behind', pic: '🫣' },
     ],
-    sentence: ['The ball is under the table.'],
     warm: {
       kind: 'choose',
       title: 'In, on, under',
@@ -430,8 +425,8 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🛏️', say: 'The king is under the pillow.' },
-      { pic: '📦', say: 'The ball is in the box.' },
+      { pic: '🛏️', ask: 'Where is the king?' },
+      { pic: '📦', ask: 'Where is the ball?' },
     ],
   },
   {
@@ -445,7 +440,6 @@ export const DAYS: Day[] = [
       { word: 'tomato', pic: '🍅' },
       { word: 'onion', pic: '🧅' },
     ],
-    sentence: ['It is yellow.', 'It is sweet.'],
     warm: {
       kind: 'choose',
       title: 'Magic Bag',
@@ -464,7 +458,7 @@ export const DAYS: Day[] = [
         intro: 'You are the shopkeeper! I am coming to buy vegetables.',
         look: 'shop',
         turns: [
-          { me: 'Good morning! What do you want?', pic: '🏪' },
+          { me: 'Good morning! What do you want?', pic: '🏪', cue: 'Ding dong! A customer is at your shop. Talk to me, shopkeeper!' },
           { kili: 'Good morning! Can I have two tomatoes, please?', pic: '🍅' },
           { me: 'Here you are. Ten rupees, please.', pic: '🪙' },
           { kili: 'Here you go. Thank you!' },
@@ -475,9 +469,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🥭', say: 'This is a mango.' },
-      { pic: '💛', say: 'It is yellow.' },
-      { pic: '😋', say: 'It is sweet.' },
+      { pic: '🥭', ask: 'What is this?' },
+      { pic: '💛', ask: 'What colour is it?' },
+      { pic: '😋', ask: 'How does it taste?' },
     ],
   },
   {
@@ -491,7 +485,6 @@ export const DAYS: Day[] = [
       { word: 'pour', pic: '🫗' },
       { word: 'stir', pic: '🥄' },
     ],
-    sentence: ['I am washing the apple.'],
     warm: {
       kind: 'actions',
       title: 'Mirror Me',
@@ -517,9 +510,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🚰', say: 'I am washing the apple.' },
-      { pic: '🥣', say: 'I am mixing the fruits.' },
-      { pic: '😋', say: 'I am eating. Yummy!' },
+      { pic: '🚰', ask: 'What are you doing?' },
+      { pic: '🥣', ask: 'And now what are you doing?' },
+      { pic: '😋', ask: 'What are you doing now?' },
     ],
   },
   {
@@ -534,7 +527,6 @@ export const DAYS: Day[] = [
       { word: 'finally', pic: '🏁' },
       { word: 'bowl', pic: '🥣' },
     ],
-    sentence: ['First, I wash the fruits.', 'Finally, I eat it!'],
     warm: {
       kind: 'choose',
       title: 'I Spy',
@@ -573,10 +565,10 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '👋', say: `Hello friends! Welcome to ${NAME}'s Kitchen.` },
-      { pic: '🥗', say: 'Today I am making fruit salad.' },
-      { pic: '🚰', say: 'First, I wash the fruits. Next, Amma cuts them.' },
-      { pic: '😋', say: 'Then, I mix them. Finally, I eat it! Bye-bye!' },
+      { pic: '👋', ask: 'Say hello to your viewers!' },
+      { pic: '🥗', ask: 'What are you making today?' },
+      { pic: '🚰', ask: 'What do you do first?' },
+      { pic: '😋', ask: 'What do you do then?' },
     ],
   },
 
@@ -593,7 +585,6 @@ export const DAYS: Day[] = [
       { word: 'excited', pic: '🤩' },
       { word: 'scared', pic: '😨' },
     ],
-    sentence: ['I feel happy because I am playing.'],
     warm: {
       kind: 'choose',
       title: 'Mirror Me',
@@ -625,8 +616,8 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '😀', say: 'Today I feel happy because I am playing.' },
-      { pic: '🤩', say: 'I feel excited because it is show time!' },
+      { pic: '😀', ask: 'How do you feel today? Why?' },
+      { pic: '🤩', ask: 'How do you feel about show time?' },
     ],
   },
   {
@@ -641,7 +632,6 @@ export const DAYS: Day[] = [
       { word: 'sing', pic: '🎤' },
       { word: 'climb', pic: '🧗' },
     ],
-    sentence: ['I can jump.', "I can't fly yet!"],
     warm: {
       kind: 'actions',
       title: 'Freeze Dance',
@@ -680,9 +670,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🦘', say: 'I can jump.' },
-      { pic: '💃', say: 'I can dance.' },
-      { pic: '🏊', say: "I can't swim yet!" },
+      { pic: '🦘', ask: 'What can you do?' },
+      { pic: '💃', ask: 'What else can you do?' },
+      { pic: '🏊', ask: 'Can you swim?' },
     ],
   },
   {
@@ -696,7 +686,6 @@ export const DAYS: Day[] = [
       { word: 'move', pic: '➡️' },
       { word: 'win', pic: '🏆' },
     ],
-    sentence: ['I am the king.', 'It is my turn.'],
     warm: {
       kind: 'actions',
       title: 'Simon Says, chess moves',
@@ -725,18 +714,18 @@ export const DAYS: Day[] = [
         title: 'Chess Talk',
         intro: 'Let us play chess and talk!',
         turns: [
-          { me: 'It is my turn. I am moving my knight.', pic: '♞' },
+          { me: 'It is my turn. I am moving my knight.', pic: '♞', cue: 'Your turn! Which piece are you moving?' },
           { kili: 'Oh no! My bishop is in danger!', mood: 'surprised', pic: '♝' },
-          { me: 'Check! Your king must move.', pic: '♚' },
+          { me: 'Check! Your king must move.', pic: '♚', cue: 'What will you do now?' },
           { kili: 'Good game! Who won?' },
           { me: "I won! Let's play again!", pic: '🏆' },
         ],
       },
     ],
     show: [
-      { pic: '♞', say: 'This is the knight.' },
-      { pic: '🐴', say: 'The knight jumps like the letter L.' },
-      { pic: '❤️', say: 'It is my favourite piece!' },
+      { pic: '♞', ask: 'Which chess piece do you like?' },
+      { pic: '🐴', ask: 'How does the knight move?' },
+      { pic: '❤️', ask: 'Why do you like it?' },
     ],
   },
   {
@@ -750,7 +739,6 @@ export const DAYS: Day[] = [
       { word: 'saw', pic: '👀' },
       { word: 'slept', pic: '😴' },
     ],
-    sentence: ['Yesterday I played with my friends.'],
     warm: {
       kind: 'talk',
       title: 'Hot Potato Ball',
@@ -779,9 +767,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🏫', say: 'Yesterday I went to school.' },
-      { pic: '⚽', say: 'I played with my friends.' },
-      { pic: '🍚', say: 'I ate lemon rice.' },
+      { pic: '🏫', ask: 'Where did you go yesterday?' },
+      { pic: '⚽', ask: 'What did you play?' },
+      { pic: '🍚', ask: 'What did you eat?' },
     ],
   },
   {
@@ -796,7 +784,6 @@ export const DAYS: Day[] = [
       { word: 'night', pic: '🌙' },
       { word: 'today', pic: '📅' },
     ],
-    sentence: ['Today I went to school.', 'Now I feel happy.'],
     warm: {
       kind: 'choose',
       title: 'Picture Talk',
@@ -821,10 +808,10 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '👋', say: 'Good evening everyone!' },
-      { pic: '🏫', say: 'Today I went to school. I played with my friend.' },
-      { pic: '🎹', say: 'In the evening, I practised piano.' },
-      { pic: '😊', say: 'Now I feel happy and tired. Thank you!' },
+      { pic: '👋', ask: 'Say good evening to everyone!' },
+      { pic: '🏫', ask: 'What did you do today?' },
+      { pic: '🎹', ask: 'What did you do in the evening?' },
+      { pic: '😊', ask: 'How do you feel now?' },
     ],
   },
 
@@ -840,7 +827,6 @@ export const DAYS: Day[] = [
       { word: 'parrot', pic: '🦜' },
       { word: 'monkey', pic: '🐒' },
     ],
-    sentence: ['The elephant is big.', 'It lives in the forest.'],
     warm: {
       kind: 'actions',
       title: 'Animal Walk',
@@ -866,9 +852,9 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🐘', say: 'My favourite animal is the elephant.' },
-      { pic: '🩶', say: 'It is big and grey.' },
-      { pic: '🌳', say: 'It has a long trunk. It lives in the forest.' },
+      { pic: '🐘', ask: 'What is your favourite animal?' },
+      { pic: '🩶', ask: 'What does it look like?' },
+      { pic: '🌳', ask: 'Where does it live?' },
     ],
   },
   {
@@ -882,7 +868,6 @@ export const DAYS: Day[] = [
       { word: 'temple', pic: '🛕' },
       { word: 'bus stop', pic: '🚏' },
     ],
-    sentence: ['I go to the park to play.'],
     warm: {
       kind: 'choose',
       title: 'I Spy on the street',
@@ -917,8 +902,8 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🛝', say: 'I go to the park to play.' },
-      { pic: '🏪', say: 'I go to the shop to buy fruits.' },
+      { pic: '🛝', ask: 'Why do you go to the park?' },
+      { pic: '🏪', ask: 'Why do you go to the shop?' },
     ],
   },
   {
@@ -932,19 +917,18 @@ export const DAYS: Day[] = [
       { word: 'why', pic: '🤔' },
       { word: 'how', pic: '🌈' },
     ],
-    sentence: ['What is your name?', 'Where is the ball?'],
     warm: {
       kind: 'talk',
       title: 'Telephone Talk',
       intro: 'Ring ring! Call Kili and ask questions!',
       look: 'phone',
       turns: [
-        { me: 'Hello! How are you?', pic: '📞' },
-        { kili: 'I am fine, thank you!' },
+        { kili: 'Ring ring! Hello? Who is calling?' },
+        { me: 'Hello Kili! How are you?', pic: '📞' },
+        { kili: 'Ask me a question!' },
         { me: 'What are you doing?', pic: '❓' },
-        { kili: 'I am eating a mango.', pic: '🥭' },
+        { kili: 'Ask me another question!' },
         { me: 'Where are you?', pic: '📍' },
-        { kili: 'I am in the tree!', pic: '🌳' },
       ],
     },
     main: [
@@ -954,20 +938,19 @@ export const DAYS: Day[] = [
         intro: 'You are the reporter! Interview Kili with your mic.',
         look: 'mic',
         turns: [
-          { me: 'Hello, what is your name?', pic: '🎤' },
-          { kili: 'My name is Kili.' },
-          { me: 'What do you like to eat?', pic: '❓' },
-          { kili: 'I like to eat mangoes.', pic: '🥭' },
-          { me: 'Why do you like mangoes?', pic: '🤔' },
-          { kili: 'Because they are sweet and yummy! Thank you, reporter!' },
+          { me: 'Hello, what is your name?', pic: '🎤', cue: 'Hello, reporter! Ask me your first question!' },
+          { me: 'What do you like to eat?', pic: '🥭', cue: 'Ask me another question!' },
+          { me: 'Why do you like mangoes?', pic: '🤔', cue: 'Ask me one more!' },
+          { me: 'Who is your friend?', pic: '🙋', cue: 'One last question!' },
+          { kili: 'Thank you, reporter! What a great interview!' },
         ],
       },
     ],
     show: [
-      { pic: '❓', say: 'What is your name?' },
-      { pic: '📍', say: 'Where do you live?' },
-      { pic: '🙋', say: 'Who is your friend?' },
-      { pic: '🤔', say: 'Why do you like mangoes?' },
+      { pic: '❓', ask: 'Ask everyone a question!' },
+      { pic: '📍', ask: 'Ask another question!' },
+      { pic: '🙋', ask: 'Ask one more question!' },
+      { pic: '🤔', ask: 'And one last question!' },
     ],
   },
   {
@@ -981,7 +964,6 @@ export const DAYS: Day[] = [
       { word: 'water', pic: '💧' },
       { word: 'thirsty', pic: '🥵' },
     ],
-    sentence: ['First… then… finally…'],
     warm: {
       kind: 'choose',
       title: 'Magic Bag',
@@ -1025,10 +1007,10 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🐦‍⬛', say: 'Once upon a time, there was a thirsty crow.' },
-      { pic: '🏺', say: 'He saw a pot with a little water.' },
-      { pic: '🪨', say: 'He put stones in the pot.' },
-      { pic: '😋', say: 'Finally, he drank the water!' },
+      { pic: '🐦‍⬛', ask: 'Tell the story! How does it start?' },
+      { pic: '🏺', ask: 'What did the crow see?' },
+      { pic: '🪨', ask: 'What did he do?' },
+      { pic: '😋', ask: 'And finally?' },
     ],
   },
   {
@@ -1043,7 +1025,6 @@ export const DAYS: Day[] = [
       { word: 'everyone', pic: '👨‍👩‍👧‍👦' },
       { word: 'welcome', pic: '🤗' },
     ],
-    sentence: ['Welcome to my Big Show!'],
     warm: {
       kind: 'yesno',
       title: 'Yes or No?',
@@ -1070,13 +1051,13 @@ export const DAYS: Day[] = [
       },
     ],
     show: [
-      { pic: '🎭', say: 'Hello everyone! Welcome to my Big Show.' },
-      { pic: '👧', say: `My name is ${NAME}. I am five years old.` },
-      { pic: '🥗', say: 'Today I am making fruit salad. First, I wash the fruits.' },
-      { pic: '🥣', say: 'Then, I mix them. Finally, I eat it!' },
-      { pic: '🐦‍⬛', say: 'Now a story. A thirsty crow saw a pot.' },
-      { pic: '🪨', say: 'He put stones in the pot. Finally, he drank the water!' },
-      { pic: '🙏', say: 'Thank you, everyone!' },
+      { pic: '🎭', ask: 'Say hello to everyone!' },
+      { pic: '👧', ask: 'Tell everyone about you!' },
+      { pic: '🥗', ask: 'What do you make in your cooking show?' },
+      { pic: '🥣', ask: 'And then?' },
+      { pic: '🐦‍⬛', ask: 'Now tell a story!' },
+      { pic: '🪨', ask: 'What happened next?' },
+      { pic: '🙏', ask: 'Say thank you to everyone!' },
     ],
   },
 ]
@@ -1090,13 +1071,6 @@ export const SONG_KILI: { line: string; act: string }[] = [
   { line: 'Time for English talking, time for English talking!', act: '🗣️' },
   { line: 'Clap, clap, clap! Clap, clap, clap!', act: '👏' },
 ]
-export const SONG_ME: { line: string; act: string }[] = [
-  { line: 'Hello Kili, hello Kili!', act: '👋' },
-  { line: 'I am fine! I am fine!', act: '👍' },
-  { line: 'Ready for my lesson, ready for my lesson!', act: '📚' },
-  { line: 'Yes, I am! Yes, I am!', act: '🦘' },
-]
-
 export const GREET = {
   morning: `Good morning, ${NAME}! How are you today?`,
   afternoon: `Good afternoon, ${NAME}! How are you today?`,
@@ -1111,7 +1085,7 @@ export const GREET_TURNS = (hour: number): Turn[] => [
 
 /** Praise effort, not perfection. */
 export const PRAISE = [
-  'You tried a big sentence. Super!',
+  'You talk so well. Super!',
   'Wow! Lovely English!',
   'Super speaking!',
   `Great talking, ${NAME}!`,
@@ -1126,22 +1100,36 @@ export const PRAISE_SHORT = ['Good!', 'Yes!', 'Super!', 'Lovely!', 'Wow!']
 export const KILI = {
   simonOops: "Oops! Simon didn't say! Ha ha!",
   simonGood: "Good! Simon didn't say!",
-  simonSwap: 'Now you are Simon! Tap a move and say it!',
+  simonSwap: 'Now you are Simon! Tell me what to do!',
+  simonMore: 'Tell me another one, Simon!',
+  simonNoSimon: "Ha ha! You didn't say Simon says! I stay still!",
   simonDid: 'I did it! You are a great Simon!',
-  thinkAgain: 'Hmm, think again!',
+  thinkAgain: 'Hmm, look again!',
   yesOrNo: 'Yes or no?',
-  whatFirst: 'What happens first?',
+  whatFirst: 'What do we do first?',
   whatNext: 'What happens next?',
+  comesLater: 'Ooh, that comes later! What comes now?',
   rollIt: 'Roll the cube!',
+  whatDidYouDo: 'Look! What did you do?',
   freeze: 'Freeze!',
-  newWords: 'New words today!',
-  sentence: 'Now our sentence!',
+  newWords: 'New words today! Tell me, what is this?',
+  whatIsThis: 'What is this?',
+  andThis: 'And this one?',
   hello: 'Hello song time!',
+  singToMe: 'Now you sing hello to me!',
+  lovelySong: 'What a lovely song! Thank you!',
   showTime: 'Show time! The stage is yours, star!',
-  byYourself: 'Say it all by yourself!',
   clap: 'Everybody is clapping for you!',
   certificate: `${NAME}, you are a Super English Speaker! Hooray!`,
+  listening: 'I am listening! Tell me!',
+  tellOrTap: 'You can tell me, or tap a picture!',
+  okayLater: "That's okay! Let's go on.",
+  whichOne: 'Hmm! Which picture is it?',
+  tapIt: 'Lovely! Now tap that picture!',
+  yourTurn: 'Your turn to talk!',
 }
 
+/** When she gives Kili an order Kili didn't catch. */
+export const simonHelp = (items: { call: string }[]) => `Hmm! Tell me: ${items.map((x) => x.call.split(',')[0]).join(', or ')}!`
 export const simonLine = (call: string) => `Simon says ${call}!`
 export const plainLine = (call: string) => `${call[0].toUpperCase()}${call.slice(1)}!`

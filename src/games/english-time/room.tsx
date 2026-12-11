@@ -1,12 +1,11 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react'
 import Character from '../../components/chennai/Character'
 import MicButton from '../../components/MicButton'
-import { say, textOf, type Sayable } from '../../lib/speech'
+import { stopSpeaking, textOf, type Sayable } from '../../lib/speech'
 import { sfx } from '../../lib/sound'
-import { pick } from '../../lib/random'
-import type { ListenResult } from '../../lib/listen'
-import { PRAISE } from './days'
-import p from './phrases.json'
+import { stopListening, type ListenResult } from '../../lib/listen'
+import { KILI } from './days'
+import { matchOpt, type Opt } from './talk'
 
 export type KiliLook = { talking: boolean; mood?: 'sad' | 'surprised'; as?: string; bubble?: string; hop: number }
 
@@ -54,114 +53,124 @@ export function Kili({ look }: { look: KiliLook }) {
   )
 }
 
-type Lines = string | string[]
-const asList = (l: Lines) => (Array.isArray(l) ? l : [l])
+export type Heard = {
+  /** What she said (when speech recognition understood it). */
+  text?: string
+  alts?: string[]
+  /** The picture she named or tapped. */
+  opt?: Opt
+  /** She tapped this picture instead of talking. */
+  tapped?: Opt
+  /** Show time: her recording. */
+  audio?: Blob
+  /** She stayed quiet even after Kili's nudges. */
+  quiet?: boolean
+}
+/** next: the engine moves on · again: listen again · wait: wait for a tap (or a mic tap) */
+export type Verdict = 'next' | 'again' | 'wait'
 
 /**
- * The heart of the game: she says a sentence out loud.
- * Kili models it, then the mic listens. Any voice counts (no right or wrong);
- * if it stays quiet, they say it together, and the 👍 always lets her go on.
+ * A real conversation turn: Kili asks, the mic opens by itself, and whatever
+ * she says goes to `onAnswer`, which decides Kili's reply. Pictures are a tap
+ * alternative. If she's quiet, Kili nudges (never a failure), then lets her tap.
  */
-export function SayIt({
-  line,
-  pic,
-  onDone,
-  model = true,
-  record = false,
-  big = false,
-  intro,
-}: {
-  line: Lines
-  pic?: string
-  onDone: (audio?: Blob) => void
-  /** Kili says it first (false on show time: she tries alone first). */
-  model?: boolean
-  record?: boolean
-  big?: boolean
-  intro?: Sayable
-}) {
+export function useListen(onAnswer: (h: Heard) => Promise<Verdict>, { maxQuiet = 2, record = false }: { maxQuiet?: number; record?: boolean } = {}) {
   const room = useRoom()
   const alive = useAlive()
   const [micKey, setMicKey] = useState(0)
-  const [heardText, setHeardText] = useState<string | null>(null)
-  const [thumb, setThumb] = useState(false)
-  const [done, setDone] = useState(false)
-  const tries = useRef(0)
-  const finished = useRef(false)
-  const lines = asList(line)
+  const [heard, setHeard] = useState<string | null>(null)
+  const [hint, setHint] = useState(false)
+  const opts = useRef<Opt[]>([])
+  const phase = useRef<'asking' | 'open' | 'answering'>('asking')
+  const quiet = useRef(0)
+  const answerRef = useRef(onAnswer)
+  answerRef.current = onAnswer
 
-  useEffect(() => {
-    void (async () => {
-      if (intro) await room.kiliSay(intro)
-      if (!alive.current) return
-      if (model) {
-        await room.kiliSay(lines)
-        if (!alive.current) return
-        await say(p.yourTurn)
-      }
-      if (alive.current) setMicKey((k) => k + 1)
-      window.setTimeout(() => alive.current && setThumb(true), 2500)
-    })()
-  }, []) // eslint-disable-line react-hooks/exhaustive-deps
-
-  const finish = async (audio?: Blob) => {
-    if (finished.current) return
-    finished.current = true
-    setDone(true)
-    sfx.sparkle()
-    room.spoke()
-    room.hop()
-    await room.kiliSay(pick(PRAISE))
-    if (alive.current) onDone(audio)
+  const open = () => {
+    phase.current = 'open'
+    // Next tick: the mic may be mounting in this same render, and it only starts on a key change after mount.
+    window.setTimeout(() => alive.current && setMicKey((k) => k + 1), 40)
   }
 
-  const heard = async (r: ListenResult) => {
-    if (finished.current || !alive.current) return
+  const ask = async (line?: Sayable, o: Opt[] = [], look?: { mood?: 'sad' | 'surprised'; as?: string }) => {
+    phase.current = 'asking'
+    opts.current = o
+    quiet.current = 0
+    setHeard(null)
+    setHint(false)
+    if (line) await room.kiliSay(line, look)
+    if (alive.current) open()
+  }
+
+  const answer = async (h: Heard) => {
+    phase.current = 'answering'
+    const v = await answerRef.current(h)
+    if (!alive.current || phase.current !== 'answering') return
+    if (v === 'again') open()
+    else if (v === 'wait') {
+      phase.current = 'open'
+      setHint(true)
+    }
+  }
+
+  const onMic = async (r: ListenResult) => {
+    if (phase.current === 'answering' || !alive.current) return
     if (r.heard) {
-      if (r.text) setHeardText(r.text)
-      return void finish(r.audio)
+      room.spoke()
+      if (r.text) setHeard(r.text)
+      const opt = matchOpt([r.text, ...(r.alts ?? [])], opts.current)
+      return void answer({ text: r.text, alts: r.alts, opt, audio: r.audio })
     }
-    if (r.reason === 'no-mic') return setThumb(true)
-    tries.current++
-    if (tries.current <= 1) {
-      await say(p.together)
-      if (!alive.current) return
-      await room.kiliSay(lines)
-      if (alive.current) setMicKey((k) => k + 1)
-    } else {
-      setThumb(true)
-      void say(p.tapThumb)
+    if (r.reason === 'no-mic') {
+      phase.current = 'open'
+      setHint(true)
+      return
     }
+    quiet.current++
+    if (quiet.current <= maxQuiet) {
+      phase.current = 'asking'
+      if (quiet.current > 1 || maxQuiet === 1) setHint(true)
+      await room.kiliSay(quiet.current === 1 ? KILI.listening : KILI.tellOrTap)
+      if (alive.current) open()
+      return
+    }
+    setHint(true)
+    void answer({ quiet: true })
   }
 
-  return (
-    <div className={`et-sayit ${big ? 'et-sayit--big' : ''} ${done ? 'et-sayit--done' : ''}`}>
-      <div className="et-card">
-        {pic && <span className="et-card__pic">{pic}</span>}
-        <div className="et-card__text">
-          {lines.map((l) => (
-            <p key={l}>{l}</p>
-          ))}
+  const tap = (o: Opt) => {
+    if (phase.current === 'answering') return
+    stopListening()
+    stopSpeaking()
+    sfx.pop()
+    void answer({ tapped: o, opt: o })
+  }
+
+  const mic = (
+    <div className="et-microw">
+      <MicButton
+        startKey={micKey}
+        speech={!record}
+        words={record}
+        record={record}
+        maxMs={9000}
+        maxTalkMs={record ? 12000 : 8000}
+        onResult={(r) => void onMic(r)}
+      />
+      {heard && (
+        <div className="et-heard" key={heard}>
+          🗣️ {heard}
         </div>
-        <button className="et-iconbtn et-card__hear" aria-label="Hear it" onClick={() => void room.kiliSay(lines)}>
-          🔊
-        </button>
-      </div>
-      {heardText && <div className="et-heard">🗣️ “{heardText}”</div>}
-      <div className="et-sayit__row">
-        <MicButton startKey={micKey} words maxMs={9000} maxTalkMs={record ? 12000 : 8000} record={record} onResult={(r) => void heard(r)} />
-        <button className={`et-thumb ${thumb ? 'et-thumb--show' : ''}`} aria-label="I said it" onClick={() => void finish()}>
-          👍
-        </button>
-      </div>
+      )}
     </div>
   )
+  return { ask, tap, open, mic, hint, setHint }
 }
 
 /** A big picture button that wiggles when it's not the one. */
-export function PicButton({ pic, label, onTap, state, size = 'm' }: { pic: string; label?: string; onTap: () => void; state?: 'right' | 'wrong' | 'dim'; size?: 's' | 'm' | 'l' }) {
+export function PicButton({ pic, label, onTap, state, size = 'm', hint = false }: { pic: string; label?: string; onTap: () => void; state?: 'right' | 'wrong' | 'dim'; size?: 's' | 'm' | 'l'; hint?: boolean }) {
   return (
-    <button className={`et-pic et-pic--${size} ${state ? `et-pic--${state}` : ''}`} onClick={onTap}>
+    <button className={`et-pic et-pic--${size} ${state ? `et-pic--${state}` : ''} ${hint && !state ? 'et-pulse' : ''}`} onClick={onTap}>
       <span className="et-pic__emoji">{pic}</span>
       {label && <span className="et-pic__label">{label}</span>}
     </button>

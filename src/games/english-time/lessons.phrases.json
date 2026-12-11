@@ -1,63 +1,267 @@
 {
- "$comment": "Generated from days.ts by gen-phrases.mjs. English on purpose (it is English time), so no Tamil.",
- "l_c180d4c8": {
-  "en": "Hello Nithu, hello Nithu!",
+ "$comment": "Generated from days.ts and talk.ts by gen-phrases.mjs. English on purpose (it is English time), so no Tamil.",
+ "l_78565800": {
+  "en": "I am listening! Tell me!",
   "ta": ""
  },
- "l_a03d19ad": {
-  "en": "How are you? How are you?",
+ "l_1e04302d": {
+  "en": "You can tell me, or tap a picture!",
   "ta": ""
  },
- "l_fd911bb7": {
-  "en": "Time for English talking, time for English talking!",
+ "l_984f4bd8": {
+  "en": "Hmm! Which picture is it?",
   "ta": ""
  },
- "l_544a3594": {
-  "en": "Clap, clap, clap! Clap, clap, clap!",
+ "l_b7660feb": {
+  "en": "That's okay! Let's go on.",
   "ta": ""
  },
- "l_b7251b10": {
-  "en": "Hello Kili, hello Kili!",
+ "l_6090edff": {
+  "en": "Lovely! Now tap that picture!",
   "ta": ""
  },
- "l_8babcc24": {
-  "en": "I am fine! I am fine!",
+ "l_43393fb8": {
+  "en": "Your turn to talk!",
   "ta": ""
  },
- "l_fe897d7c": {
-  "en": "Ready for my lesson, ready for my lesson!",
+ "l_236e028e": {
+  "en": "Hmm, look again!",
   "ta": ""
  },
- "l_e9847e55": {
-  "en": "Yes, I am! Yes, I am!",
+ "l_9ee56c69": {
+  "en": "Yes or no?",
   "ta": ""
  },
- "l_0fd86e0b": {
-  "en": "Good morning, Nithu! How are you today?",
+ "l_e42ce777": {
+  "en": "Good!",
   "ta": ""
  },
- "l_d41f4e21": {
-  "en": "Good afternoon, Nithu! How are you today?",
+ "l_ee33f374": {
+  "en": "Yes!",
   "ta": ""
  },
- "l_4b33b685": {
-  "en": "Good evening, Nithu! How are you today?",
+ "l_2725114f": {
+  "en": "Super!",
   "ta": ""
  },
- "l_290fa268": {
-  "en": "I am fine, thank you. How are you?",
+ "l_f71edd8d": {
+  "en": "Lovely!",
   "ta": ""
  },
- "l_b3f7a4b9": {
-  "en": "I am happy! Are you ready for English time?",
+ "l_bb4aa6a3": {
+  "en": "Wow!",
   "ta": ""
  },
- "l_4383d0ba": {
-  "en": "Yes, I am ready!",
+ "l_eb99a437": {
+  "en": "I see!",
   "ta": ""
  },
- "l_fa138ba5": {
-  "en": "You tried a big sentence. Super!",
+ "l_2a552401": {
+  "en": "Okay! Thank you for telling me!",
+  "ta": ""
+ },
+ "l_038b04a2": {
+  "en": "Oh no! Here is a big hug for you!",
+  "ta": ""
+ },
+ "l_2d266414": {
+  "en": "Aww. I am here with you!",
+  "ta": ""
+ },
+ "l_17565456": {
+  "en": "I love listening to you! You talk so well!",
+  "ta": ""
+ },
+ "l_c384ddee": {
+  "en": "Ooh, good question! Hmm… I think yes!",
+  "ta": ""
+ },
+ "l_a5399712": {
+  "en": "I love you too! You are my best friend!",
+  "ta": ""
+ },
+ "l_0fb1c9a2": {
+  "en": "You are welcome!",
+  "ta": ""
+ },
+ "l_253b7c5d": {
+  "en": "That's okay! Don't worry!",
+  "ta": ""
+ },
+ "l_77e796c9": {
+  "en": "Bye-bye! See you soon!",
+  "ta": ""
+ },
+ "l_ac66dd1e": {
+  "en": "Hello, hello! I am so happy to see you!",
+  "ta": ""
+ },
+ "l_6a11cf1a": {
+  "en": "My name is Kili! I am a green parrot.",
+  "ta": ""
+ },
+ "l_b7e1a6c8": {
+  "en": "I am very happy, thank you!",
+  "ta": ""
+ },
+ "l_2601006e": {
+  "en": "I am three years old!",
+  "ta": ""
+ },
+ "l_85df3df6": {
+  "en": "I am eating a mango! Yum yum!",
+  "ta": ""
+ },
+ "l_8afdbcd0": {
+  "en": "I like to eat mangoes and green chillies!",
+  "ta": ""
+ },
+ "l_7bb60fe1": {
+  "en": "I drink water from the river!",
+  "ta": ""
+ },
+ "l_d78de79b": {
+  "en": "I live in a big mango tree in Chennai!",
+  "ta": ""
+ },
+ "l_36c2a870": {
+  "en": "My favourite colour is green, like me!",
+  "ta": ""
+ },
+ "l_8751f56e": {
+  "en": "You are my best friend!",
+  "ta": ""
+ },
+ "l_46f0b5c2": {
+  "en": "Yes, I can fly! Whoosh!",
+  "ta": ""
+ },
+ "l_9b163e68": {
+  "en": "Yes! La la la! I love to sing!",
+  "ta": ""
+ },
+ "l_be10e271": {
+  "en": "Yes! Look, I am dancing!",
+  "ta": ""
+ },
+ "l_e02ce387": {
+  "en": "I like chess, but you are better at it!",
+  "ta": ""
+ },
+ "l_ee7ae3bd": {
+  "en": "I love to play hide and seek!",
+  "ta": ""
+ },
+ "l_1a2d87ce": {
+  "en": "I go to the tree school!",
+  "ta": ""
+ },
+ "l_e69e6abc": {
+  "en": "I sleep in my nest at night.",
+  "ta": ""
+ },
+ "l_6e2872be": {
+  "en": "Because they are sweet and yummy!",
+  "ta": ""
+ },
+ "l_8976b1a5": {
+  "en": "I like talking with you!",
+  "ta": ""
+ },
+ "l_4b4557d9": {
+  "en": "I am up in my tree!",
+  "ta": ""
+ },
+ "l_d1949d46": {
+  "en": "I am Kili, your parrot friend!",
+  "ta": ""
+ },
+ "l_52833931": {
+  "en": "Oops! Simon didn't say! Ha ha!",
+  "ta": ""
+ },
+ "l_c541a4f0": {
+  "en": "Good! Simon didn't say!",
+  "ta": ""
+ },
+ "l_55349bcc": {
+  "en": "Now you are Simon! Tell me what to do!",
+  "ta": ""
+ },
+ "l_02a5658c": {
+  "en": "Tell me another one, Simon!",
+  "ta": ""
+ },
+ "l_f3faf163": {
+  "en": "Ha ha! You didn't say Simon says! I stay still!",
+  "ta": ""
+ },
+ "l_18533d09": {
+  "en": "I did it! You are a great Simon!",
+  "ta": ""
+ },
+ "l_fe702d7b": {
+  "en": "What do we do first?",
+  "ta": ""
+ },
+ "l_4ef9217b": {
+  "en": "What happens next?",
+  "ta": ""
+ },
+ "l_b8938658": {
+  "en": "Ooh, that comes later! What comes now?",
+  "ta": ""
+ },
+ "l_48d3a12d": {
+  "en": "Roll the cube!",
+  "ta": ""
+ },
+ "l_71a4af7f": {
+  "en": "Look! What did you do?",
+  "ta": ""
+ },
+ "l_5dc0f6c1": {
+  "en": "Freeze!",
+  "ta": ""
+ },
+ "l_24bc8ac1": {
+  "en": "New words today! Tell me, what is this?",
+  "ta": ""
+ },
+ "l_dd8082be": {
+  "en": "What is this?",
+  "ta": ""
+ },
+ "l_028703cd": {
+  "en": "And this one?",
+  "ta": ""
+ },
+ "l_b9283da7": {
+  "en": "Hello song time!",
+  "ta": ""
+ },
+ "l_b1ea8f16": {
+  "en": "Now you sing hello to me!",
+  "ta": ""
+ },
+ "l_98143799": {
+  "en": "What a lovely song! Thank you!",
+  "ta": ""
+ },
+ "l_7de0f637": {
+  "en": "Show time! The stage is yours, star!",
+  "ta": ""
+ },
+ "l_cd03bccc": {
+  "en": "Everybody is clapping for you!",
+  "ta": ""
+ },
+ "l_8120b8ed": {
+  "en": "Nithu, you are a Super English Speaker! Hooray!",
+  "ta": ""
+ },
+ "l_f2eee952": {
+  "en": "You talk so well. Super!",
   "ta": ""
  },
  "l_af6c9e63": {
@@ -88,92 +292,40 @@
   "en": "Yes! Very good!",
   "ta": ""
  },
- "l_e42ce777": {
-  "en": "Good!",
+ "l_c180d4c8": {
+  "en": "Hello Nithu, hello Nithu!",
   "ta": ""
  },
- "l_ee33f374": {
-  "en": "Yes!",
+ "l_a03d19ad": {
+  "en": "How are you? How are you?",
   "ta": ""
  },
- "l_2725114f": {
-  "en": "Super!",
+ "l_fd911bb7": {
+  "en": "Time for English talking, time for English talking!",
   "ta": ""
  },
- "l_f71edd8d": {
-  "en": "Lovely!",
+ "l_544a3594": {
+  "en": "Clap, clap, clap! Clap, clap, clap!",
   "ta": ""
  },
- "l_bb4aa6a3": {
-  "en": "Wow!",
+ "l_0fd86e0b": {
+  "en": "Good morning, Nithu! How are you today?",
   "ta": ""
  },
- "l_52833931": {
-  "en": "Oops! Simon didn't say! Ha ha!",
+ "l_d41f4e21": {
+  "en": "Good afternoon, Nithu! How are you today?",
   "ta": ""
  },
- "l_c541a4f0": {
-  "en": "Good! Simon didn't say!",
+ "l_4b33b685": {
+  "en": "Good evening, Nithu! How are you today?",
   "ta": ""
  },
- "l_54e1d4eb": {
-  "en": "Now you are Simon! Tap a move and say it!",
+ "l_b3f7a4b9": {
+  "en": "I am happy! Are you ready for English time?",
   "ta": ""
  },
- "l_18533d09": {
-  "en": "I did it! You are a great Simon!",
-  "ta": ""
- },
- "l_55a7b791": {
-  "en": "Hmm, think again!",
-  "ta": ""
- },
- "l_9ee56c69": {
-  "en": "Yes or no?",
-  "ta": ""
- },
- "l_21a4e9c4": {
-  "en": "What happens first?",
-  "ta": ""
- },
- "l_4ef9217b": {
-  "en": "What happens next?",
-  "ta": ""
- },
- "l_48d3a12d": {
-  "en": "Roll the cube!",
-  "ta": ""
- },
- "l_5dc0f6c1": {
-  "en": "Freeze!",
-  "ta": ""
- },
- "l_aaa8d670": {
-  "en": "New words today!",
-  "ta": ""
- },
- "l_65a2a773": {
-  "en": "Now our sentence!",
-  "ta": ""
- },
- "l_b9283da7": {
-  "en": "Hello song time!",
-  "ta": ""
- },
- "l_7de0f637": {
-  "en": "Show time! The stage is yours, star!",
-  "ta": ""
- },
- "l_49675b32": {
-  "en": "Say it all by yourself!",
-  "ta": ""
- },
- "l_cd03bccc": {
-  "en": "Everybody is clapping for you!",
-  "ta": ""
- },
- "l_8120b8ed": {
-  "en": "Nithu, you are a Super English Speaker! Hooray!",
+ "l_4a86790c": {
+  "en": "Good question!",
   "ta": ""
  },
  "l_0af6ab69": {
@@ -288,120 +440,88 @@
   "en": "The Big Show",
   "ta": ""
  },
- "l_6ae99955": {
-  "en": "name",
+ "l_b8ef8eca": {
+  "en": "Yes! Name!",
   "ta": ""
  },
- "l_25b732b3": {
-  "en": "girl",
+ "l_f3c5d287": {
+  "en": "Name!",
   "ta": ""
  },
- "l_4db2c1df": {
-  "en": "five",
+ "l_916480af": {
+  "en": "This is… name!",
   "ta": ""
  },
- "l_655f83be": {
-  "en": "school",
+ "l_565b4cbe": {
+  "en": "Ooh! We call this… name!",
   "ta": ""
  },
- "l_e69867ca": {
-  "en": "friend",
+ "l_c516449b": {
+  "en": "Yes! Girl!",
   "ta": ""
  },
- "l_4a08daf4": {
-  "en": "My name is Nithu.",
+ "l_a4a8be6a": {
+  "en": "Girl!",
   "ta": ""
  },
- "l_d2474960": {
-  "en": "I am five years old.",
+ "l_4d926948": {
+  "en": "This is… girl!",
+  "ta": ""
+ },
+ "l_4ec25f56": {
+  "en": "Ooh! We call this… girl!",
+  "ta": ""
+ },
+ "l_c95ad315": {
+  "en": "Yes! Five!",
+  "ta": ""
+ },
+ "l_b4955662": {
+  "en": "Five!",
+  "ta": ""
+ },
+ "l_2587dbe0": {
+  "en": "This is… five!",
+  "ta": ""
+ },
+ "l_854c04ce": {
+  "en": "Ooh! We call this… five!",
+  "ta": ""
+ },
+ "l_2fefadb3": {
+  "en": "Yes! School!",
+  "ta": ""
+ },
+ "l_2b69ffc7": {
+  "en": "School!",
+  "ta": ""
+ },
+ "l_2eea23b8": {
+  "en": "This is… school!",
+  "ta": ""
+ },
+ "l_31063d22": {
+  "en": "Ooh! We call this… school!",
+  "ta": ""
+ },
+ "l_657fac64": {
+  "en": "Yes! Friend!",
+  "ta": ""
+ },
+ "l_a31c908c": {
+  "en": "Friend!",
+  "ta": ""
+ },
+ "l_52280b05": {
+  "en": "This is… friend!",
+  "ta": ""
+ },
+ "l_9a421af6": {
+  "en": "Ooh! We call this… friend!",
   "ta": ""
  },
  "l_3c7617e1": {
   "en": "Simon Says! Do it only when I say: Simon says!",
-  "ta": ""
- },
- "l_2b856479": {
-  "en": "Simon says jump!",
-  "ta": ""
- },
- "l_c19ab8d3": {
-  "en": "clap",
-  "ta": ""
- },
- "l_b896a795": {
-  "en": "I am clapping!",
-  "ta": ""
- },
- "l_271e9a56": {
-  "en": "jump",
-  "ta": ""
- },
- "l_cda49d23": {
-  "en": "I am jumping!",
-  "ta": ""
- },
- "l_16d02095": {
-  "en": "touch your nose",
-  "ta": ""
- },
- "l_791ff20b": {
-  "en": "I am touching my nose!",
-  "ta": ""
- },
- "l_6c88458c": {
-  "en": "Hot Potato Ball! When the music stops, answer my question!",
-  "ta": ""
- },
- "l_2bdc3b9f": {
-  "en": "Hello! My name is Kili. I am a parrot. Now your turn!",
-  "ta": ""
- },
- "l_02108269": {
-  "en": "Hello! My name is Nithu. I am five years old.",
-  "ta": ""
- },
- "l_25f35762": {
-  "en": "Wow! Do you go to school?",
-  "ta": ""
- },
- "l_869aa406": {
-  "en": "Yes, I go to school.",
-  "ta": ""
- },
- "l_8cfa5fd1": {
-  "en": "What do you like to play?",
-  "ta": ""
- },
- "l_62ae9e83": {
-  "en": "I like to play chess.",
-  "ta": ""
- },
- "l_cdc9205b": {
-  "en": "I like to play piano.",
-  "ta": ""
- },
- "l_8b13ffbc": {
-  "en": "I like to play ball.",
-  "ta": ""
- },
- "l_d2e10467": {
-  "en": "Are you a boy or a girl?",
-  "ta": ""
- },
- "l_f878bf93": {
-  "en": "I am a girl. I am a happy girl!",
-  "ta": ""
- },
- "l_56b4101b": {
-  "en": "Who is your best friend?",
-  "ta": ""
- },
- "l_fd4bf34e": {
-  "en": "My best friend is my school friend.",
-  "ta": ""
- },
- "l_fa264bfe": {
-  "en": "I like chess and piano.",
   "ta": ""
  },
  "l_4a80c1d2": {
@@ -412,8 +532,20 @@
   "en": "Clap!",
   "ta": ""
  },
+ "l_b896a795": {
+  "en": "I am clapping!",
+  "ta": ""
+ },
+ "l_2b856479": {
+  "en": "Simon says jump!",
+  "ta": ""
+ },
  "l_bb1a0e3b": {
   "en": "Jump!",
+  "ta": ""
+ },
+ "l_cda49d23": {
+  "en": "I am jumping!",
   "ta": ""
  },
  "l_12a9d8bb": {
@@ -424,36 +556,168 @@
   "en": "Touch your nose!",
   "ta": ""
  },
- "l_5116e406": {
-  "en": "mother",
+ "l_791ff20b": {
+  "en": "I am touching my nose!",
   "ta": ""
  },
- "l_32c8bbff": {
-  "en": "father",
+ "l_9567b65e": {
+  "en": "Hmm! Tell me: clap, or jump, or touch your nose!",
   "ta": ""
  },
- "l_1dd09baa": {
-  "en": "sister",
+ "l_6c88458c": {
+  "en": "Hot Potato Ball! When the music stops, answer my question!",
   "ta": ""
  },
- "l_d67cca5a": {
-  "en": "brother",
+ "l_2bdc3b9f": {
+  "en": "Hello! My name is Kili. I am a parrot. Now your turn!",
   "ta": ""
  },
- "l_88ebe8bf": {
-  "en": "grandma",
+ "l_2fe3c3bd": {
+  "en": "Hello! Your name is Nithu. You are five years old.",
   "ta": ""
  },
- "l_7f136523": {
-  "en": "grandpa",
+ "l_25f35762": {
+  "en": "Wow! Do you go to school?",
   "ta": ""
  },
- "l_a7090b83": {
-  "en": "This is my father.",
+ "l_fc1d2874": {
+  "en": "Yes, you go to school.",
   "ta": ""
  },
- "l_38737e01": {
-  "en": "He is tall.",
+ "l_8cfa5fd1": {
+  "en": "What do you like to play?",
+  "ta": ""
+ },
+ "l_6674f849": {
+  "en": "You like to play chess.",
+  "ta": ""
+ },
+ "l_a29e0e47": {
+  "en": "You like to play piano.",
+  "ta": ""
+ },
+ "l_faeff772": {
+  "en": "You like to play ball.",
+  "ta": ""
+ },
+ "l_d2e10467": {
+  "en": "Are you a boy or a girl?",
+  "ta": ""
+ },
+ "l_4bed38fa": {
+  "en": "You are a girl. You are a happy girl!",
+  "ta": ""
+ },
+ "l_56b4101b": {
+  "en": "Who is your best friend?",
+  "ta": ""
+ },
+ "l_fcb03d28": {
+  "en": "Your best friend is your school friend.",
+  "ta": ""
+ },
+ "l_21eb497b": {
+  "en": "What is your name?",
+  "ta": ""
+ },
+ "l_c0dcba11": {
+  "en": "How old are you?",
+  "ta": ""
+ },
+ "l_fb098202": {
+  "en": "Yes! Mother!",
+  "ta": ""
+ },
+ "l_39158e31": {
+  "en": "Mother!",
+  "ta": ""
+ },
+ "l_863171e1": {
+  "en": "This is… mother!",
+  "ta": ""
+ },
+ "l_7337731a": {
+  "en": "Ooh! We call this… mother!",
+  "ta": ""
+ },
+ "l_cb3c6a6d": {
+  "en": "Yes! Father!",
+  "ta": ""
+ },
+ "l_1f88a673": {
+  "en": "Father!",
+  "ta": ""
+ },
+ "l_fe89d6e2": {
+  "en": "This is… father!",
+  "ta": ""
+ },
+ "l_90aa5e35": {
+  "en": "Ooh! We call this… father!",
+  "ta": ""
+ },
+ "l_d60c0364": {
+  "en": "Yes! Sister!",
+  "ta": ""
+ },
+ "l_a7a392f5": {
+  "en": "Sister!",
+  "ta": ""
+ },
+ "l_a8caace7": {
+  "en": "This is… sister!",
+  "ta": ""
+ },
+ "l_2ae25d2c": {
+  "en": "Ooh! We call this… sister!",
+  "ta": ""
+ },
+ "l_19efcc73": {
+  "en": "Yes! Brother!",
+  "ta": ""
+ },
+ "l_b7665278": {
+  "en": "Brother!",
+  "ta": ""
+ },
+ "l_7c498753": {
+  "en": "This is… brother!",
+  "ta": ""
+ },
+ "l_be4b0bcc": {
+  "en": "Ooh! We call this… brother!",
+  "ta": ""
+ },
+ "l_697a805c": {
+  "en": "Yes! Grandma!",
+  "ta": ""
+ },
+ "l_902f7937": {
+  "en": "Grandma!",
+  "ta": ""
+ },
+ "l_724bbb5f": {
+  "en": "This is… grandma!",
+  "ta": ""
+ },
+ "l_7b45162b": {
+  "en": "Ooh! We call this… grandma!",
+  "ta": ""
+ },
+ "l_2bd4ebbc": {
+  "en": "Yes! Grandpa!",
+  "ta": ""
+ },
+ "l_51f0507d": {
+  "en": "Grandpa!",
+  "ta": ""
+ },
+ "l_c8c168b6": {
+  "en": "This is… grandpa!",
+  "ta": ""
+ },
+ "l_8b6fd19a": {
+  "en": "Ooh! We call this… grandpa!",
   "ta": ""
  },
  "l_44d6eb59": {
@@ -464,24 +728,24 @@
   "en": "Look at my face! Find the same face.",
   "ta": ""
  },
- "l_d9dc26f0": {
-  "en": "I am happy.",
+ "l_ff01717f": {
+  "en": "Yes! You are happy.",
   "ta": ""
  },
  "l_54a1f01e": {
   "en": "Now this face!",
   "ta": ""
  },
- "l_0e276ef1": {
-  "en": "I am sad.",
+ "l_6292affe": {
+  "en": "Yes! You are sad.",
   "ta": ""
  },
  "l_723e487c": {
   "en": "And this face!",
   "ta": ""
  },
- "l_deb7ead5": {
-  "en": "I am sleepy.",
+ "l_32d5cc4d": {
+  "en": "Yes! You are sleepy.",
   "ta": ""
  },
  "l_e0613553": {
@@ -492,64 +756,108 @@
   "en": "Who is this?",
   "ta": ""
  },
- "l_57b88d3d": {
-  "en": "This is my father. He is tall.",
+ "l_72b44813": {
+  "en": "Yes! This is your father. He is tall.",
   "ta": ""
  },
- "l_e86427f2": {
-  "en": "This is my mother. She is kind.",
+ "l_0209efb8": {
+  "en": "Yes! This is your mother. She is kind.",
   "ta": ""
  },
- "l_505bf2eb": {
-  "en": "This is my grandma. She is sweet.",
+ "l_8dbcd4ee": {
+  "en": "Yes! This is your Grandma. She is sweet.",
   "ta": ""
  },
- "l_0152f29f": {
-  "en": "This is my grandpa. He is funny.",
+ "l_49208c43": {
+  "en": "Yes! This is your grandpa. He is funny.",
   "ta": ""
  },
- "l_09b69650": {
-  "en": "This is my mother.",
+ "l_3c3661b1": {
+  "en": "And who is this?",
   "ta": ""
  },
- "l_be482441": {
-  "en": "This is my grandma.",
-  "ta": ""
- },
- "l_1a954628": {
-  "en": "head",
-  "ta": ""
- },
- "l_75fbb387": {
-  "en": "hands",
-  "ta": ""
- },
- "l_4ef3d80d": {
-  "en": "legs",
-  "ta": ""
- },
- "l_577edc67": {
-  "en": "eyes",
-  "ta": ""
- },
- "l_0c721df9": {
-  "en": "ears",
-  "ta": ""
- },
- "l_9b629eb1": {
-  "en": "I have two eyes.",
-  "ta": ""
- },
- "l_b6f5e594": {
-  "en": "I can see with my eyes.",
-  "ta": ""
- },
- "l_235e2a9d": {
-  "en": "Head, shoulders, knees and toes! Tap them fast!",
+ "l_10712d9a": {
+  "en": "Yes! Head!",
   "ta": ""
  },
  "l_9cc050e8": {
   "en": "Head!",
+  "ta": ""
+ },
+ "l_72712c3e": {
+  "en": "This is… head!",
+  "ta": ""
+ },
+ "l_90fa04fa": {
+  "en": "Ooh! We call this… head!",
+  "ta": ""
+ },
+ "l_7035fe14": {
+  "en": "Yes! Hands!",
+  "ta": ""
+ },
+ "l_d463daa2": {
+  "en": "Hands!",
+  "ta": ""
+ },
+ "l_7fbf5af3": {
+  "en": "This is… hands!",
+  "ta": ""
+ },
+ "l_4088f966": {
+  "en": "Ooh! We call this… hands!",
+  "ta": ""
+ },
+ "l_84af32b6": {
+  "en": "Yes! Legs!",
+  "ta": ""
+ },
+ "l_f3e6842f": {
+  "en": "Legs!",
+  "ta": ""
+ },
+ "l_79097c68": {
+  "en": "This is… legs!",
+  "ta": ""
+ },
+ "l_98ae7302": {
+  "en": "Ooh! We call this… legs!",
+  "ta": ""
+ },
+ "l_b1d2d9ca": {
+  "en": "Yes! Eyes!",
+  "ta": ""
+ },
+ "l_4a9fd70d": {
+  "en": "Eyes!",
+  "ta": ""
+ },
+ "l_aa1a70ab": {
+  "en": "This is… eyes!",
+  "ta": ""
+ },
+ "l_a4acc509": {
+  "en": "Ooh! We call this… eyes!",
+  "ta": ""
+ },
+ "l_19d58f92": {
+  "en": "Yes! Ears!",
+  "ta": ""
+ },
+ "l_13f5db5a": {
+  "en": "Ears!",
+  "ta": ""
+ },
+ "l_ac657d64": {
+  "en": "This is… ears!",
+  "ta": ""
+ },
+ "l_eeecd844": {
+  "en": "Ooh! We call this… ears!",
+  "ta": ""
+ },
+ "l_235e2a9d": {
+  "en": "Head, shoulders, knees and toes! Tap them fast!",
   "ta": ""
  },
  "l_2667d331": {
@@ -572,80 +880,12 @@
   "en": "Simon says touch your head!",
   "ta": ""
  },
- "l_b82626d4": {
-  "en": "touch your head",
+ "l_bd536fb2": {
+  "en": "Touch your head!",
   "ta": ""
  },
  "l_89fcf3b0": {
   "en": "I am touching my head.",
-  "ta": ""
- },
- "l_2c7fbd17": {
-  "en": "touch your ears",
-  "ta": ""
- },
- "l_ffa19298": {
-  "en": "I am touching my ears.",
-  "ta": ""
- },
- "l_8ff718c5": {
-  "en": "hands up",
-  "ta": ""
- },
- "l_556c8769": {
-  "en": "My hands are up!",
-  "ta": ""
- },
- "l_a4850728": {
-  "en": "What can you do with your body?",
-  "ta": ""
- },
- "l_2f497760": {
-  "en": "What can you do with your eyes?",
-  "ta": ""
- },
- "l_09fd1047": {
-  "en": "What can you do with your hands?",
-  "ta": ""
- },
- "l_fc0221fd": {
-  "en": "I can play piano with my hands!",
-  "ta": ""
- },
- "l_45a8a2e9": {
-  "en": "I can clap with my hands!",
-  "ta": ""
- },
- "l_e209eb1f": {
-  "en": "What can you do with your legs?",
-  "ta": ""
- },
- "l_d5022d7a": {
-  "en": "I can run with my legs!",
-  "ta": ""
- },
- "l_d8ba47e3": {
-  "en": "I can jump with my legs!",
-  "ta": ""
- },
- "l_c6b7c411": {
-  "en": "What can you do with your ears?",
-  "ta": ""
- },
- "l_e2cad4c0": {
-  "en": "I can hear with my ears.",
-  "ta": ""
- },
- "l_2572cea6": {
-  "en": "I can clap with my hands.",
-  "ta": ""
- },
- "l_1c9d5f5a": {
-  "en": "I can run with my legs.",
-  "ta": ""
- },
- "l_bd536fb2": {
-  "en": "Touch your head!",
   "ta": ""
  },
  "l_47cb14a9": {
@@ -656,6 +896,10 @@
   "en": "Touch your ears!",
   "ta": ""
  },
+ "l_ffa19298": {
+  "en": "I am touching my ears.",
+  "ta": ""
+ },
  "l_ad17de28": {
   "en": "Simon says hands up!",
   "ta": ""
@@ -664,32 +908,136 @@
   "en": "Hands up!",
   "ta": ""
  },
- "l_c4eb7d7f": {
-  "en": "like",
+ "l_556c8769": {
+  "en": "My hands are up!",
   "ta": ""
  },
- "l_9f2feb0f": {
-  "en": "love",
+ "l_509283ff": {
+  "en": "Hmm! Tell me: touch your head, or touch your ears, or hands up!",
   "ta": ""
  },
- "l_5c153229": {
-  "en": "don't like",
+ "l_a4850728": {
+  "en": "What can you do with your body?",
   "ta": ""
  },
- "l_824168b6": {
-  "en": "favourite",
+ "l_2f497760": {
+  "en": "What can you do with your eyes?",
   "ta": ""
  },
- "l_79d41a47": {
-  "en": "colour",
+ "l_bbcecd50": {
+  "en": "You can see with your eyes.",
   "ta": ""
  },
- "l_cab0434d": {
-  "en": "I like dosa.",
+ "l_09fd1047": {
+  "en": "What can you do with your hands?",
   "ta": ""
  },
- "l_6faea411": {
-  "en": "I don't like bitter gourd.",
+ "l_9ffd2dd7": {
+  "en": "You can play piano with your hands!",
+  "ta": ""
+ },
+ "l_7879c74f": {
+  "en": "You can clap with your hands!",
+  "ta": ""
+ },
+ "l_e209eb1f": {
+  "en": "What can you do with your legs?",
+  "ta": ""
+ },
+ "l_c2e6587f": {
+  "en": "You can run with your legs!",
+  "ta": ""
+ },
+ "l_bbce7511": {
+  "en": "You can jump with your legs!",
+  "ta": ""
+ },
+ "l_c6b7c411": {
+  "en": "What can you do with your ears?",
+  "ta": ""
+ },
+ "l_6811ec73": {
+  "en": "You can hear with your ears.",
+  "ta": ""
+ },
+ "l_82287778": {
+  "en": "Yes! Like!",
+  "ta": ""
+ },
+ "l_5af3da02": {
+  "en": "Like!",
+  "ta": ""
+ },
+ "l_8e63a702": {
+  "en": "This is… like!",
+  "ta": ""
+ },
+ "l_078b3e9c": {
+  "en": "Ooh! We call this… like!",
+  "ta": ""
+ },
+ "l_0103a675": {
+  "en": "Yes! Love!",
+  "ta": ""
+ },
+ "l_61dd2952": {
+  "en": "Love!",
+  "ta": ""
+ },
+ "l_888c4750": {
+  "en": "This is… love!",
+  "ta": ""
+ },
+ "l_d3356733": {
+  "en": "Ooh! We call this… love!",
+  "ta": ""
+ },
+ "l_3a2c2c12": {
+  "en": "Yes! Don't like!",
+  "ta": ""
+ },
+ "l_02a66049": {
+  "en": "Don't like!",
+  "ta": ""
+ },
+ "l_84084ce8": {
+  "en": "This is… don't like!",
+  "ta": ""
+ },
+ "l_6da99efd": {
+  "en": "Ooh! We call this… don't like!",
+  "ta": ""
+ },
+ "l_da8fc96c": {
+  "en": "Yes! Favourite!",
+  "ta": ""
+ },
+ "l_d8521aea": {
+  "en": "Favourite!",
+  "ta": ""
+ },
+ "l_ad075781": {
+  "en": "This is… favourite!",
+  "ta": ""
+ },
+ "l_33bbb08d": {
+  "en": "Ooh! We call this… favourite!",
+  "ta": ""
+ },
+ "l_83e40a78": {
+  "en": "Yes! Colour!",
+  "ta": ""
+ },
+ "l_b4451708": {
+  "en": "Colour!",
+  "ta": ""
+ },
+ "l_16d17219": {
+  "en": "This is… colour!",
+  "ta": ""
+ },
+ "l_5a00f6cc": {
+  "en": "Ooh! We call this… colour!",
   "ta": ""
  },
  "l_d4f10ecf": {
@@ -736,24 +1084,24 @@
   "en": "Which one is not a fruit?",
   "ta": ""
  },
- "l_1b341894": {
-  "en": "Banana is a fruit. Car is not.",
+ "l_8e563ecd": {
+  "en": "Yes! Banana is a fruit. Car is not.",
   "ta": ""
  },
  "l_c85e1e62": {
   "en": "Which one is not a toy?",
   "ta": ""
  },
- "l_9aaf96b6": {
-  "en": "Carrot is not a toy.",
+ "l_f7fab073": {
+  "en": "Yes! Carrot is not a toy.",
   "ta": ""
  },
  "l_f3221e3b": {
   "en": "Which one is not an animal?",
   "ta": ""
  },
- "l_32171c0c": {
-  "en": "Pizza is not an animal.",
+ "l_8c9b5601": {
+  "en": "Yes! Pizza is not an animal.",
   "ta": ""
  },
  "l_4e8f399b": {
@@ -764,76 +1112,132 @@
   "en": "Do you like dosa?",
   "ta": ""
  },
- "l_772eebeb": {
-  "en": "Yes, I like dosa.",
+ "l_c3b642ed": {
+  "en": "Yes, you like dosa.",
   "ta": ""
  },
- "l_a0668a54": {
-  "en": "No, I don't like dosa.",
+ "l_6afe8fb2": {
+  "en": "No, you don't like dosa.",
   "ta": ""
  },
  "l_f9019adf": {
   "en": "Do you like bitter gourd?",
   "ta": ""
  },
- "l_3c72be2c": {
-  "en": "No, I don't like bitter gourd!",
+ "l_685404cb": {
+  "en": "No, you don't like bitter gourd!",
   "ta": ""
  },
- "l_b217b197": {
-  "en": "Yes, I like bitter gourd.",
+ "l_72727790": {
+  "en": "Yes, you like bitter gourd.",
   "ta": ""
  },
  "l_dc1a1dbf": {
   "en": "What is your favourite colour?",
   "ta": ""
  },
- "l_e834315a": {
-  "en": "My favourite colour is pink.",
+ "l_ee7a7d1a": {
+  "en": "Your favourite colour is pink.",
   "ta": ""
  },
- "l_fd4eac12": {
-  "en": "My favourite colour is blue.",
+ "l_1730a05c": {
+  "en": "Your favourite colour is blue.",
   "ta": ""
  },
- "l_5ede21ad": {
-  "en": "My favourite colour is purple.",
+ "l_35bc5789": {
+  "en": "Your favourite colour is purple.",
   "ta": ""
  },
- "l_b9ac8714": {
-  "en": "My favourite colour is yellow.",
+ "l_da92f622": {
+  "en": "Your favourite colour is yellow.",
   "ta": ""
  },
- "l_a3fcdac7": {
-  "en": "I like chess.",
+ "l_9f8b4534": {
+  "en": "What else do you like?",
   "ta": ""
  },
- "l_eeb35d33": {
-  "en": "photo",
+ "l_aaf74fcb": {
+  "en": "What don't you like?",
   "ta": ""
  },
- "l_cd1933db": {
-  "en": "toy",
+ "l_d5566c72": {
+  "en": "Yes! Photo!",
   "ta": ""
  },
- "l_f053b8b6": {
-  "en": "fruit",
+ "l_02039d31": {
+  "en": "Photo!",
   "ta": ""
  },
- "l_9be869cf": {
-  "en": "crayon",
+ "l_082fc1f9": {
+  "en": "This is… photo!",
   "ta": ""
  },
- "l_b6d4f63b": {
-  "en": "poster",
+ "l_3cdb6dfa": {
+  "en": "Ooh! We call this… photo!",
   "ta": ""
  },
- "l_e21e8014": {
-  "en": "Hello everyone!",
+ "l_396839d7": {
+  "en": "Yes! Toy!",
   "ta": ""
  },
- "l_efd1c864": {
-  "en": "This is my family.",
+ "l_687fa17f": {
+  "en": "Toy!",
+  "ta": ""
+ },
+ "l_f1b8b4c1": {
+  "en": "This is… toy!",
+  "ta": ""
+ },
+ "l_bedb5e14": {
+  "en": "Ooh! We call this… toy!",
+  "ta": ""
+ },
+ "l_c398c453": {
+  "en": "Yes! Fruit!",
+  "ta": ""
+ },
+ "l_27a95ddb": {
+  "en": "Fruit!",
+  "ta": ""
+ },
+ "l_2ffa54da": {
+  "en": "This is… fruit!",
+  "ta": ""
+ },
+ "l_98bc5124": {
+  "en": "Ooh! We call this… fruit!",
+  "ta": ""
+ },
+ "l_e43b2090": {
+  "en": "Yes! Crayon!",
+  "ta": ""
+ },
+ "l_91cebf76": {
+  "en": "Crayon!",
+  "ta": ""
+ },
+ "l_f735e079": {
+  "en": "This is… crayon!",
+  "ta": ""
+ },
+ "l_2d6d8f46": {
+  "en": "Ooh! We call this… crayon!",
+  "ta": ""
+ },
+ "l_dd1fa802": {
+  "en": "Yes! Poster!",
+  "ta": ""
+ },
+ "l_fe2ff2c0": {
+  "en": "Poster!",
+  "ta": ""
+ },
+ "l_db2377be": {
+  "en": "This is… poster!",
+  "ta": ""
+ },
+ "l_a6a14026": {
+  "en": "Ooh! We call this… poster!",
   "ta": ""
  },
  "l_4fb42d73": {
@@ -844,24 +1248,24 @@
   "en": "What is in the bag?",
   "ta": ""
  },
- "l_fe2898aa": {
-  "en": "I think it is a teddy.",
+ "l_eef756fb": {
+  "en": "Yes! It is a teddy.",
   "ta": ""
  },
  "l_c44fde1d": {
   "en": "What is in the bag now?",
   "ta": ""
  },
- "l_8b392776": {
-  "en": "I think it is a banana.",
+ "l_0ce11003": {
+  "en": "Yes! It is a banana.",
   "ta": ""
  },
  "l_c3a0715e": {
   "en": "And now?",
   "ta": ""
  },
- "l_f5f37e58": {
-  "en": "I think it is a crayon.",
+ "l_d0c07523": {
+  "en": "Yes! It is a crayon.",
   "ta": ""
  },
  "l_05de2a76": {
@@ -872,20 +1276,24 @@
   "en": "Who is on your poster?",
   "ta": ""
  },
- "l_49ad4490": {
-  "en": "This is me! This is my family.",
+ "l_d52d5950": {
+  "en": "This is you! This is your family.",
   "ta": ""
  },
  "l_646580f8": {
   "en": "What do you like?",
   "ta": ""
  },
- "l_2e7b6f9e": {
-  "en": "I like piano.",
+ "l_6d37148e": {
+  "en": "You like chess.",
   "ta": ""
  },
- "l_da4fabad": {
-  "en": "I like drawing.",
+ "l_d2e784dd": {
+  "en": "You like piano.",
+  "ta": ""
+ },
+ "l_e612a7bf": {
+  "en": "You like drawing.",
   "ta": ""
  },
  "l_98907f99": {
@@ -900,10 +1308,6 @@
   "en": "Hello! Who is this?",
   "ta": ""
  },
- "l_75f88df1": {
-  "en": "Hello Grandma! This is Nithu.",
-  "ta": ""
- },
  "l_67c0975d": {
   "en": "How are you, my dear?",
   "ta": ""
@@ -912,48 +1316,100 @@
   "en": "I am happy! I love you!",
   "ta": ""
  },
- "l_94476416": {
-  "en": "I love you too, Grandma! Bye-bye!",
+ "l_670cedda": {
+  "en": "You love me too, Grandma! Bye-bye!",
   "ta": ""
  },
- "l_8385e6b0": {
-  "en": "Hello everyone! My name is Nithu.",
+ "l_b35b76ef": {
+  "en": "Say hello to everyone! What is your name?",
   "ta": ""
  },
- "l_2afe216f": {
-  "en": "I am five years old. This is my family.",
+ "l_9b2e91ce": {
+  "en": "Tell us about your family!",
   "ta": ""
  },
- "l_92305683": {
-  "en": "My favourite colour is pink. Thank you!",
+ "l_bab84ce7": {
+  "en": "What do you like to do?",
   "ta": ""
  },
- "l_2f56c0ac": {
-  "en": "kitchen",
+ "l_8bf4c75f": {
+  "en": "Yes! Kitchen!",
   "ta": ""
  },
- "l_009e058c": {
-  "en": "bedroom",
+ "l_fa1eaa69": {
+  "en": "Kitchen!",
   "ta": ""
  },
- "l_4b5fdc6e": {
-  "en": "hall",
+ "l_19b8b32b": {
+  "en": "This is… kitchen!",
   "ta": ""
  },
- "l_72bfb054": {
-  "en": "bathroom",
+ "l_d9b2e5ef": {
+  "en": "Ooh! We call this… kitchen!",
   "ta": ""
  },
- "l_6d55c097": {
-  "en": "balcony",
+ "l_0e8195d6": {
+  "en": "Yes! Bedroom!",
   "ta": ""
  },
- "l_659d6b70": {
-  "en": "This is the kitchen.",
+ "l_0c7ae8a1": {
+  "en": "Bedroom!",
   "ta": ""
  },
- "l_aa68f3ad": {
-  "en": "We cook in the kitchen.",
+ "l_7a07fa6d": {
+  "en": "This is… bedroom!",
+  "ta": ""
+ },
+ "l_d334edd6": {
+  "en": "Ooh! We call this… bedroom!",
+  "ta": ""
+ },
+ "l_9f6ec1fb": {
+  "en": "Yes! Hall!",
+  "ta": ""
+ },
+ "l_d89adb56": {
+  "en": "Hall!",
+  "ta": ""
+ },
+ "l_33b2126e": {
+  "en": "This is… hall!",
+  "ta": ""
+ },
+ "l_4b076f06": {
+  "en": "Ooh! We call this… hall!",
+  "ta": ""
+ },
+ "l_a9051ec9": {
+  "en": "Yes! Bathroom!",
+  "ta": ""
+ },
+ "l_7d29c42b": {
+  "en": "Bathroom!",
+  "ta": ""
+ },
+ "l_0ebdd73c": {
+  "en": "This is… bathroom!",
+  "ta": ""
+ },
+ "l_f00651c1": {
+  "en": "Ooh! We call this… bathroom!",
+  "ta": ""
+ },
+ "l_f19af1f0": {
+  "en": "Yes! Balcony!",
+  "ta": ""
+ },
+ "l_19d2db24": {
+  "en": "Balcony!",
+  "ta": ""
+ },
+ "l_0c2b547f": {
+  "en": "This is… balcony!",
+  "ta": ""
+ },
+ "l_148ce428": {
+  "en": "Ooh! We call this… balcony!",
   "ta": ""
  },
  "l_1b8f2009": {
@@ -964,24 +1420,24 @@
   "en": "Freeze! Which room are you in?",
   "ta": ""
  },
- "l_bcf68237": {
-  "en": "I am in the bedroom!",
+ "l_20128981": {
+  "en": "Yes! You are in the bedroom!",
   "ta": ""
  },
  "l_961bec0d": {
   "en": "Freeze! Which room now?",
   "ta": ""
  },
- "l_53614201": {
-  "en": "I am in the kitchen!",
+ "l_08259718": {
+  "en": "Yes! You are in the kitchen!",
   "ta": ""
  },
  "l_68737bb6": {
   "en": "Freeze! And now?",
   "ta": ""
  },
- "l_52154f3b": {
-  "en": "I am in the bathroom!",
+ "l_18b7e945": {
+  "en": "Yes! You are in the bathroom!",
   "ta": ""
  },
  "l_d9b37d31": {
@@ -992,64 +1448,112 @@
   "en": "Excuse me, guide! What is this room?",
   "ta": ""
  },
- "l_7bb96b17": {
-  "en": "This is the kitchen. We cook in the kitchen.",
-  "ta": ""
- },
  "l_06d59eb3": {
   "en": "And where do we sleep?",
   "ta": ""
  },
- "l_281f86ab": {
-  "en": "We sleep in the bedroom. Come, I will show you!",
+ "l_4467a1d5": {
+  "en": "You sleep in the bedroom. Come, you will show me!",
   "ta": ""
  },
  "l_0344725f": {
   "en": "Where do we take a bath?",
   "ta": ""
  },
- "l_50b4cc4d": {
-  "en": "We take a bath in the bathroom.",
-  "ta": ""
- },
  "l_476ad1a0": {
   "en": "Wow! Thank you, guide!",
   "ta": ""
  },
- "l_1ce9706f": {
-  "en": "This is the kitchen. We cook here.",
+ "l_d0447446": {
+  "en": "What is this room?",
   "ta": ""
  },
- "l_1425bf16": {
-  "en": "This is the bedroom. We sleep here.",
+ "l_88cbe575": {
+  "en": "And this room?",
   "ta": ""
  },
- "l_ae6b83b4": {
-  "en": "This is the hall. We sit here.",
+ "l_2a72a460": {
+  "en": "What do we do here?",
   "ta": ""
  },
- "l_af10ef20": {
-  "en": "in",
+ "l_2733acdb": {
+  "en": "Yes! In!",
   "ta": ""
  },
- "l_db3d405b": {
-  "en": "on",
+ "l_b3a51c9a": {
+  "en": "In!",
   "ta": ""
  },
- "l_dad64cc6": {
-  "en": "under",
+ "l_16f709cf": {
+  "en": "This is… in!",
   "ta": ""
  },
- "l_d8c46683": {
-  "en": "near",
+ "l_ed073ce5": {
+  "en": "Ooh! We call this… in!",
   "ta": ""
  },
- "l_fb6dbd81": {
-  "en": "behind",
+ "l_d29d3a08": {
+  "en": "Yes! On!",
   "ta": ""
  },
- "l_39bdb5fd": {
-  "en": "The ball is under the table.",
+ "l_a1d9c04e": {
+  "en": "On!",
+  "ta": ""
+ },
+ "l_3a20a0ef": {
+  "en": "This is… on!",
+  "ta": ""
+ },
+ "l_7cfe2c2e": {
+  "en": "Ooh! We call this… on!",
+  "ta": ""
+ },
+ "l_62971d8b": {
+  "en": "Yes! Under!",
+  "ta": ""
+ },
+ "l_faab88d7": {
+  "en": "Under!",
+  "ta": ""
+ },
+ "l_6b83a2a8": {
+  "en": "This is… under!",
+  "ta": ""
+ },
+ "l_379be77f": {
+  "en": "Ooh! We call this… under!",
+  "ta": ""
+ },
+ "l_afb177d8": {
+  "en": "Yes! Near!",
+  "ta": ""
+ },
+ "l_afe52af4": {
+  "en": "Near!",
+  "ta": ""
+ },
+ "l_28ac0ac1": {
+  "en": "This is… near!",
+  "ta": ""
+ },
+ "l_e387aecb": {
+  "en": "Ooh! We call this… near!",
+  "ta": ""
+ },
+ "l_69f0c217": {
+  "en": "Yes! Behind!",
+  "ta": ""
+ },
+ "l_2807e6f1": {
+  "en": "Behind!",
+  "ta": ""
+ },
+ "l_94427665": {
+  "en": "This is… behind!",
+  "ta": ""
+ },
+ "l_05b20875": {
+  "en": "Ooh! We call this… behind!",
   "ta": ""
  },
  "l_943768a2": {
@@ -1060,28 +1564,28 @@
   "en": "Where is the king?",
   "ta": ""
  },
- "l_ea1a26a2": {
-  "en": "The king is in the box.",
+ "l_94f67dad": {
+  "en": "Yes! The king is in the box.",
   "ta": ""
  },
  "l_c90adf26": {
   "en": "Where is the king now?",
   "ta": ""
  },
- "l_1f21f730": {
-  "en": "The king is on the box.",
+ "l_5008d599": {
+  "en": "Yes! The king is on the box.",
   "ta": ""
  },
- "l_db4ec15e": {
-  "en": "The king is under the box.",
+ "l_d79d0505": {
+  "en": "Yes! The king is under the box.",
   "ta": ""
  },
  "l_d6a34057": {
   "en": "Where is he hiding?",
   "ta": ""
  },
- "l_5e9fda65": {
-  "en": "The king is behind the box.",
+ "l_9a137e14": {
+  "en": "Yes! The king is behind the box.",
   "ta": ""
  },
  "l_a082c61e": {
@@ -1092,136 +1596,232 @@
   "en": "It is not on the table. It is under something soft.",
   "ta": ""
  },
- "l_a47eae1c": {
-  "en": "Is it under the pillow?",
+ "l_10004a92": {
+  "en": "Yes! It is under the pillow!",
   "ta": ""
  },
  "l_67a1df1e": {
   "en": "Now it is in something you wear on your feet!",
   "ta": ""
  },
- "l_4ef9a6d1": {
-  "en": "Is it in the shoe?",
+ "l_5e8f0411": {
+  "en": "Yes! It is in the shoe!",
   "ta": ""
  },
  "l_d4462fa4": {
   "en": "Now it is behind something green that grows!",
   "ta": ""
  },
- "l_f1e9196a": {
-  "en": "Is it behind the plant?",
+ "l_dffbf73e": {
+  "en": "Yes! It is behind the plant!",
   "ta": ""
  },
- "l_737c23bd": {
-  "en": "The king is under the pillow.",
+ "l_95ff3ccd": {
+  "en": "Where is the ball?",
   "ta": ""
  },
- "l_85b4f37c": {
-  "en": "The ball is in the box.",
+ "l_b424094b": {
+  "en": "Yes! Banana!",
   "ta": ""
  },
- "l_250e77f1": {
-  "en": "banana",
+ "l_6ae979c1": {
+  "en": "Banana!",
   "ta": ""
  },
- "l_934aae49": {
-  "en": "mango",
+ "l_f7220636": {
+  "en": "This is… banana!",
   "ta": ""
  },
- "l_d8bfad4b": {
-  "en": "carrot",
+ "l_d684bc77": {
+  "en": "Ooh! We call this… banana!",
   "ta": ""
  },
- "l_321f6b7e": {
-  "en": "tomato",
+ "l_f3065f1e": {
+  "en": "Yes! Mango!",
   "ta": ""
  },
- "l_6ac8c09b": {
-  "en": "onion",
+ "l_a8938839": {
+  "en": "Mango!",
   "ta": ""
  },
- "l_8b1a5a5a": {
-  "en": "It is yellow.",
+ "l_5d2fad6d": {
+  "en": "This is… mango!",
   "ta": ""
  },
- "l_18642af6": {
-  "en": "It is sweet.",
+ "l_65eaa107": {
+  "en": "Ooh! We call this… mango!",
+  "ta": ""
+ },
+ "l_3e1d64fb": {
+  "en": "Yes! Carrot!",
+  "ta": ""
+ },
+ "l_2820528b": {
+  "en": "Carrot!",
+  "ta": ""
+ },
+ "l_6655a305": {
+  "en": "This is… carrot!",
+  "ta": ""
+ },
+ "l_c517cd83": {
+  "en": "Ooh! We call this… carrot!",
+  "ta": ""
+ },
+ "l_e2ed1436": {
+  "en": "Yes! Tomato!",
+  "ta": ""
+ },
+ "l_39dcf074": {
+  "en": "Tomato!",
+  "ta": ""
+ },
+ "l_65a04ef6": {
+  "en": "This is… tomato!",
+  "ta": ""
+ },
+ "l_6b833c9e": {
+  "en": "Ooh! We call this… tomato!",
+  "ta": ""
+ },
+ "l_fad4c5dd": {
+  "en": "Yes! Onion!",
+  "ta": ""
+ },
+ "l_26f62962": {
+  "en": "Onion!",
+  "ta": ""
+ },
+ "l_797ad3f9": {
+  "en": "This is… onion!",
+  "ta": ""
+ },
+ "l_0c4151c4": {
+  "en": "Ooh! We call this… onion!",
   "ta": ""
  },
  "l_678ccf61": {
   "en": "Magic Bag with fruits and vegetables!",
   "ta": ""
  },
- "l_1d76078e": {
-  "en": "I think it is a carrot.",
+ "l_ddcdef1c": {
+  "en": "Yes! It is a carrot.",
   "ta": ""
  },
- "l_7d9a6890": {
-  "en": "I think it is a tomato.",
+ "l_e8c6673a": {
+  "en": "Yes! It is a tomato.",
   "ta": ""
  },
- "l_41f38feb": {
-  "en": "I think it is a mango.",
+ "l_ebc24edc": {
+  "en": "Yes! It is a mango.",
   "ta": ""
  },
  "l_2b106a97": {
   "en": "You are the shopkeeper! I am coming to buy vegetables.",
   "ta": ""
  },
- "l_8b0ac1a5": {
-  "en": "Good morning! What do you want?",
+ "l_31e0aa09": {
+  "en": "Ding dong! A customer is at your shop. Talk to me, shopkeeper!",
   "ta": ""
  },
  "l_f7cb51d5": {
   "en": "Good morning! Can I have two tomatoes, please?",
   "ta": ""
  },
- "l_82647e4f": {
-  "en": "Here you are. Ten rupees, please.",
-  "ta": ""
- },
  "l_c3eaadba": {
   "en": "Here you go. Thank you!",
-  "ta": ""
- },
- "l_a8930175": {
-  "en": "Thank you. Come again!",
   "ta": ""
  },
  "l_adcf3f61": {
   "en": "Can I have one mango, please?",
   "ta": ""
  },
- "l_7ae189ac": {
-  "en": "Here you are. Five rupees, please.",
+ "l_04dd4c2a": {
+  "en": "What colour is it?",
   "ta": ""
  },
- "l_b7ea8901": {
-  "en": "This is a mango.",
+ "l_74c0b027": {
+  "en": "How does it taste?",
   "ta": ""
  },
- "l_6814a21e": {
-  "en": "wash",
+ "l_22c6a0dd": {
+  "en": "Yes! Wash!",
   "ta": ""
  },
- "l_06e45e38": {
-  "en": "cut",
+ "l_5d0ea0f3": {
+  "en": "Wash!",
   "ta": ""
  },
- "l_38743fbb": {
-  "en": "mix",
+ "l_47e77327": {
+  "en": "This is… wash!",
   "ta": ""
  },
- "l_03c988f5": {
-  "en": "pour",
+ "l_4f378ac7": {
+  "en": "Ooh! We call this… wash!",
   "ta": ""
  },
- "l_186f52ed": {
-  "en": "stir",
+ "l_f2275370": {
+  "en": "Yes! Cut!",
   "ta": ""
  },
- "l_a690e4ab": {
-  "en": "I am washing the apple.",
+ "l_630eb786": {
+  "en": "Cut!",
+  "ta": ""
+ },
+ "l_3d4c27ab": {
+  "en": "This is… cut!",
+  "ta": ""
+ },
+ "l_561904dc": {
+  "en": "Ooh! We call this… cut!",
+  "ta": ""
+ },
+ "l_b087c96f": {
+  "en": "Yes! Mix!",
+  "ta": ""
+ },
+ "l_1cddae6a": {
+  "en": "Mix!",
+  "ta": ""
+ },
+ "l_240e521a": {
+  "en": "This is… mix!",
+  "ta": ""
+ },
+ "l_eda83836": {
+  "en": "Ooh! We call this… mix!",
+  "ta": ""
+ },
+ "l_78c096e8": {
+  "en": "Yes! Pour!",
+  "ta": ""
+ },
+ "l_810a1036": {
+  "en": "Pour!",
+  "ta": ""
+ },
+ "l_fa1b304a": {
+  "en": "This is… pour!",
+  "ta": ""
+ },
+ "l_982f46f3": {
+  "en": "Ooh! We call this… pour!",
+  "ta": ""
+ },
+ "l_497e9d0a": {
+  "en": "Yes! Stir!",
+  "ta": ""
+ },
+ "l_c149fc33": {
+  "en": "Stir!",
+  "ta": ""
+ },
+ "l_20b993a5": {
+  "en": "This is… stir!",
+  "ta": ""
+ },
+ "l_bc9551dc": {
+  "en": "Ooh! We call this… stir!",
   "ta": ""
  },
  "l_91ce08e5": {
@@ -1232,80 +1832,144 @@
   "en": "Wash, wash, wash!",
   "ta": ""
  },
- "l_ce0ae76b": {
-  "en": "I am washing!",
+ "l_5fd500ce": {
+  "en": "You are washing!",
   "ta": ""
  },
  "l_16f588c8": {
   "en": "Mix, mix, mix!",
   "ta": ""
  },
- "l_6e579427": {
-  "en": "I am mixing!",
+ "l_de6894f1": {
+  "en": "You are mixing!",
   "ta": ""
  },
  "l_96b888c5": {
   "en": "Pour, pour, pour!",
   "ta": ""
  },
- "l_8d27efc7": {
-  "en": "I am pouring!",
+ "l_7859f82d": {
+  "en": "You are pouring!",
   "ta": ""
  },
  "l_502a1bf7": {
   "en": "Stir, stir, stir!",
   "ta": ""
  },
- "l_2b1d1103": {
-  "en": "I am stirring!",
+ "l_a3376665": {
+  "en": "You are stirring!",
   "ta": ""
  },
  "l_eb2bb269": {
   "en": "Let us make a fruit salad! What do we do first?",
   "ta": ""
  },
+ "l_99983a16": {
+  "en": "You are washing the apple.",
+  "ta": ""
+ },
  "l_8e638b7e": {
   "en": "Amma is cutting the apple.",
   "ta": ""
  },
- "l_3f0df163": {
-  "en": "I am mixing the fruits.",
+ "l_f38a449e": {
+  "en": "You are mixing the fruits.",
   "ta": ""
  },
- "l_5fb03966": {
-  "en": "I am eating the fruit salad. Yummy!",
+ "l_eb98a29a": {
+  "en": "You are eating the fruit salad. Yummy!",
   "ta": ""
  },
- "l_afcf4d8e": {
-  "en": "I am eating. Yummy!",
+ "l_99d1c5c1": {
+  "en": "What are you doing?",
   "ta": ""
  },
- "l_e0996a37": {
-  "en": "first",
+ "l_25d014f3": {
+  "en": "And now what are you doing?",
   "ta": ""
  },
- "l_edee9402": {
-  "en": "next",
+ "l_dff00664": {
+  "en": "What are you doing now?",
   "ta": ""
  },
- "l_6f8f8e9f": {
-  "en": "then",
+ "l_195fcff9": {
+  "en": "Yes! First!",
   "ta": ""
  },
- "l_8f4e3e3c": {
-  "en": "finally",
+ "l_dab4d683": {
+  "en": "First!",
   "ta": ""
  },
- "l_4a07eca0": {
-  "en": "bowl",
+ "l_dcb9eaf0": {
+  "en": "This is… first!",
   "ta": ""
  },
- "l_8098307c": {
-  "en": "First, I wash the fruits.",
+ "l_d28fc920": {
+  "en": "Ooh! We call this… first!",
   "ta": ""
  },
- "l_c8ba6374": {
-  "en": "Finally, I eat it!",
+ "l_53d3e9e8": {
+  "en": "Yes! Next!",
+  "ta": ""
+ },
+ "l_2e71d7fc": {
+  "en": "Next!",
+  "ta": ""
+ },
+ "l_ef6d3849": {
+  "en": "This is… next!",
+  "ta": ""
+ },
+ "l_6a794e1d": {
+  "en": "Ooh! We call this… next!",
+  "ta": ""
+ },
+ "l_cb7f0588": {
+  "en": "Yes! Then!",
+  "ta": ""
+ },
+ "l_e573f166": {
+  "en": "Then!",
+  "ta": ""
+ },
+ "l_453d219b": {
+  "en": "This is… then!",
+  "ta": ""
+ },
+ "l_dab28f36": {
+  "en": "Ooh! We call this… then!",
+  "ta": ""
+ },
+ "l_f153c3ad": {
+  "en": "Yes! Finally!",
+  "ta": ""
+ },
+ "l_689f1069": {
+  "en": "Finally!",
+  "ta": ""
+ },
+ "l_e208d22c": {
+  "en": "This is… finally!",
+  "ta": ""
+ },
+ "l_b86ad9f4": {
+  "en": "Ooh! We call this… finally!",
+  "ta": ""
+ },
+ "l_444f0dcb": {
+  "en": "Yes! Bowl!",
+  "ta": ""
+ },
+ "l_01eeb336": {
+  "en": "Bowl!",
+  "ta": ""
+ },
+ "l_a3dd11bc": {
+  "en": "This is… bowl!",
+  "ta": ""
+ },
+ "l_be23d28a": {
+  "en": "Ooh! We call this… bowl!",
   "ta": ""
  },
  "l_41052b34": {
@@ -1316,56 +1980,44 @@
   "en": "I spy with my little eye, something yellow!",
   "ta": ""
  },
- "l_6a89eeb9": {
-  "en": "Is it the banana?",
+ "l_b122ca2d": {
+  "en": "Yes! It is the banana!",
   "ta": ""
  },
  "l_d69c3bde": {
   "en": "I spy with my little eye, something red!",
   "ta": ""
  },
- "l_3762af0a": {
-  "en": "Is it the apple?",
+ "l_5f134f1b": {
+  "en": "Yes! It is the apple!",
   "ta": ""
  },
  "l_53366aca": {
   "en": "I spy with my little eye, something white!",
   "ta": ""
  },
- "l_e8563731": {
-  "en": "Is it the milk?",
+ "l_7b0596ef": {
+  "en": "Yes! It is the milk!",
   "ta": ""
  },
  "l_9f812475": {
   "en": "Put the fruit salad steps in order!",
   "ta": ""
  },
- "l_916a78d7": {
-  "en": "First",
-  "ta": ""
- },
- "l_bc981983": {
-  "en": "Next",
-  "ta": ""
- },
- "l_b7d93209": {
-  "en": "Then",
-  "ta": ""
- },
- "l_6cdaaa8c": {
-  "en": "Finally",
+ "l_2416a78c": {
+  "en": "First, you wash the fruits.",
   "ta": ""
  },
  "l_8f97bd64": {
   "en": "Next, Amma cuts them.",
   "ta": ""
  },
- "l_773e9185": {
-  "en": "Then, I mix them in a bowl.",
+ "l_78843014": {
+  "en": "Then, you mix them in a bowl.",
   "ta": ""
  },
- "l_8f33067d": {
-  "en": "Finally, I eat it! Yummy!",
+ "l_13008f95": {
+  "en": "Finally, you eat it! Yummy!",
   "ta": ""
  },
  "l_e5893454": {
@@ -1376,60 +2028,120 @@
   "en": "Hello! What do you want?",
   "ta": ""
  },
- "l_12f611cc": {
-  "en": "How much is this?",
-  "ta": ""
- },
  "l_60ecf4e3": {
   "en": "Twenty rupees.",
   "ta": ""
  },
- "l_184eb63a": {
-  "en": "Thank you!",
+ "l_d4698181": {
+  "en": "Say hello to your viewers!",
   "ta": ""
  },
- "l_f330ca90": {
-  "en": "Hello friends! Welcome to Nithu's Kitchen.",
+ "l_0f74710d": {
+  "en": "What are you making today?",
   "ta": ""
  },
- "l_6dabb4d7": {
-  "en": "Today I am making fruit salad.",
+ "l_fa171573": {
+  "en": "What do you do first?",
   "ta": ""
  },
- "l_b0aa4421": {
-  "en": "First, I wash the fruits. Next, Amma cuts them.",
+ "l_39f96392": {
+  "en": "What do you do then?",
   "ta": ""
  },
- "l_5c15d8e7": {
-  "en": "Then, I mix them. Finally, I eat it! Bye-bye!",
+ "l_3ecb26e9": {
+  "en": "Yes! Happy!",
   "ta": ""
  },
- "l_3978d009": {
-  "en": "happy",
+ "l_68c3f615": {
+  "en": "Happy!",
   "ta": ""
  },
- "l_b4914600": {
-  "en": "sad",
+ "l_fdf47632": {
+  "en": "This is… happy!",
   "ta": ""
  },
- "l_246d1dc7": {
-  "en": "angry",
+ "l_5d7c1f16": {
+  "en": "Ooh! We call this… happy!",
   "ta": ""
  },
- "l_511e9911": {
-  "en": "tired",
+ "l_c9887f1f": {
+  "en": "Yes! Sad!",
   "ta": ""
  },
- "l_f529c0de": {
-  "en": "excited",
+ "l_81e0fadb": {
+  "en": "Sad!",
   "ta": ""
  },
- "l_34305c61": {
-  "en": "scared",
+ "l_d58ea9d5": {
+  "en": "This is… sad!",
   "ta": ""
  },
- "l_f4b84ce0": {
-  "en": "I feel happy because I am playing.",
+ "l_0521b468": {
+  "en": "Ooh! We call this… sad!",
+  "ta": ""
+ },
+ "l_39200c80": {
+  "en": "Yes! Angry!",
+  "ta": ""
+ },
+ "l_3b89fe52": {
+  "en": "Angry!",
+  "ta": ""
+ },
+ "l_10fd769a": {
+  "en": "This is… angry!",
+  "ta": ""
+ },
+ "l_8754a20e": {
+  "en": "Ooh! We call this… angry!",
+  "ta": ""
+ },
+ "l_69d56865": {
+  "en": "Yes! Tired!",
+  "ta": ""
+ },
+ "l_8a605938": {
+  "en": "Tired!",
+  "ta": ""
+ },
+ "l_40a61b6f": {
+  "en": "This is… tired!",
+  "ta": ""
+ },
+ "l_88414a60": {
+  "en": "Ooh! We call this… tired!",
+  "ta": ""
+ },
+ "l_a928e337": {
+  "en": "Yes! Excited!",
+  "ta": ""
+ },
+ "l_560da0c5": {
+  "en": "Excited!",
+  "ta": ""
+ },
+ "l_fe71e2ec": {
+  "en": "This is… excited!",
+  "ta": ""
+ },
+ "l_5d37eccb": {
+  "en": "Ooh! We call this… excited!",
+  "ta": ""
+ },
+ "l_b424441c": {
+  "en": "Yes! Scared!",
+  "ta": ""
+ },
+ "l_0751049f": {
+  "en": "Scared!",
+  "ta": ""
+ },
+ "l_f34d696b": {
+  "en": "This is… scared!",
+  "ta": ""
+ },
+ "l_317e7e22": {
+  "en": "Ooh! We call this… scared!",
   "ta": ""
  },
  "l_46a58ea6": {
@@ -1440,20 +2152,20 @@
   "en": "Find this face!",
   "ta": ""
  },
- "l_35a4b447": {
-  "en": "I feel angry!",
+ "l_6ac76be2": {
+  "en": "Yes! You feel angry!",
   "ta": ""
  },
- "l_9f4ae4ab": {
-  "en": "I feel excited!",
+ "l_16301448": {
+  "en": "Yes! You feel excited!",
   "ta": ""
  },
- "l_e236e537": {
-  "en": "I feel scared!",
+ "l_00d5b50a": {
+  "en": "Yes! You feel scared!",
   "ta": ""
  },
- "l_276da902": {
-  "en": "I feel tired.",
+ "l_d345ba60": {
+  "en": "Yes! You feel tired.",
   "ta": ""
  },
  "l_5168f5fb": {
@@ -1464,16 +2176,8 @@
   "en": "Boo-hoo, I feel sad.",
   "ta": ""
  },
- "l_5e802843": {
-  "en": "Why are you sad?",
-  "ta": ""
- },
  "l_81edae4a": {
   "en": "I lost my ball.",
-  "ta": ""
- },
- "l_e300c38f": {
-  "en": "Don’t worry! Here is my ball. Are you happy now?",
   "ta": ""
  },
  "l_33458942": {
@@ -1484,84 +2188,136 @@
   "en": "Oh! Now I feel scared.",
   "ta": ""
  },
- "l_c3ea25e6": {
-  "en": "Why are you scared?",
-  "ta": ""
- },
  "l_aa154882": {
   "en": "It is dark!",
   "ta": ""
  },
- "l_a87e4707": {
-  "en": "Don’t worry! I will turn on the light.",
+ "l_f4b9625b": {
+  "en": "Don't worry! You will turn on the light.",
   "ta": ""
  },
  "l_1145910a": {
   "en": "Thank you! Now I feel happy.",
   "ta": ""
  },
- "l_aae6067d": {
-  "en": "Today I feel happy because I am playing.",
+ "l_8db08203": {
+  "en": "How do you feel today? Why?",
   "ta": ""
  },
- "l_c93f730a": {
-  "en": "I feel excited because it is show time!",
+ "l_791c198d": {
+  "en": "How do you feel about show time?",
   "ta": ""
  },
- "l_df6ad190": {
-  "en": "run",
-  "ta": ""
- },
- "l_b89f90f3": {
-  "en": "swim",
-  "ta": ""
- },
- "l_74b518ed": {
-  "en": "dance",
-  "ta": ""
- },
- "l_f9bef9c2": {
-  "en": "sing",
-  "ta": ""
- },
- "l_cd42169d": {
-  "en": "climb",
-  "ta": ""
- },
- "l_7c868bb5": {
-  "en": "I can jump.",
-  "ta": ""
- },
- "l_d88e630d": {
-  "en": "I can't fly yet!",
-  "ta": ""
- },
- "l_d030ac35": {
-  "en": "Freeze Dance with action words!",
+ "l_60521257": {
+  "en": "Yes! Run!",
   "ta": ""
  },
  "l_b78ee8ed": {
   "en": "Run!",
   "ta": ""
  },
- "l_40fd05cd": {
-  "en": "I am running!",
+ "l_55f87680": {
+  "en": "This is… run!",
+  "ta": ""
+ },
+ "l_dc99b40c": {
+  "en": "Ooh! We call this… run!",
+  "ta": ""
+ },
+ "l_78f19d8e": {
+  "en": "Yes! Jump!",
+  "ta": ""
+ },
+ "l_d12f7272": {
+  "en": "This is… jump!",
+  "ta": ""
+ },
+ "l_e3491f30": {
+  "en": "Ooh! We call this… jump!",
+  "ta": ""
+ },
+ "l_b377609b": {
+  "en": "Yes! Swim!",
   "ta": ""
  },
  "l_8cc913c5": {
   "en": "Swim!",
   "ta": ""
  },
- "l_6ffa33a7": {
-  "en": "I am swimming!",
+ "l_d2ed9fa2": {
+  "en": "This is… swim!",
+  "ta": ""
+ },
+ "l_ed3cf4fa": {
+  "en": "Ooh! We call this… swim!",
+  "ta": ""
+ },
+ "l_e4f6f12f": {
+  "en": "Yes! Dance!",
   "ta": ""
  },
  "l_df73cffc": {
   "en": "Dance!",
   "ta": ""
  },
- "l_f353df7d": {
-  "en": "I am dancing!",
+ "l_b7533816": {
+  "en": "This is… dance!",
+  "ta": ""
+ },
+ "l_89709f2b": {
+  "en": "Ooh! We call this… dance!",
+  "ta": ""
+ },
+ "l_cd3d1fb7": {
+  "en": "Yes! Sing!",
+  "ta": ""
+ },
+ "l_4b993d1d": {
+  "en": "Sing!",
+  "ta": ""
+ },
+ "l_d3368e23": {
+  "en": "This is… sing!",
+  "ta": ""
+ },
+ "l_ddbd9781": {
+  "en": "Ooh! We call this… sing!",
+  "ta": ""
+ },
+ "l_465ce32f": {
+  "en": "Yes! Climb!",
+  "ta": ""
+ },
+ "l_dc552af8": {
+  "en": "Climb!",
+  "ta": ""
+ },
+ "l_45f2a5d3": {
+  "en": "This is… climb!",
+  "ta": ""
+ },
+ "l_ed932635": {
+  "en": "Ooh! We call this… climb!",
+  "ta": ""
+ },
+ "l_d030ac35": {
+  "en": "Freeze Dance with action words!",
+  "ta": ""
+ },
+ "l_dad58b29": {
+  "en": "You are running!",
+  "ta": ""
+ },
+ "l_5e850632": {
+  "en": "You are jumping!",
+  "ta": ""
+ },
+ "l_5404923f": {
+  "en": "You are swimming!",
+  "ta": ""
+ },
+ "l_c0a9968d": {
+  "en": "You are dancing!",
   "ta": ""
  },
  "l_8ac0db7d": {
@@ -1612,148 +2368,112 @@
   "en": "Can you fly?",
   "ta": ""
  },
- "l_2bf687d4": {
-  "en": "No, I can't fly! But I can jump high.",
+ "l_7fbd025d": {
+  "en": "No, you can't fly! But you can jump high.",
   "ta": ""
  },
  "l_2a9e6738": {
   "en": "Can you swim?",
   "ta": ""
  },
- "l_b3bad9cd": {
-  "en": "Yes, I can swim!",
+ "l_0f2c29a6": {
+  "en": "Yes, you can swim!",
   "ta": ""
  },
- "l_e5d08d7e": {
-  "en": "I can't swim yet!",
+ "l_2073ce56": {
+  "en": "You can't swim yet!",
   "ta": ""
  },
- "l_15d38961": {
-  "en": "I can dance.",
+ "l_d8830d7d": {
+  "en": "What can you do?",
   "ta": ""
  },
- "l_481902ec": {
-  "en": "king",
+ "l_11d1398e": {
+  "en": "What else can you do?",
   "ta": ""
  },
- "l_41011410": {
-  "en": "queen",
+ "l_941a8fc6": {
+  "en": "Yes! King!",
   "ta": ""
  },
- "l_8f2174c8": {
-  "en": "knight",
+ "l_571878f7": {
+  "en": "King!",
   "ta": ""
  },
- "l_379d6ce9": {
-  "en": "move",
+ "l_9846dada": {
+  "en": "This is… king!",
   "ta": ""
  },
- "l_c76ac2e9": {
-  "en": "win",
+ "l_6a20b87a": {
+  "en": "Ooh! We call this… king!",
   "ta": ""
  },
- "l_de23ecdf": {
-  "en": "I am the king.",
+ "l_a64edd1d": {
+  "en": "Yes! Queen!",
   "ta": ""
  },
- "l_faa1c786": {
-  "en": "It is my turn.",
+ "l_fe958c3e": {
+  "en": "Queen!",
+  "ta": ""
+ },
+ "l_9ef0e551": {
+  "en": "This is… queen!",
+  "ta": ""
+ },
+ "l_a977b5cf": {
+  "en": "Ooh! We call this… queen!",
+  "ta": ""
+ },
+ "l_68a00364": {
+  "en": "Yes! Knight!",
+  "ta": ""
+ },
+ "l_4ca3ffcf": {
+  "en": "Knight!",
+  "ta": ""
+ },
+ "l_48fe6f76": {
+  "en": "This is… knight!",
+  "ta": ""
+ },
+ "l_4b8b9e2c": {
+  "en": "Ooh! We call this… knight!",
+  "ta": ""
+ },
+ "l_79183a59": {
+  "en": "Yes! Move!",
+  "ta": ""
+ },
+ "l_5ce310d6": {
+  "en": "Move!",
+  "ta": ""
+ },
+ "l_55f2f31c": {
+  "en": "This is… move!",
+  "ta": ""
+ },
+ "l_baffa33b": {
+  "en": "Ooh! We call this… move!",
+  "ta": ""
+ },
+ "l_7fee90df": {
+  "en": "Yes! Win!",
+  "ta": ""
+ },
+ "l_d06a61e5": {
+  "en": "Win!",
+  "ta": ""
+ },
+ "l_a4ad96a3": {
+  "en": "This is… win!",
+  "ta": ""
+ },
+ "l_bab75414": {
+  "en": "Ooh! We call this… win!",
   "ta": ""
  },
  "l_d2b39278": {
   "en": "Simon Says, with chess moves!",
-  "ta": ""
- },
- "l_4ffb1c7f": {
-  "en": "Simon says move like a knight!",
-  "ta": ""
- },
- "l_46d2ac7c": {
-  "en": "move like a rook, straight",
-  "ta": ""
- },
- "l_8929a583": {
-  "en": "I move straight like a rook!",
-  "ta": ""
- },
- "l_085a4839": {
-  "en": "move like a bishop, sideways",
-  "ta": ""
- },
- "l_f2a8f96e": {
-  "en": "I move sideways like a bishop!",
-  "ta": ""
- },
- "l_df78f619": {
-  "en": "jump like a knight",
-  "ta": ""
- },
- "l_3e49ee49": {
-  "en": "I jump like a knight!",
-  "ta": ""
- },
- "l_ecb68d37": {
-  "en": "Guess the chess piece!",
-  "ta": ""
- },
- "l_6f528375": {
-  "en": "I wear a crown. I move one step. Who am I?",
-  "ta": ""
- },
- "l_ea04c6c4": {
-  "en": "You are the king!",
-  "ta": ""
- },
- "l_5eb2839c": {
-  "en": "I look like a horse. I jump. Who am I?",
-  "ta": ""
- },
- "l_012382ad": {
-  "en": "You are the knight!",
-  "ta": ""
- },
- "l_8d62c487": {
-  "en": "I am very strong. I move everywhere. Who am I?",
-  "ta": ""
- },
- "l_ac1b1ba0": {
-  "en": "You are the queen!",
-  "ta": ""
- },
- "l_0f18de83": {
-  "en": "Let us play chess and talk!",
-  "ta": ""
- },
- "l_b29c3609": {
-  "en": "It is my turn. I am moving my knight.",
-  "ta": ""
- },
- "l_a919abb0": {
-  "en": "Oh no! My bishop is in danger!",
-  "ta": ""
- },
- "l_6e3a5838": {
-  "en": "Check! Your king must move.",
-  "ta": ""
- },
- "l_87637540": {
-  "en": "Good game! Who won?",
-  "ta": ""
- },
- "l_929646f3": {
-  "en": "I won! Let's play again!",
-  "ta": ""
- },
- "l_6994fc01": {
-  "en": "This is the knight.",
-  "ta": ""
- },
- "l_aa7d4485": {
-  "en": "The knight jumps like the letter L.",
-  "ta": ""
- },
- "l_01f927c6": {
-  "en": "It is my favourite piece!",
   "ta": ""
  },
  "l_2ffdca0e": {
@@ -1764,12 +2484,20 @@
   "en": "Move like a rook, straight!",
   "ta": ""
  },
+ "l_8929a583": {
+  "en": "I move straight like a rook!",
+  "ta": ""
+ },
  "l_24adcfaa": {
   "en": "Simon says move like a bishop, sideways!",
   "ta": ""
  },
  "l_8dff4519": {
   "en": "Move like a bishop, sideways!",
+  "ta": ""
+ },
+ "l_f2a8f96e": {
+  "en": "I move sideways like a bishop!",
   "ta": ""
  },
  "l_aecf783a": {
@@ -1780,28 +2508,160 @@
   "en": "Jump like a knight!",
   "ta": ""
  },
- "l_c1f3e190": {
-  "en": "played",
+ "l_3e49ee49": {
+  "en": "I jump like a knight!",
   "ta": ""
  },
- "l_c4a1f13b": {
-  "en": "went",
+ "l_364c1f68": {
+  "en": "Hmm! Tell me: move like a rook, or move like a bishop, or jump like a knight!",
   "ta": ""
  },
- "l_189b7ea0": {
-  "en": "ate",
+ "l_ecb68d37": {
+  "en": "Guess the chess piece!",
   "ta": ""
  },
- "l_29596a43": {
-  "en": "saw",
+ "l_6f528375": {
+  "en": "I wear a crown. I move one step. Who am I?",
   "ta": ""
  },
- "l_a7a4c354": {
-  "en": "slept",
+ "l_4afbb83e": {
+  "en": "Yes! I am the king!",
   "ta": ""
  },
- "l_dc1c7bd6": {
-  "en": "Yesterday I played with my friends.",
+ "l_5eb2839c": {
+  "en": "I look like a horse. I jump. Who am I?",
+  "ta": ""
+ },
+ "l_a567a138": {
+  "en": "Yes! I am the knight!",
+  "ta": ""
+ },
+ "l_8d62c487": {
+  "en": "I am very strong. I move everywhere. Who am I?",
+  "ta": ""
+ },
+ "l_e60ebb9e": {
+  "en": "Yes! I am the queen!",
+  "ta": ""
+ },
+ "l_0f18de83": {
+  "en": "Let us play chess and talk!",
+  "ta": ""
+ },
+ "l_d96ec519": {
+  "en": "Your turn! Which piece are you moving?",
+  "ta": ""
+ },
+ "l_0063b13f": {
+  "en": "It is your turn. You are moving your knight.",
+  "ta": ""
+ },
+ "l_a919abb0": {
+  "en": "Oh no! My bishop is in danger!",
+  "ta": ""
+ },
+ "l_2e11d6a9": {
+  "en": "What will you do now?",
+  "ta": ""
+ },
+ "l_87637540": {
+  "en": "Good game! Who won?",
+  "ta": ""
+ },
+ "l_b41faf8c": {
+  "en": "You won! Let's play again!",
+  "ta": ""
+ },
+ "l_52e36cc1": {
+  "en": "Which chess piece do you like?",
+  "ta": ""
+ },
+ "l_ea649e3e": {
+  "en": "How does the knight move?",
+  "ta": ""
+ },
+ "l_f872f1d5": {
+  "en": "Why do you like it?",
+  "ta": ""
+ },
+ "l_0d54d2b9": {
+  "en": "Yes! Played!",
+  "ta": ""
+ },
+ "l_579a33c5": {
+  "en": "Played!",
+  "ta": ""
+ },
+ "l_651882ca": {
+  "en": "This is… played!",
+  "ta": ""
+ },
+ "l_98c982c5": {
+  "en": "Ooh! We call this… played!",
+  "ta": ""
+ },
+ "l_daf48c7b": {
+  "en": "Yes! Went!",
+  "ta": ""
+ },
+ "l_75163455": {
+  "en": "Went!",
+  "ta": ""
+ },
+ "l_b6981377": {
+  "en": "This is… went!",
+  "ta": ""
+ },
+ "l_96950c74": {
+  "en": "Ooh! We call this… went!",
+  "ta": ""
+ },
+ "l_7a9112a2": {
+  "en": "Yes! Ate!",
+  "ta": ""
+ },
+ "l_9e0a3144": {
+  "en": "Ate!",
+  "ta": ""
+ },
+ "l_c814dbf8": {
+  "en": "This is… ate!",
+  "ta": ""
+ },
+ "l_3354518e": {
+  "en": "Ooh! We call this… ate!",
+  "ta": ""
+ },
+ "l_60e4b996": {
+  "en": "Yes! Saw!",
+  "ta": ""
+ },
+ "l_c49f2f19": {
+  "en": "Saw!",
+  "ta": ""
+ },
+ "l_473fb636": {
+  "en": "This is… saw!",
+  "ta": ""
+ },
+ "l_aed2b12d": {
+  "en": "Ooh! We call this… saw!",
+  "ta": ""
+ },
+ "l_4c554b9e": {
+  "en": "Yes! Slept!",
+  "ta": ""
+ },
+ "l_96775731": {
+  "en": "Slept!",
+  "ta": ""
+ },
+ "l_e7f4ef42": {
+  "en": "This is… slept!",
+  "ta": ""
+ },
+ "l_1e058d83": {
+  "en": "Ooh! We call this… slept!",
   "ta": ""
  },
  "l_26b1d2ce": {
@@ -1812,76 +2672,128 @@
   "en": "What did you eat today?",
   "ta": ""
  },
- "l_283b29f8": {
-  "en": "I ate lemon rice.",
+ "l_c4349104": {
+  "en": "You ate lemon rice.",
   "ta": ""
  },
- "l_6ca82d84": {
-  "en": "I ate dosa.",
+ "l_f0f2ab74": {
+  "en": "You ate dosa.",
   "ta": ""
  },
- "l_f74e9228": {
-  "en": "I ate idli.",
+ "l_35828c7a": {
+  "en": "You ate idli.",
   "ta": ""
  },
  "l_1a56f416": {
   "en": "What did you play today?",
   "ta": ""
  },
- "l_3274018b": {
-  "en": "I played chess.",
+ "l_0913c281": {
+  "en": "You played chess.",
   "ta": ""
  },
- "l_df502c6b": {
-  "en": "I played ball.",
+ "l_7dd20486": {
+  "en": "You played ball.",
   "ta": ""
  },
- "l_ee162311": {
-  "en": "I played the piano.",
+ "l_b6f0fb24": {
+  "en": "You played the piano.",
   "ta": ""
  },
  "l_e5305aef": {
   "en": "Story Cubes! Roll the cube and say what you did.",
   "ta": ""
  },
- "l_325f8817": {
-  "en": "Yesterday I went to school.",
+ "l_d3ce8444": {
+  "en": "Yesterday you went to school.",
   "ta": ""
  },
- "l_464d587c": {
-  "en": "I played with my friends.",
+ "l_3786b3e4": {
+  "en": "You played with your friends.",
   "ta": ""
  },
- "l_15767551": {
-  "en": "I saw a monkey on the wall!",
+ "l_9bc71bbb": {
+  "en": "You saw a monkey on the wall!",
   "ta": ""
  },
- "l_cd086a17": {
-  "en": "I slept early.",
+ "l_53f73d3b": {
+  "en": "You slept early.",
   "ta": ""
  },
- "l_45a21e4b": {
-  "en": "morning",
+ "l_3ddd8947": {
+  "en": "Where did you go yesterday?",
   "ta": ""
  },
- "l_d57fd916": {
-  "en": "evening",
+ "l_25ac8739": {
+  "en": "What did you play?",
   "ta": ""
  },
- "l_1be2a44c": {
-  "en": "night",
+ "l_1d423d9b": {
+  "en": "What did you eat?",
   "ta": ""
  },
- "l_2dd2bed7": {
-  "en": "today",
+ "l_41a42891": {
+  "en": "Yes! Morning!",
   "ta": ""
  },
- "l_207c0619": {
-  "en": "Today I went to school.",
+ "l_d771eb3a": {
+  "en": "Morning!",
   "ta": ""
  },
- "l_bdca1d62": {
-  "en": "Now I feel happy.",
+ "l_cc8c3d20": {
+  "en": "This is… morning!",
+  "ta": ""
+ },
+ "l_62864e41": {
+  "en": "Ooh! We call this… morning!",
+  "ta": ""
+ },
+ "l_d884cca6": {
+  "en": "Yes! Evening!",
+  "ta": ""
+ },
+ "l_fa0d4cc3": {
+  "en": "Evening!",
+  "ta": ""
+ },
+ "l_5ec7284b": {
+  "en": "This is… evening!",
+  "ta": ""
+ },
+ "l_82457701": {
+  "en": "Ooh! We call this… evening!",
+  "ta": ""
+ },
+ "l_13e73c67": {
+  "en": "Yes! Night!",
+  "ta": ""
+ },
+ "l_c7002ba3": {
+  "en": "Night!",
+  "ta": ""
+ },
+ "l_4923cf63": {
+  "en": "This is… night!",
+  "ta": ""
+ },
+ "l_411b5ad9": {
+  "en": "Ooh! We call this… night!",
+  "ta": ""
+ },
+ "l_438415e8": {
+  "en": "Yes! Today!",
+  "ta": ""
+ },
+ "l_bc99becb": {
+  "en": "Today!",
+  "ta": ""
+ },
+ "l_41258c76": {
+  "en": "This is… today!",
+  "ta": ""
+ },
+ "l_69973a11": {
+  "en": "Ooh! We call this… today!",
   "ta": ""
  },
  "l_08fcb28d": {
@@ -1892,84 +2804,140 @@
   "en": "How does he feel?",
   "ta": ""
  },
- "l_c665ce3d": {
-  "en": "He feels sad.",
+ "l_d9b65b11": {
+  "en": "Yes! He feels sad.",
   "ta": ""
  },
  "l_2f6387a9": {
   "en": "What is she doing?",
   "ta": ""
  },
- "l_542f7798": {
-  "en": "She is swimming.",
+ "l_25b60e4f": {
+  "en": "Yes! She is swimming.",
   "ta": ""
  },
  "l_44086c75": {
   "en": "How does she feel?",
   "ta": ""
  },
- "l_c0fdf492": {
-  "en": "She feels excited!",
+ "l_5826d8f4": {
+  "en": "Yes! She feels excited!",
   "ta": ""
  },
  "l_d4cc54ce": {
   "en": "Put your day in order: morning, school, evening, night!",
   "ta": ""
  },
- "l_03955900": {
-  "en": "In the morning, I woke up.",
+ "l_06b33bc7": {
+  "en": "In the morning, you woke up.",
   "ta": ""
  },
- "l_0ec3c920": {
-  "en": "Then I went to school.",
+ "l_4a83fe4f": {
+  "en": "Then you went to school.",
   "ta": ""
  },
- "l_025c7807": {
-  "en": "In the evening, I practised piano.",
+ "l_f3ccfcd0": {
+  "en": "In the evening, you practised piano.",
   "ta": ""
  },
- "l_93a982cc": {
-  "en": "At night, I slept.",
+ "l_7e664d77": {
+  "en": "At night, you slept.",
   "ta": ""
  },
- "l_1eb4cea3": {
-  "en": "Good evening everyone!",
+ "l_3d9b1077": {
+  "en": "Say good evening to everyone!",
   "ta": ""
  },
- "l_fce7f3bf": {
-  "en": "Today I went to school. I played with my friend.",
+ "l_0bf4f1e3": {
+  "en": "What did you do today?",
   "ta": ""
  },
- "l_25f76bd0": {
-  "en": "Now I feel happy and tired. Thank you!",
+ "l_94204dd7": {
+  "en": "What did you do in the evening?",
   "ta": ""
  },
- "l_eaf14a01": {
-  "en": "lion",
+ "l_ec029568": {
+  "en": "How do you feel now?",
   "ta": ""
  },
- "l_0ae9e4de": {
-  "en": "elephant",
+ "l_90673b55": {
+  "en": "Yes! Lion!",
   "ta": ""
  },
- "l_8bbddb4a": {
-  "en": "cow",
+ "l_eb41e26c": {
+  "en": "Lion!",
   "ta": ""
  },
- "l_ab9a418f": {
-  "en": "parrot",
+ "l_cb412fb7": {
+  "en": "This is… lion!",
   "ta": ""
  },
- "l_ab87d24b": {
-  "en": "monkey",
+ "l_2f2cfabd": {
+  "en": "Ooh! We call this… lion!",
   "ta": ""
  },
- "l_52fdc725": {
-  "en": "The elephant is big.",
+ "l_abe7a19c": {
+  "en": "Yes! Elephant!",
   "ta": ""
  },
- "l_02aff74b": {
-  "en": "It lives in the forest.",
+ "l_ce8f9762": {
+  "en": "Elephant!",
+  "ta": ""
+ },
+ "l_5283503d": {
+  "en": "This is… elephant!",
+  "ta": ""
+ },
+ "l_4911a46d": {
+  "en": "Ooh! We call this… elephant!",
+  "ta": ""
+ },
+ "l_ef9f9e15": {
+  "en": "Yes! Cow!",
+  "ta": ""
+ },
+ "l_e5df23b7": {
+  "en": "Cow!",
+  "ta": ""
+ },
+ "l_a30e96f5": {
+  "en": "This is… cow!",
+  "ta": ""
+ },
+ "l_ac296279": {
+  "en": "Ooh! We call this… cow!",
+  "ta": ""
+ },
+ "l_1a1e59ad": {
+  "en": "Yes! Parrot!",
+  "ta": ""
+ },
+ "l_f6a0a170": {
+  "en": "Parrot!",
+  "ta": ""
+ },
+ "l_aa43d4af": {
+  "en": "This is… parrot!",
+  "ta": ""
+ },
+ "l_7393325e": {
+  "en": "Ooh! We call this… parrot!",
+  "ta": ""
+ },
+ "l_f60c034b": {
+  "en": "Yes! Monkey!",
+  "ta": ""
+ },
+ "l_fe24c5f6": {
+  "en": "Monkey!",
+  "ta": ""
+ },
+ "l_2beedbc6": {
+  "en": "This is… monkey!",
+  "ta": ""
+ },
+ "l_1e31a6c8": {
+  "en": "Ooh! We call this… monkey!",
   "ta": ""
  },
  "l_ac2ba2c8": {
@@ -1980,32 +2948,32 @@
   "en": "Walk like an elephant!",
   "ta": ""
  },
- "l_5d8e5fc1": {
-  "en": "I am an elephant!",
+ "l_62375f80": {
+  "en": "You are an elephant!",
   "ta": ""
  },
  "l_d4e50aad": {
   "en": "Roar like a lion!",
   "ta": ""
  },
- "l_ad1ecd62": {
-  "en": "I am a lion! Roar!",
+ "l_9afc32b5": {
+  "en": "You are a lion! Roar!",
   "ta": ""
  },
  "l_4841dad7": {
   "en": "Jump like a monkey!",
   "ta": ""
  },
- "l_ad671270": {
-  "en": "I am a monkey!",
+ "l_9ad76042": {
+  "en": "You are a monkey!",
   "ta": ""
  },
  "l_e15c9191": {
   "en": "Fly like a parrot!",
   "ta": ""
  },
- "l_e4c6537e": {
-  "en": "I am a parrot!",
+ "l_2d55a785": {
+  "en": "You are a parrot!",
   "ta": ""
  },
  "l_d38ca941": {
@@ -2016,68 +2984,124 @@
   "en": "It is big. It is grey. It has a long trunk.",
   "ta": ""
  },
- "l_009d405b": {
-  "en": "Is it an elephant?",
+ "l_0f92f555": {
+  "en": "Yes! It is an elephant!",
   "ta": ""
  },
  "l_9ab0d1ec": {
   "en": "It is green. It can fly. It can talk!",
   "ta": ""
  },
- "l_a15f31dd": {
-  "en": "Is it a parrot?",
+ "l_2d983bbf": {
+  "en": "Yes! It is a parrot!",
   "ta": ""
  },
  "l_0cfcebca": {
   "en": "It is white. It gives milk. It says moo.",
   "ta": ""
  },
- "l_0b82d26b": {
-  "en": "Is it a cow?",
+ "l_842cc5a8": {
+  "en": "Yes! It is a cow!",
   "ta": ""
  },
  "l_b8ca49e3": {
   "en": "It has a long tail. It loves bananas. It climbs trees.",
   "ta": ""
  },
- "l_e85ffc1f": {
-  "en": "Is it a monkey?",
+ "l_a2c0a0dc": {
+  "en": "Yes! It is a monkey!",
   "ta": ""
  },
- "l_c71a6fff": {
-  "en": "My favourite animal is the elephant.",
+ "l_71412674": {
+  "en": "What is your favourite animal?",
   "ta": ""
  },
- "l_d3e21a26": {
-  "en": "It is big and grey.",
+ "l_692bfd02": {
+  "en": "What does it look like?",
   "ta": ""
  },
- "l_d9b85eec": {
-  "en": "It has a long trunk. It lives in the forest.",
+ "l_cf1898d7": {
+  "en": "Where does it live?",
   "ta": ""
  },
- "l_ce4151ff": {
-  "en": "park",
+ "l_388b9010": {
+  "en": "Yes! Park!",
   "ta": ""
  },
- "l_5042d146": {
-  "en": "shop",
+ "l_c7aa5fe2": {
+  "en": "Park!",
   "ta": ""
  },
- "l_2b2d005e": {
-  "en": "hospital",
+ "l_179abc08": {
+  "en": "This is… park!",
   "ta": ""
  },
- "l_1f24cea8": {
-  "en": "temple",
+ "l_14902278": {
+  "en": "Ooh! We call this… park!",
   "ta": ""
  },
- "l_5c478416": {
-  "en": "bus stop",
+ "l_e468de45": {
+  "en": "Yes! Shop!",
   "ta": ""
  },
- "l_1b001a7a": {
-  "en": "I go to the park to play.",
+ "l_5373f0d3": {
+  "en": "Shop!",
+  "ta": ""
+ },
+ "l_cce793b1": {
+  "en": "This is… shop!",
+  "ta": ""
+ },
+ "l_6324813b": {
+  "en": "Ooh! We call this… shop!",
+  "ta": ""
+ },
+ "l_fe66906f": {
+  "en": "Yes! Hospital!",
+  "ta": ""
+ },
+ "l_e2c19324": {
+  "en": "Hospital!",
+  "ta": ""
+ },
+ "l_98b59634": {
+  "en": "This is… hospital!",
+  "ta": ""
+ },
+ "l_698f9c1e": {
+  "en": "Ooh! We call this… hospital!",
+  "ta": ""
+ },
+ "l_c867edc6": {
+  "en": "Yes! Temple!",
+  "ta": ""
+ },
+ "l_6e882c57": {
+  "en": "Temple!",
+  "ta": ""
+ },
+ "l_09a68ed6": {
+  "en": "This is… temple!",
+  "ta": ""
+ },
+ "l_535e1b95": {
+  "en": "Ooh! We call this… temple!",
+  "ta": ""
+ },
+ "l_83aa210e": {
+  "en": "Yes! Bus stop!",
+  "ta": ""
+ },
+ "l_49e60994": {
+  "en": "Bus stop!",
+  "ta": ""
+ },
+ "l_33d794c4": {
+  "en": "This is… bus stop!",
+  "ta": ""
+ },
+ "l_c633cbfb": {
+  "en": "Ooh! We call this… bus stop!",
   "ta": ""
  },
  "l_d902cfb6": {
@@ -2088,24 +3112,24 @@
   "en": "I spy a place where we buy things.",
   "ta": ""
  },
- "l_860dbbb3": {
-  "en": "Is it the shop?",
+ "l_57b568ec": {
+  "en": "Yes! It is the shop!",
   "ta": ""
  },
  "l_18b620b6": {
   "en": "I spy a place where we go when we are sick.",
   "ta": ""
  },
- "l_c6301210": {
-  "en": "Is it the hospital?",
+ "l_f1ad4afd": {
+  "en": "Yes! It is the hospital!",
   "ta": ""
  },
  "l_b5af6b70": {
   "en": "I spy a place where we wait for the bus.",
   "ta": ""
  },
- "l_91146113": {
-  "en": "Is it the bus stop?",
+ "l_c15d7de4": {
+  "en": "Yes! It is the bus stop!",
   "ta": ""
  },
  "l_7d449fcb": {
@@ -2116,164 +3140,256 @@
   "en": "Where are we going?",
   "ta": ""
  },
- "l_63f7020e": {
-  "en": "We are going to the park. I go to the park to play on the swing.",
+ "l_af3afeef": {
+  "en": "You are going to the park. You go to the park to play on the swing.",
   "ta": ""
  },
- "l_191e1ea8": {
-  "en": "We are going to the shop. I go to the shop to buy fruits.",
+ "l_bbaee03c": {
+  "en": "You are going to the shop. You go to the shop to buy fruits.",
   "ta": ""
  },
- "l_b07322ea": {
-  "en": "We are going to the temple. I go to the temple to pray.",
+ "l_93086b51": {
+  "en": "You are going to the temple. You go to the temple to pray.",
   "ta": ""
  },
  "l_8a774a55": {
   "en": "Where do we go when we are sick?",
   "ta": ""
  },
- "l_98b18ffa": {
-  "en": "We go to the hospital.",
-  "ta": ""
- },
  "l_3be00906": {
   "en": "Where do we wait for the bus?",
   "ta": ""
  },
- "l_790a42e3": {
-  "en": "We wait at the bus stop.",
+ "l_c00e8c34": {
+  "en": "Why do you go to the park?",
   "ta": ""
  },
- "l_3a1580cd": {
-  "en": "I go to the shop to buy fruits.",
+ "l_c31291b8": {
+  "en": "Why do you go to the shop?",
   "ta": ""
  },
- "l_a110e6b9": {
-  "en": "what",
+ "l_1181d1e5": {
+  "en": "Yes! What!",
   "ta": ""
  },
- "l_46148cc3": {
-  "en": "where",
+ "l_711b041b": {
+  "en": "What!",
   "ta": ""
  },
- "l_b7adf779": {
-  "en": "who",
+ "l_9d22b896": {
+  "en": "This is… what!",
   "ta": ""
  },
- "l_10cff403": {
-  "en": "why",
+ "l_29db0405": {
+  "en": "Ooh! We call this… what!",
   "ta": ""
  },
- "l_0b064373": {
-  "en": "how",
+ "l_806dde1a": {
+  "en": "Yes! Where!",
   "ta": ""
  },
- "l_21eb497b": {
-  "en": "What is your name?",
+ "l_532bbf4a": {
+  "en": "Where!",
   "ta": ""
  },
- "l_95ff3ccd": {
-  "en": "Where is the ball?",
+ "l_ea3ffd5c": {
+  "en": "This is… where!",
+  "ta": ""
+ },
+ "l_349b30e6": {
+  "en": "Ooh! We call this… where!",
+  "ta": ""
+ },
+ "l_80dac030": {
+  "en": "Yes! Who!",
+  "ta": ""
+ },
+ "l_6bdb5145": {
+  "en": "Who!",
+  "ta": ""
+ },
+ "l_3554589b": {
+  "en": "This is… who!",
+  "ta": ""
+ },
+ "l_9cb637f0": {
+  "en": "Ooh! We call this… who!",
+  "ta": ""
+ },
+ "l_3869a966": {
+  "en": "Yes! Why!",
+  "ta": ""
+ },
+ "l_5164feab": {
+  "en": "Why!",
+  "ta": ""
+ },
+ "l_af0b82d4": {
+  "en": "This is… why!",
+  "ta": ""
+ },
+ "l_81742e70": {
+  "en": "Ooh! We call this… why!",
+  "ta": ""
+ },
+ "l_3a37df19": {
+  "en": "Yes! How!",
+  "ta": ""
+ },
+ "l_9526328e": {
+  "en": "How!",
+  "ta": ""
+ },
+ "l_98ba6651": {
+  "en": "This is… how!",
+  "ta": ""
+ },
+ "l_91b5bb37": {
+  "en": "Ooh! We call this… how!",
   "ta": ""
  },
  "l_8a5d50b5": {
   "en": "Ring ring! Call Kili and ask questions!",
   "ta": ""
  },
- "l_4da5e428": {
-  "en": "Hello! How are you?",
+ "l_449c243c": {
+  "en": "Ring ring! Hello? Who is calling?",
   "ta": ""
  },
- "l_a370afc6": {
-  "en": "I am fine, thank you!",
+ "l_665f593d": {
+  "en": "Ask me a question!",
   "ta": ""
  },
- "l_99d1c5c1": {
-  "en": "What are you doing?",
-  "ta": ""
- },
- "l_356048d9": {
-  "en": "I am eating a mango.",
-  "ta": ""
- },
- "l_a24ed6fd": {
-  "en": "Where are you?",
-  "ta": ""
- },
- "l_06e59e2a": {
-  "en": "I am in the tree!",
+ "l_63003188": {
+  "en": "Ask me another question!",
   "ta": ""
  },
  "l_2ae09df4": {
   "en": "You are the reporter! Interview Kili with your mic.",
   "ta": ""
  },
- "l_d25e3756": {
-  "en": "Hello, what is your name?",
+ "l_d9070106": {
+  "en": "Hello, reporter! Ask me your first question!",
   "ta": ""
  },
- "l_ee3e31d1": {
-  "en": "My name is Kili.",
+ "l_90e9d256": {
+  "en": "Ask me one more!",
   "ta": ""
  },
- "l_a56fb273": {
-  "en": "What do you like to eat?",
+ "l_6dbf1231": {
+  "en": "One last question!",
   "ta": ""
  },
- "l_0fe4f4c2": {
-  "en": "I like to eat mangoes.",
+ "l_0817bdd3": {
+  "en": "Thank you, reporter! What a great interview!",
   "ta": ""
  },
- "l_ef2e9e1f": {
-  "en": "Why do you like mangoes?",
+ "l_91fe3f5c": {
+  "en": "Ask everyone a question!",
   "ta": ""
  },
- "l_767f95db": {
-  "en": "Because they are sweet and yummy! Thank you, reporter!",
+ "l_c5f1cbde": {
+  "en": "Ask another question!",
   "ta": ""
  },
- "l_210e7830": {
-  "en": "Where do you live?",
+ "l_516ad163": {
+  "en": "Ask one more question!",
   "ta": ""
  },
- "l_535f233d": {
-  "en": "Who is your friend?",
+ "l_c5310775": {
+  "en": "And one last question!",
   "ta": ""
  },
- "l_e857ca23": {
-  "en": "crow",
+ "l_2018269f": {
+  "en": "Yes! Crow!",
   "ta": ""
  },
- "l_cb79bd0c": {
-  "en": "pot",
+ "l_216b9466": {
+  "en": "Crow!",
   "ta": ""
  },
- "l_4c0d2469": {
-  "en": "stones",
+ "l_6b4ac3d3": {
+  "en": "This is… crow!",
   "ta": ""
  },
- "l_6d5a4592": {
-  "en": "water",
+ "l_c0d94b50": {
+  "en": "Ooh! We call this… crow!",
   "ta": ""
  },
- "l_31a02cf9": {
-  "en": "thirsty",
+ "l_6ddcb3ee": {
+  "en": "Yes! Pot!",
   "ta": ""
  },
- "l_5b1321ad": {
-  "en": "First… then… finally…",
+ "l_47b5d604": {
+  "en": "Pot!",
+  "ta": ""
+ },
+ "l_26f8af2b": {
+  "en": "This is… pot!",
+  "ta": ""
+ },
+ "l_9293b06d": {
+  "en": "Ooh! We call this… pot!",
+  "ta": ""
+ },
+ "l_e6c35c7c": {
+  "en": "Yes! Stones!",
+  "ta": ""
+ },
+ "l_76878a96": {
+  "en": "Stones!",
+  "ta": ""
+ },
+ "l_15e06d39": {
+  "en": "This is… stones!",
+  "ta": ""
+ },
+ "l_7a5757a3": {
+  "en": "Ooh! We call this… stones!",
+  "ta": ""
+ },
+ "l_5f7f0dc6": {
+  "en": "Yes! Water!",
+  "ta": ""
+ },
+ "l_3fc63d5f": {
+  "en": "Water!",
+  "ta": ""
+ },
+ "l_40371e6a": {
+  "en": "This is… water!",
+  "ta": ""
+ },
+ "l_eb1823e6": {
+  "en": "Ooh! We call this… water!",
+  "ta": ""
+ },
+ "l_67e4575c": {
+  "en": "Yes! Thirsty!",
+  "ta": ""
+ },
+ "l_cd060d3b": {
+  "en": "Thirsty!",
+  "ta": ""
+ },
+ "l_073d8575": {
+  "en": "This is… thirsty!",
+  "ta": ""
+ },
+ "l_77a5a5e1": {
+  "en": "Ooh! We call this… thirsty!",
   "ta": ""
  },
  "l_715caf9d": {
   "en": "Magic Bag with story things!",
   "ta": ""
  },
- "l_b1602188": {
-  "en": "I think it is a stone.",
+ "l_8a907444": {
+  "en": "Yes! It is a stone.",
   "ta": ""
  },
- "l_177662a6": {
-  "en": "I think it is a pot.",
+ "l_5bbb21eb": {
+  "en": "Yes! It is a pot.",
   "ta": ""
  },
  "l_7708c880": {
@@ -2284,40 +3400,20 @@
   "en": "Once upon a time, there was a crow. He was very thirsty. What did he see?",
   "ta": ""
  },
- "l_521141ab": {
-  "en": "He saw a pot.",
-  "ta": ""
- },
  "l_4bd83410": {
   "en": "Was there a lot of water?",
-  "ta": ""
- },
- "l_6f8a1b2f": {
-  "en": "No, only a little water.",
   "ta": ""
  },
  "l_abd26e0f": {
   "en": "What did the clever crow do?",
   "ta": ""
  },
- "l_1d7b87ea": {
-  "en": "Then he put stones in the pot.",
-  "ta": ""
- },
  "l_72f1c0ec": {
   "en": "And then?",
   "ta": ""
  },
- "l_81ec1a11": {
-  "en": "Finally, he drank the water!",
-  "ta": ""
- },
  "l_9506dc71": {
   "en": "What is the moral?",
-  "ta": ""
- },
- "l_827acfe3": {
-  "en": "Think and you can do it!",
   "ta": ""
  },
  "l_a427080e": {
@@ -2336,40 +3432,104 @@
   "en": "Then, he put stones in the pot.",
   "ta": ""
  },
- "l_448696b4": {
-  "en": "Once upon a time, there was a thirsty crow.",
+ "l_81ec1a11": {
+  "en": "Finally, he drank the water!",
   "ta": ""
  },
- "l_d934e482": {
-  "en": "He saw a pot with a little water.",
+ "l_2e333a3d": {
+  "en": "Tell the story! How does it start?",
   "ta": ""
  },
- "l_0d276e0e": {
-  "en": "He put stones in the pot.",
+ "l_8966c692": {
+  "en": "What did the crow see?",
   "ta": ""
  },
- "l_9fb29051": {
-  "en": "show",
+ "l_8adcb224": {
+  "en": "What did he do?",
   "ta": ""
  },
- "l_ac5d84bf": {
-  "en": "stage",
+ "l_2ef87cb6": {
+  "en": "And finally?",
   "ta": ""
  },
- "l_d01593a7": {
-  "en": "story",
+ "l_c4eeddef": {
+  "en": "Yes! Show!",
   "ta": ""
  },
- "l_a49a78f9": {
-  "en": "everyone",
+ "l_7a23d140": {
+  "en": "Show!",
   "ta": ""
  },
- "l_c0b137fe": {
-  "en": "welcome",
+ "l_cb89af6a": {
+  "en": "This is… show!",
   "ta": ""
  },
- "l_044c286a": {
-  "en": "Welcome to my Big Show!",
+ "l_972f40a0": {
+  "en": "Ooh! We call this… show!",
+  "ta": ""
+ },
+ "l_9c137fe1": {
+  "en": "Yes! Stage!",
+  "ta": ""
+ },
+ "l_2b4f5b5b": {
+  "en": "Stage!",
+  "ta": ""
+ },
+ "l_75906374": {
+  "en": "This is… stage!",
+  "ta": ""
+ },
+ "l_6f421df9": {
+  "en": "Ooh! We call this… stage!",
+  "ta": ""
+ },
+ "l_434da50c": {
+  "en": "Yes! Story!",
+  "ta": ""
+ },
+ "l_d32214ae": {
+  "en": "Story!",
+  "ta": ""
+ },
+ "l_1321f55a": {
+  "en": "This is… story!",
+  "ta": ""
+ },
+ "l_c9abeba1": {
+  "en": "Ooh! We call this… story!",
+  "ta": ""
+ },
+ "l_8af237c2": {
+  "en": "Yes! Everyone!",
+  "ta": ""
+ },
+ "l_067a7897": {
+  "en": "Everyone!",
+  "ta": ""
+ },
+ "l_87d91b8a": {
+  "en": "This is… everyone!",
+  "ta": ""
+ },
+ "l_c91d8048": {
+  "en": "Ooh! We call this… everyone!",
+  "ta": ""
+ },
+ "l_24827e1d": {
+  "en": "Yes! Welcome!",
+  "ta": ""
+ },
+ "l_e52e5e6c": {
+  "en": "Welcome!",
+  "ta": ""
+ },
+ "l_053c4b8e": {
+  "en": "This is… welcome!",
+  "ta": ""
+ },
+ "l_eb19f75e": {
+  "en": "Ooh! We call this… welcome!",
   "ta": ""
  },
  "l_e8b9e7f2": {
@@ -2408,44 +3568,48 @@
   "en": "Today is the Big Show! Are you ready?",
   "ta": ""
  },
+ "l_996d23da": {
+  "en": "Yes, you are ready!",
+  "ta": ""
+ },
  "l_095f090b": {
   "en": "What will you do on the stage?",
   "ta": ""
  },
- "l_c01f7148": {
-  "en": "I will tell you a story!",
+ "l_babf1614": {
+  "en": "You will tell me a story!",
   "ta": ""
  },
  "l_c36b702f": {
   "en": "Hooray! Let us ring the bell!",
   "ta": ""
  },
- "l_d052db7d": {
-  "en": "Hello everyone! Welcome to my Big Show.",
+ "l_ecd58351": {
+  "en": "Say hello to everyone!",
   "ta": ""
  },
- "l_3f3d8ec8": {
-  "en": "My name is Nithu. I am five years old.",
+ "l_babce83f": {
+  "en": "Tell everyone about you!",
   "ta": ""
  },
- "l_81ff3573": {
-  "en": "Today I am making fruit salad. First, I wash the fruits.",
+ "l_d36c2a00": {
+  "en": "What do you make in your cooking show?",
   "ta": ""
  },
- "l_baa6a506": {
-  "en": "Then, I mix them. Finally, I eat it!",
+ "l_e1e36816": {
+  "en": "Now tell a story!",
   "ta": ""
  },
- "l_d7499af5": {
-  "en": "Now a story. A thirsty crow saw a pot.",
+ "l_6d61972a": {
+  "en": "What happened next?",
   "ta": ""
  },
- "l_dbc519a9": {
-  "en": "He put stones in the pot. Finally, he drank the water!",
+ "l_89b084df": {
+  "en": "Say thank you to everyone!",
   "ta": ""
  },
- "l_f9810a60": {
-  "en": "Thank you, everyone!",
+ "l_7d21e4fc": {
+  "en": "You are fine, thank me. How are I!",
   "ta": ""
  }
 }

@@ -1,11 +1,17 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { sfx } from '../../lib/sound'
 import { pick, shuffle } from '../../lib/random'
-import p from './phrases.json'
-import { KILI, plainLine, simonLine, type Choice, type Place, type Step, type Turn } from './days'
-import { PicButton, SayIt, useAlive, useRoom, wait } from './room'
+import { KILI, PRAISE, PRAISE_SHORT, plainLine, simonHelp, simonLine, type Place, type Step, type Turn } from './days'
+import { PicButton, useAlive, useListen, useRoom, wait, type Heard } from './room'
+import { WORDS, echo, isQuestion, kiliAnswers, optsFor, recast, replyTo, said, type Opt, NO, YES } from './talk'
 
 type Done = { onDone: () => void }
+
+const nWords = (t?: string) => (t ? t.trim().split(/\s+/).length : 0)
+/** She said a real sentence: Kili says her own words back. Otherwise Kili gives the full sentence. */
+const backOrRecast = (h: Heard, line: string) => (h.text && nWords(h.text) >= 3 && !isQuestion(h.text) ? echo(h.text) : `Yes! ${recast(line)}`)
+/** Didn't catch it twice in a row: stop asking, let her tap (the mic still works). */
+const MISSES = 2
 
 export function StepView({ step, onDone }: { step: Step } & Done) {
   switch (step.kind) {
@@ -24,7 +30,7 @@ export function StepView({ step, onDone }: { step: Step } & Done) {
   }
 }
 
-/** Show a step's name and have Kili introduce it, then run `go`. */
+/** Kili introduces a step, then `go`. */
 function useIntro(intro: string, go: () => void) {
   const room = useRoom()
   const alive = useAlive()
@@ -36,7 +42,7 @@ function useIntro(intro: string, go: () => void) {
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 }
 
-// ---------------- actions: Head-shoulders, Mirror Me, Animal walk ----------------
+// ---------------- actions: Head-shoulders, Mirror Me, Animal walk (a moving game: tap) ----------------
 
 function Actions({ step, onDone }: { step: Extract<Step, { kind: 'actions' }> } & Done) {
   const room = useRoom()
@@ -68,7 +74,7 @@ function Actions({ step, onDone }: { step: Extract<Step, { kind: 'actions' }> } 
     sfx.chime()
     setDoing(pic)
     room.hop()
-    await room.kiliSay(want.me)
+    await room.kiliSay(recast(want.me))
     if (!alive.current) return
     setDoing(null)
     if (i + 1 < order.length) return void call(i + 1)
@@ -87,7 +93,7 @@ function Actions({ step, onDone }: { step: Extract<Step, { kind: 'actions' }> } 
   )
 }
 
-// ---------------- Simon Says (then she is Simon) ----------------
+// ---------------- Simon Says, then she is Simon and gives Kili orders out loud ----------------
 
 function Simon({ step, onDone }: { step: Extract<Step, { kind: 'actions' }> } & Done) {
   const room = useRoom()
@@ -118,8 +124,8 @@ function Simon({ step, onDone }: { step: Extract<Step, { kind: 'actions' }> } & 
     setDoing(null)
     if (i + 1 < rounds.length) return void call(i + 1)
     if (step.swap) {
-      await room.kiliSay(KILI.simonSwap)
-      if (alive.current) setSwap(true)
+      setSwap(true)
+      void L.ask(KILI.simonSwap, opts)
     } else onDone()
   }
 
@@ -155,19 +161,52 @@ function Simon({ step, onDone }: { step: Extract<Step, { kind: 'actions' }> } & 
     void next()
   }
 
+  // Her turn as Simon: she gives the orders, Kili listens and obeys (only after "Simon says").
+  const opts = useMemo(() => optsFor(step.items.map((it) => ({ pic: it.pic, say: it.call }))), [step])
+  const orders = useRef(0)
+  const misses = useRef(0)
+  const L = useListen(async (h) => {
+    if (h.quiet) return 'wait'
+    const it = step.items.find((x) => x.pic === h.opt?.pic)
+    const simon = !!h.tapped || said(h.text, ['simon', 'simon says', 'saimon', 'cyman'])
+    if (h.text && !it) {
+      await room.kiliSay(simonHelp(step.items))
+      return ++misses.current >= MISSES ? 'wait' : 'again'
+    }
+    misses.current = 0
+    const doIt = it ?? pick(step.items)
+    if (!simon && h.text) {
+      sfx.giggle()
+      await room.kiliSay(KILI.simonNoSimon)
+    } else {
+      sfx.chime()
+      setDoing(doIt.pic)
+      room.hop()
+      await room.kiliSay(doIt.me)
+      if (!alive.current) return 'next'
+      setDoing(null)
+    }
+    orders.current++
+    if (orders.current >= 3) {
+      room.hop()
+      await room.kiliSay(KILI.simonDid)
+      onDone()
+      return 'next'
+    }
+    void L.ask(KILI.simonMore, opts)
+    return 'next'
+  })
+
   if (swap)
     return (
       <div className="et-stage">
-        <div className="et-doing et-doing--kili">{step.items.find((x) => step.swap!.toLowerCase().includes(x.call.split(',')[0].toLowerCase()))?.pic ?? '🦘'}</div>
-        <SayIt
-          line={step.swap!}
-          pic="👑"
-          onDone={async () => {
-            room.hop()
-            await room.kiliSay(KILI.simonDid)
-            onDone()
-          }}
-        />
+        <div className="et-doing et-doing--kili">{doing ?? '👑'}</div>
+        <div className="et-grid">
+          {opts.map((o) => (
+            <PicButton key={o.pic} pic={o.pic} onTap={() => L.tap(o)} hint={L.hint} />
+          ))}
+        </div>
+        {L.mic}
       </div>
     )
 
@@ -178,13 +217,13 @@ function Simon({ step, onDone }: { step: Extract<Step, { kind: 'actions' }> } & 
         {step.items.map((it) => (
           <PicButton key={it.pic} pic={it.pic} size="l" onTap={() => void tap(it.pic)} />
         ))}
-        <PicButton pic="✋" label="Stand still" size="l" onTap={() => void tap('still')} />
+        <PicButton pic="✋" size="l" onTap={() => void tap('still')} />
       </div>
     </div>
   )
 }
 
-// ---------------- choose: Mirror faces, Magic Bag, I Spy, Odd One Out, Guess Who ----------------
+// ---------------- choose: faces, Magic Bag, I Spy, Odd One Out, Guess Who… say it or tap it ----------------
 
 function PlaceScene({ place }: { place: Place }) {
   return (
@@ -199,16 +238,17 @@ function Choose({ step, onDone }: { step: Extract<Step, { kind: 'choose' }> } & 
   const room = useRoom()
   const alive = useAlive()
   const [i, setI] = useState(-1)
-  const [phase, setPhase] = useState<'dance' | 'ask' | 'say'>('ask')
+  const [phase, setPhase] = useState<'dance' | 'ask'>('ask')
   const [wrong, setWrong] = useState<string | null>(null)
   const [right, setRight] = useState<string | null>(null)
-  const busy = useRef(true)
+  const iRef = useRef(-1)
   const r = step.rounds[i]
+  const optsOf = (n: number) => optsFor(step.rounds[n].choices.map((c) => ({ pic: c.pic, say: c.say })))
 
   const start = async (n: number) => {
     setI(n)
+    iRef.current = n
     setRight(null)
-    busy.current = true
     if (step.look === 'freeze') {
       setPhase('dance')
       for (let k = 0; k < 8; k++) {
@@ -219,31 +259,46 @@ function Choose({ step, onDone }: { step: Extract<Step, { kind: 'choose' }> } & 
       await room.kiliSay(KILI.freeze)
     }
     setPhase('ask')
-    await room.kiliSay(step.rounds[n].ask)
-    busy.current = false
+    void L.ask(step.rounds[n].ask, optsOf(n))
   }
   useIntro(step.intro, () => void start(0))
 
-  const tap = async (c: Choice) => {
-    if (busy.current || !r) return
+  const misses = useRef(0)
+  const L = useListen(async (h) => {
+    const round = step.rounds[iRef.current]
+    if (h.quiet) return 'wait'
+    const c = round.choices.find((x) => x.pic === h.opt?.pic)
+    if (!c || !c.right) misses.current++
+    if (!c) {
+      if (h.text) {
+        await room.kiliSay(misses.current >= MISSES ? KILI.tellOrTap : KILI.whichOne)
+        return misses.current >= MISSES ? 'wait' : 'again'
+      }
+      await room.kiliSay(KILI.tapIt)
+      return 'wait'
+    }
     if (!c.right) {
       sfx.boing()
       setWrong(c.pic)
-      window.setTimeout(() => setWrong(null), 500)
-      busy.current = true
-      await room.kiliSay(p.tryAnother)
-      busy.current = false
-      return
+      window.setTimeout(() => setWrong(null), 600)
+      await room.kiliSay(KILI.thinkAgain)
+      return misses.current >= MISSES + 1 ? 'wait' : 'again'
     }
-    busy.current = true
+    misses.current = 0
     sfx.chime()
     setRight(c.pic)
-    await wait(500)
-    if (alive.current) setPhase('say')
-  }
+    room.hop()
+    await room.kiliSay(backOrRecast(h, round.answer))
+    if (!alive.current) return 'next'
+    await wait(300)
+    if (iRef.current + 1 < step.rounds.length) void start(iRef.current + 1)
+    else onDone()
+    return 'next'
+  })
 
   if (!r) return <div className="et-stage" />
   const reveal = right !== null
+  const opts = optsOf(i)
   return (
     <div className={`et-stage et-choose et-choose--${step.look ?? 'plain'}`}>
       {phase === 'dance' && <div className="et-doing et-dance">💃</div>}
@@ -261,96 +316,101 @@ function Choose({ step, onDone }: { step: Extract<Step, { kind: 'choose' }> } & 
         </div>
       )}
       {phase === 'ask' && (
-        <div className={`et-grid ${r.choices.length > 3 ? 'et-grid--4' : ''}`}>
-          {r.choices.map((c) => (
-            <PicButton
-              key={c.pic}
-              pic={c.pic}
-              label={c.say && c.say.split(' ').length === 1 ? c.say : undefined}
-              onTap={() => void tap(c)}
-              state={wrong === c.pic ? 'wrong' : right === c.pic ? 'right' : right ? 'dim' : undefined}
-            />
-          ))}
-        </div>
-      )}
-      {phase === 'say' && (
-        <SayIt
-          key={i}
-          line={r.answer}
-          pic={right ?? undefined}
-          onDone={() => (i + 1 < step.rounds.length ? void start(i + 1) : onDone())}
-        />
+        <>
+          <div className={`et-grid ${r.choices.length > 3 ? 'et-grid--4' : ''}`}>
+            {opts.map((o) => (
+              <PicButton
+                key={o.pic}
+                pic={o.pic}
+                onTap={() => !right && L.tap(o)}
+                hint={L.hint}
+                state={wrong === o.pic ? 'wrong' : right === o.pic ? 'right' : right ? 'dim' : undefined}
+              />
+            ))}
+          </div>
+          {L.mic}
+        </>
       )}
     </div>
   )
 }
 
-// ---------------- Yes / No Run ----------------
+// ---------------- Yes / No Run: say yes or no (or run to a wall) ----------------
+
+const YES_OPT: Opt = { pic: '✅', keys: YES }
+const NO_OPT: Opt = { pic: '❌', keys: NO, neg: true }
 
 function YesNo({ step, onDone }: { step: Extract<Step, { kind: 'yesno' }> } & Done) {
   const room = useRoom()
   const alive = useAlive()
   const [i, setI] = useState(-1)
   const [ran, setRan] = useState<'yes' | 'no' | null>(null)
-  const [saying, setSaying] = useState(false)
-  const busy = useRef(true)
+  const iRef = useRef(-1)
   const r = step.rounds[i]
 
-  const start = async (n: number) => {
+  const start = (n: number) => {
     setI(n)
+    iRef.current = n
     setRan(null)
-    setSaying(false)
-    busy.current = true
-    await room.kiliSay([step.rounds[n].say, KILI.yesOrNo])
-    busy.current = false
+    void L.ask([step.rounds[n].say, KILI.yesOrNo], [NO_OPT, YES_OPT])
   }
-  useIntro(step.intro, () => void start(0))
+  useIntro(step.intro, () => start(0))
 
-  const run = async (side: 'yes' | 'no') => {
-    if (busy.current || !r) return
-    busy.current = true
+  const misses = useRef(0)
+  const L = useListen(async (h) => {
+    const round = step.rounds[iRef.current]
+    if (h.quiet) return 'wait'
+    if (!h.opt) {
+      if (h.text) {
+        misses.current++
+        await room.kiliSay(misses.current >= MISSES ? KILI.tellOrTap : KILI.yesOrNo)
+        return misses.current >= MISSES ? 'wait' : 'again'
+      }
+      await room.kiliSay(KILI.tapIt)
+      return 'wait'
+    }
+    const side = h.opt.neg ? 'no' : 'yes'
     setRan(side)
-    if ((side === 'yes') !== r.yes) {
+    if ((side === 'yes') !== round.yes) {
       sfx.boing()
       await room.kiliSay(KILI.thinkAgain)
-      if (!alive.current) return
-      setRan(null)
-      busy.current = false
-      return
+      if (alive.current) setRan(null)
+      return ++misses.current >= MISSES + 1 ? 'wait' : 'again'
     }
+    misses.current = 0
     sfx.chime()
-    await wait(700)
-    if (alive.current) setSaying(true)
-  }
+    room.hop()
+    const own = h.text && nWords(h.text) >= 3 && !isQuestion(h.text)
+    await room.kiliSay(own ? echo(h.text!) : round.answer)
+    if (!alive.current) return 'next'
+    if (iRef.current + 1 < step.rounds.length) start(iRef.current + 1)
+    else onDone()
+    return 'next'
+  })
 
   if (!r) return <div className="et-stage" />
   return (
     <div className="et-stage et-yesno">
-      {!saying ? (
-        <>
-          <div className="et-yesno__q">
-            <span className="et-show">{r.pic}</span>
-            <p>{r.say}</p>
-          </div>
-          <div className="et-yesno__walls">
-            <button className={`et-wall et-wall--yes ${ran === 'yes' ? 'et-wall--ran' : ''}`} onClick={() => void run('yes')}>
-              ✅<span>Yes</span>
-            </button>
-            <button className={`et-wall et-wall--no ${ran === 'no' ? 'et-wall--ran' : ''}`} onClick={() => void run('no')}>
-              ❌<span>No</span>
-            </button>
-          </div>
-        </>
-      ) : (
-        <SayIt key={i} line={r.answer} pic={r.pic} onDone={() => (i + 1 < step.rounds.length ? void start(i + 1) : onDone())} />
-      )}
+      <div className="et-yesno__q">
+        <span className="et-show">{r.pic}</span>
+      </div>
+      <div className="et-yesno__walls">
+        <button className={`et-wall et-wall--yes ${ran === 'yes' ? 'et-wall--ran' : ''} ${L.hint && !ran ? 'et-pulse' : ''}`} onClick={() => L.tap(YES_OPT)}>
+          ✅
+        </button>
+        <button className={`et-wall et-wall--no ${ran === 'no' ? 'et-wall--ran' : ''} ${L.hint && !ran ? 'et-pulse' : ''}`} onClick={() => L.tap(NO_OPT)}>
+          ❌
+        </button>
+      </div>
+      {L.mic}
     </div>
   )
 }
 
-// ---------------- Talk: role-play dialogues (Hot Potato, shop, phone, interview, story…) ----------------
+// ---------------- Talk: a real chat. Kili asks, she answers in her own words, Kili answers HER. ----------------
 
 const DECOR: Record<string, string> = { ball: '⚽', phone: '📞', shop: '🏪', car: '🚗', mic: '🎤', story: '📖', poster: '🖼️' }
+const FIRST_PERSON = /\b(I|I'm|my|me|we|our)\b/
 
 export function Talk({ step, onDone, turns: given }: { step?: Extract<Step, { kind: 'talk' }>; turns?: Turn[] } & Done) {
   const room = useRoom()
@@ -359,15 +419,26 @@ export function Talk({ step, onDone, turns: given }: { step?: Extract<Step, { ki
   const look = step?.look
   const [i, setI] = useState(-1)
   const [passing, setPassing] = useState(false)
-  const [picked, setPicked] = useState<Choice | null>(null)
+  const [lit, setLit] = useState<string | null>(null)
   const [poster, setPoster] = useState<string[]>([])
   const [scenePic, setScenePic] = useState<string | null>(null)
+  const iRef = useRef(-1)
+  const role = useRef<{ as?: string }>({})
+  const ctx = useRef({ asked: false, scripted: false, model: '' })
+
+  const optsOf = (t: Turn): Opt[] => {
+    if ('pick' in t) return optsFor(t.pick)
+    if ('me' in t)
+      return [{ pic: t.pic ?? '👍', keys: WORDS[t.pic ?? ''] ?? [], recast: FIRST_PERSON.test(t.me) && !isQuestion(t.me) ? recast(t.me) : undefined }]
+    return []
+  }
 
   const run = async (n: number) => {
     if (!alive.current) return
     if (n >= turns.length) return onDone()
-    setPicked(null)
+    setLit(null)
     setI(n)
+    iRef.current = n
     const t = turns[n]
     if ('kili' in t) {
       if (t.pic) setScenePic(t.pic)
@@ -381,10 +452,50 @@ export function Talk({ step, onDone, turns: given }: { step?: Extract<Step, { ki
         setPassing(false)
         sfx.pop()
       }
+      role.current = { as: t.as }
       await room.kiliSay(t.kili, { mood: t.mood, as: t.as })
       return void run(n + 1)
     }
+    // Her turn.
+    const prev = turns[n - 1]
+    const next = turns[n + 1]
+    ctx.current = {
+      asked: !!prev && 'kili' in prev && /\?\s*$/.test(prev.kili),
+      // Kili's next line is her scripted answer (a statement), not another question or a prompt.
+      scripted: !!next && 'kili' in next && !/\?\s*$/.test(next.kili) && !/\bask\b|question/i.test(next.kili),
+      model: 'me' in t ? t.me : '',
+    }
+    const cue = t.cue ?? (prev && 'kili' in prev ? undefined : KILI.yourTurn)
+    void L.ask(cue, optsOf(t), role.current)
   }
+
+  const L = useListen(async (h) => {
+    const t = turns[iRef.current]
+    const c = ctx.current
+    if (h.opt) {
+      setLit(h.opt.pic)
+      if (h.text) sfx.chime()
+    }
+    let line: string | null
+    if (h.quiet) line = c.scripted ? null : KILI.okayLater
+    else if (h.tapped && isQuestion(c.model)) line = c.scripted ? null : kiliAnswers(c.model)
+    else if (h.tapped && !h.tapped.recast) line = c.scripted ? null : pick(PRAISE_SHORT)
+    else line = replyTo({ text: h.text, tapped: h.tapped, matched: h.opt }, c)
+    // Heard her voice but couldn't make out the words: a warm reply, never a guess.
+    if (!line && !h.text && !h.tapped && !h.quiet && !c.scripted) line = pick(PRAISE)
+    if (line) {
+      room.hop()
+      await room.kiliSay(line, role.current)
+    }
+    if (!alive.current) return 'next'
+    if (look === 'poster') {
+      const pic = h.opt?.pic ?? ('pic' in t ? t.pic : undefined)
+      if (pic) setPoster((x) => (x.includes(pic) ? x : [...x, pic]))
+    }
+    void run(iRef.current + 1)
+    return 'next'
+  })
+
   useEffect(() => {
     void (async () => {
       if (look === 'phone') {
@@ -397,6 +508,8 @@ export function Talk({ step, onDone, turns: given }: { step?: Extract<Step, { ki
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
   const t = turns[i]
+  const mine = t && !('kili' in t)
+  const opts = mine ? optsOf(t) : []
   return (
     <div className={`et-stage et-talk et-talk--${look ?? 'plain'}`}>
       {look && <div className="et-decor">{DECOR[look]}</div>}
@@ -410,130 +523,118 @@ export function Talk({ step, onDone, turns: given }: { step?: Extract<Step, { ki
         </div>
       )}
       {t && 'kili' in t && scenePic && <div className="et-show et-show--scene">{scenePic}</div>}
-      {t && 'me' in t && (
-        <SayIt
-          key={i}
-          line={t.me}
-          pic={t.pic}
-          onDone={() => {
-            if (look === 'poster' && t.pic) setPoster((x) => [...x, t.pic!])
-            void run(i + 1)
-          }}
-        />
-      )}
-      {t && 'pick' in t && !picked && (
-        <div className="et-picks">
-          {t.pick.map((c) => (
-            <button
-              key={c.say}
-              className="et-pickcard"
-              onClick={() => {
-                sfx.pop()
-                setPicked(c)
-              }}
-            >
-              <span className="et-pickcard__pic">{c.pic}</span>
-              <span className="et-pickcard__text">{c.say}</span>
-            </button>
-          ))}
-        </div>
-      )}
-      {t && 'pick' in t && picked && (
-        <SayIt
-          key={`p${i}`}
-          line={picked.say}
-          pic={picked.pic}
-          onDone={() => {
-            if (look === 'poster') setPoster((x) => [...x, picked.pic])
-            void run(i + 1)
-          }}
-        />
+      {mine && (
+        <>
+          <div className="et-grid">
+            {opts.map((o) => (
+              <PicButton
+                key={o.pic}
+                pic={o.pic}
+                onTap={() => !lit && L.tap(o)}
+                hint={L.hint}
+                state={lit === o.pic ? 'right' : lit ? 'dim' : undefined}
+              />
+            ))}
+          </div>
+          {L.mic}
+        </>
       )}
     </div>
   )
 }
 
-// ---------------- Order: cooking steps, my day, story retelling ----------------
+// ---------------- Order: cooking steps, my day, the story. Tell Kili what comes next. ----------------
 
 function Order({ step, onDone }: { step: Extract<Step, { kind: 'order' }> } & Done) {
   const room = useRoom()
   const alive = useAlive()
   const cards = useMemo(() => shuffle(step.steps), [step])
+  const opts = useMemo(() => optsFor(step.steps), [step])
   const [placed, setPlaced] = useState(0)
-  const [saying, setSaying] = useState(false)
   const [wrong, setWrong] = useState<string | null>(null)
-  const busy = useRef(true)
-  useIntro(step.intro, () => (busy.current = false))
+  const placedRef = useRef(0)
+  useIntro(step.intro, () => void L.ask(/first\?/i.test(step.intro) ? undefined : KILI.whatFirst, opts))
 
-  const tap = async (s: { pic: string; say: string }) => {
-    if (busy.current || saying) return
-    if (s.pic !== step.steps[placed].pic) {
-      sfx.boing()
-      setWrong(s.pic)
-      window.setTimeout(() => setWrong(null), 500)
-      busy.current = true
-      await room.kiliSay(placed === 0 ? KILI.whatFirst : KILI.whatNext)
-      busy.current = false
-      return
+  const misses = useRef(0)
+  const L = useListen(async (h) => {
+    const n = placedRef.current
+    if (h.quiet) return 'wait'
+    const at = step.steps.findIndex((s) => s.pic === h.opt?.pic)
+    if (at !== n) misses.current++
+    if (at < 0) {
+      if (h.text) {
+        await room.kiliSay(misses.current >= MISSES ? KILI.tellOrTap : KILI.whichOne)
+        return misses.current >= MISSES ? 'wait' : 'again'
+      }
+      await room.kiliSay(KILI.tapIt)
+      return 'wait'
     }
+    if (at < n) return misses.current >= MISSES ? 'wait' : 'again'
+    if (at > n) {
+      sfx.boing()
+      setWrong(h.opt!.pic)
+      window.setTimeout(() => setWrong(null), 600)
+      await room.kiliSay(n === 0 ? KILI.whatFirst : KILI.comesLater)
+      return misses.current >= MISSES + 1 ? 'wait' : 'again'
+    }
+    misses.current = 0
     sfx.chime()
-    setPlaced((n) => n + 1)
-    setSaying(true)
-  }
+    placedRef.current = n + 1
+    setPlaced(n + 1)
+    room.hop()
+    const own = h.text && nWords(h.text) >= 3 && !isQuestion(h.text)
+    await room.kiliSay(own ? echo(h.text!) : recast(step.steps[n].say))
+    if (!alive.current) return 'next'
+    if (n + 1 >= step.steps.length) {
+      onDone()
+      return 'next'
+    }
+    void L.ask(KILI.whatNext, opts.filter((_, k) => k > n))
+    return 'next'
+  })
 
-  const current = step.steps[placed - 1]
   return (
     <div className="et-stage et-order">
       <div className="et-slots">
         {step.steps.map((s, n) => (
           <div key={s.pic} className={`et-slot ${n < placed ? 'et-slot--full' : ''}`}>
-            <span className="et-slot__label">{step.labels?.[n] ?? n + 1}</span>
+            <span className="et-slot__label">{n + 1}</span>
             <span className="et-slot__pic">{n < placed ? s.pic : ''}</span>
           </div>
         ))}
       </div>
-      {saying && current ? (
-        <SayIt
-          key={placed}
-          line={current.say}
-          pic={current.pic}
-          onDone={() => {
-            setSaying(false)
-            if (placed >= step.steps.length) onDone()
-            else if (alive.current) void room.kiliSay(KILI.whatNext)
-          }}
-        />
-      ) : (
-        <div className="et-grid et-grid--4">
-          {cards.map((s) => {
-            const used = step.steps.findIndex((x) => x.pic === s.pic) < placed
-            return used ? (
-              <span key={s.pic} className="et-pic et-pic--m et-pic--gone" />
-            ) : (
-              <PicButton key={s.pic} pic={s.pic} onTap={() => void tap(s)} state={wrong === s.pic ? 'wrong' : undefined} />
-            )
-          })}
-        </div>
-      )}
+      <div className="et-grid et-grid--4">
+        {cards.map((s) => {
+          const used = step.steps.findIndex((x) => x.pic === s.pic) < placed
+          const o = opts.find((x) => x.pic === s.pic)!
+          return used ? (
+            <span key={s.pic} className="et-pic et-pic--m et-pic--gone" />
+          ) : (
+            <PicButton key={s.pic} pic={s.pic} onTap={() => L.tap(o)} hint={L.hint} state={wrong === s.pic ? 'wrong' : undefined} />
+          )
+        })}
+      </div>
+      {L.mic}
     </div>
   )
 }
 
-// ---------------- Story Cubes ----------------
+// ---------------- Story Cubes: roll, then tell Kili about it ----------------
 
 function Roll({ step, onDone }: { step: Extract<Step, { kind: 'roll' }> } & Done) {
   const room = useRoom()
   const alive = useAlive()
   const [face, setFace] = useState<number | null>(null)
   const [rolling, setRolling] = useState(false)
-  const [saying, setSaying] = useState(false)
-  const [count, setCount] = useState(0)
+  const [talking, setTalking] = useState(false)
+  const count = useRef(0)
+  const faceRef = useRef(0)
   const left = useRef(shuffle(step.faces.map((_, n) => n)))
   const ready = useRef(false)
   useIntro(step.intro, () => (ready.current = true))
 
   const roll = async () => {
-    if (!ready.current || rolling || saying) return
+    if (!ready.current || rolling || talking) return
     setRolling(true)
     for (let k = 0; k < 9; k++) {
       setFace(Math.floor(Math.random() * step.faces.length))
@@ -543,30 +644,40 @@ function Roll({ step, onDone }: { step: Extract<Step, { kind: 'roll' }> } & Done
     if (!alive.current) return
     const n = left.current.pop() ?? pick(step.faces.map((_, j) => j))
     setFace(n)
+    faceRef.current = n
     setRolling(false)
     sfx.chime()
-    setSaying(true)
+    setTalking(true)
+    void L.ask(KILI.whatDidYouDo, optsFor([step.faces[n]]))
   }
 
+  const L = useListen(async (h) => {
+    const f = step.faces[faceRef.current]
+    let line: string
+    if (h.quiet || h.tapped) line = recast(f.say)
+    else if (!h.text) line = pick(PRAISE)
+    else if (isQuestion(h.text)) line = kiliAnswers(h.text)
+    else line = h.opt && nWords(h.text) <= 2 ? `${h.text.trim()}! ${recast(f.say)}` : echo(h.text)
+    room.hop()
+    await room.kiliSay(line)
+    if (!alive.current) return 'next'
+    setTalking(false)
+    count.current++
+    if (count.current >= 4) onDone()
+    else void room.kiliSay(KILI.rollIt)
+    return 'next'
+  })
+
+  const f = face !== null ? step.faces[face] : null
   return (
     <div className="et-stage et-roll">
-      <button className={`et-cube ${rolling ? 'et-cube--rolling' : ''} ${!saying && !rolling ? 'et-pulse' : ''}`} onClick={() => void roll()}>
-        {face === null ? '🎲' : step.faces[face].pic}
+      <button
+        className={`et-cube ${rolling ? 'et-cube--rolling' : ''} ${!talking && !rolling ? 'et-pulse' : ''}`}
+        onClick={() => (talking && f ? L.tap(optsFor([f])[0]) : void roll())}
+      >
+        {f ? f.pic : '🎲'}
       </button>
-      {saying && face !== null && (
-        <SayIt
-          key={count}
-          line={step.faces[face].say}
-          pic={step.faces[face].pic}
-          onDone={async () => {
-            setSaying(false)
-            const c = count + 1
-            setCount(c)
-            if (c >= 4) return onDone()
-            await room.kiliSay(KILI.rollIt)
-          }}
-        />
-      )}
+      {talking && L.mic}
     </div>
   )
 }

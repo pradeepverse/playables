@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { listenForSound, listenForWords, stopListening, type ListenResult } from '../lib/listen'
+import { listenForSound, listenForSpeech, listenForWords, stopListening, type ListenResult } from '../lib/listen'
 import { stopSpeaking } from '../lib/speech'
 import { sfx } from '../lib/sound'
 import './MicButton.css'
@@ -14,6 +14,7 @@ export default function MicButton({
   startKey = 0,
   onResult,
   words = true,
+  speech = false,
   maxMs = 8000,
   record = false,
   maxTalkMs,
@@ -26,6 +27,8 @@ export default function MicButton({
   onResult: (r: ListenResult) => void
   /** true: listenForWords (gives a transcript when a key is set); false: any sound. */
   words?: boolean
+  /** Understand what they say (browser speech recognition, or ElevenLabs with a key): listenForSpeech. */
+  speech?: boolean
   maxMs?: number
   className?: string
 }) {
@@ -43,7 +46,7 @@ export default function MicButton({
     stopSpeaking()
     setListening(true)
     let smooth = 0
-    const listen = words ? listenForWords : listenForSound
+    const listen = speech ? listenForSpeech : words ? listenForWords : listenForSound
     const r = await listen({
       maxMs,
       record,
@@ -61,7 +64,7 @@ export default function MicButton({
       setHeard((h) => h + 1)
     }
     if (r.heard || r.reason !== 'stopped') resultRef.current(r)
-  }, [words, maxMs, record, maxTalkMs])
+  }, [words, speech, maxMs, record, maxTalkMs])
 
   // Start only when startKey changes after mount (not for the value it mounted with).
   const seenKey = useRef(startKey)
